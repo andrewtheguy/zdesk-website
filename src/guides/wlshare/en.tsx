@@ -662,8 +662,9 @@ layout = "swayvnc"`}</code>
             libx264, on its processor. It can have the hardware encoder of another machine code it instead, which
             runs the encoding agent, <code>wlshare-enc-agent</code>. This is for a wired link that is very fast, and
             above all for a virtual machine borrowing the encoder of the host it runs on: the pictures cross a bridge
-            inside the one machine, which no network card's speed holds back. Two wired machines on a LAN faster than
-            gigabit are the other case. It is not for Wi-Fi, a link between sites or the internet.
+            inside the one machine, which no network card's speed holds back. Two wired machines on a LAN are the other
+            case: a LAN faster than gigabit, or a gigabit one with wlshare compressing the pictures. It is not for
+            Wi-Fi, a link between sites or the internet.
           </p>
           <Flow
             stages={[
@@ -801,6 +802,21 @@ journalctl --user -b -u wlshare | grep h264
             The same steps, with the two machines' LAN addresses for <code>LISTEN</code>, <code>ALLOW</code> and{" "}
             <code>address</code>, on a wired LAN faster than gigabit: 2.5 Gbit/s or more.
           </p>
+          <p>
+            From 0.0.137 on, a gigabit LAN does as well, with <code>compress</code> on in the{" "}
+            <code>[enc_agent]</code> table. wlshare then packs each picture before it sends it, exactly, sample for
+            sample: a video is about a quarter of the bytes, about 190 Mbit/s at 1920×1080 and 590 at 3840×2160 at 30
+            frames a second, for about a millisecond and a half of wlshare's processor a 1920×1080 picture and two of
+            the agent's. The agent needs nothing set. Leave it off between a guest and its host, where a picture
+            crosses sooner than it packs.{" "}
+            <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>Compressing the pictures on a LAN</a>{" "}
+            has the figures.
+          </p>
+          <pre>
+            <code>{`[enc_agent]
+address = "192.168.1.20:5990"
+compress = true`}</code>
+          </pre>
           <h3 id="encoding-agent-trouble">When it does not work</h3>
           <Table
             head={["The log says", "What it means"]}

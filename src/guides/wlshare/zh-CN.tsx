@@ -561,7 +561,7 @@ layout = "swayvnc"`}</code>
         <>
           <p>
             <Tag kind="experimental">实验性</Tag> 没有 GPU 的机器上的 wlshare 用 libx264 在处理器上编码 H.264。它也可以改由另一台机器的硬件编码器来编码，那台机器运行编码代理{" "}
-            <code>wlshare-enc-agent</code>。这适用于非常快的有线链路，首先是虚拟机借用它所在宿主机的编码器：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是快于千兆的局域网上两台有线连接的机器。它不适用于 Wi-Fi、跨站点的链路或互联网。
+            <code>wlshare-enc-agent</code>。这适用于非常快的有线链路，首先是虚拟机借用它所在宿主机的编码器：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是局域网上两台有线连接的机器：局域网快于千兆，或者是千兆局域网并由 wlshare 压缩画面。它不适用于 Wi-Fi、跨站点的链路或互联网。
           </p>
           <Flow
             stages={[
@@ -670,6 +670,17 @@ journalctl --user -b -u wlshare | grep h264
           <p>
             步骤相同，<code>LISTEN</code>、<code>ALLOW</code> 和 <code>address</code> 换成两台机器的局域网地址，并且要在快于千兆的有线局域网上：2.5 Gbit/s 或更快。
           </p>
+          <p>
+            从 0.0.137 起，千兆局域网也可以，只要在 <code>[enc_agent]</code> 表中打开 <code>compress</code>。wlshare
+            这时会在发送前把每幅画面压缩，完全无损，每个采样值都不变：视频的字节数约为原来的四分之一，每秒 30 帧时 1920×1080 约 190
+            Mbit/s、3840×2160 约 590 Mbit/s，代价是每幅 1920×1080 的画面占用 wlshare 的处理器约一毫秒半、代理的约两毫秒。代理不需要任何配置。虚拟机与宿主机之间不要打开它：在那里画面传过去比压缩它还快。数据见{" "}
+            <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>在局域网上压缩画面</a>（英文）。
+          </p>
+          <pre>
+            <code>{`[enc_agent]
+address = "192.168.1.20:5990"
+compress = true`}</code>
+          </pre>
           <h3 id="encoding-agent-trouble">不工作时</h3>
           <Table
             head={["日志内容", "含义"]}
