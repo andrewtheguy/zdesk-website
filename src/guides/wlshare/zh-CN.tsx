@@ -536,10 +536,10 @@ layout = "swayvnc"`}</code>
           />
           <p>
             除了标准的 Raw 和 ZRLE，提出请求的客户端会收到 wlshare 自己的某种画面，zDesk 把它们作为选择器的 Picture 组提供（见
-            <a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>）：按链路调整的整个桌面的 H.264；RemoteFX Progressive 图块；每个运动区域各有一路视频流的无损 WebP 图块；或者无论静止还是运动都无损的图块，运动的部分用中值预测器编码。
+            <a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>）：按链路调整的整个桌面的 H.264；改用 VP9 4:4:4 编码的这路视频；RemoteFX Progressive 图块；每个运动区域各有一路视频流的无损 WebP 图块；或者无论静止还是运动都无损的图块，运动的部分用中值预测器编码。
           </p>
           <p>
-            H.264，无论是整个桌面的还是运动区域的，在 VA-API 找到硬件编码器时由主机的硬件编码器编码，否则由 libx264 编码；<code>hardware_h264 = false</code> 跳过硬件。驱动同时提供 Intel 的两种编码器时，启动时的探测会先尝试着色器编码器，再尝试低功耗编码器，因为前者用更少的字节送出更接近原样的画面；无论用哪一种，都要求它的最高质量级别，并把找到的结果写入日志：
+            H.264，无论是整个桌面的还是运动区域的，在 VA-API 找到硬件编码器时由主机的硬件编码器编码，否则由 libx264 编码；<code>hardware_h264 = false</code> 跳过硬件。VP9 始终由 libvpx 在处理器上编码。驱动同时提供 Intel 的两种编码器时，启动时的探测会先尝试着色器编码器，再尝试低功耗编码器，因为前者用更少的字节送出更接近原样的画面；无论用哪一种，都要求它的最高质量级别，并把找到的结果写入日志：
           </p>
           <pre>
             <code>{`journalctl --user -b -u wlshare | grep h264

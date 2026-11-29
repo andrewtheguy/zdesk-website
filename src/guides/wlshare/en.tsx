@@ -620,12 +620,13 @@ layout = "swayvnc"`}</code>
             Beside the standard Raw and ZRLE, a client that asks is sent one of wlshare's own pictures, which zDesk
             offers as its picker's Picture group (see{" "}
             <a href={`${zdeskGuide}#wlshare`}>wlshare in the zDesk guide</a>): its H.264 of the whole desktop, fitted
-            to the link; RemoteFX Progressive tiles; lossless WebP tiles with a video stream for each region that
+            to the link; that video as VP9 at 4:4:4; RemoteFX Progressive tiles; lossless WebP tiles with a video stream for each region that
             moves; or lossless tiles, still or moving, what moves coded by a median predictor.
           </p>
           <p>
             The H.264, of the whole desktop or of a moving region, is the host's hardware encoder where VA-API finds
-            one, and libx264 otherwise; <code>hardware_h264 = false</code> skips the hardware.
+            one, and libx264 otherwise; <code>hardware_h264 = false</code> skips the hardware. The VP9 is always
+            libvpx, on the processor.
             Where a driver has both of Intel's encoders, the startup probe tries the shader one ahead of the
             low-power one, since it sends fewer bytes for a closer picture; it asks either for its highest quality
             level, and logs what it found:

@@ -46,8 +46,8 @@ const text: WlshareText = {
       title: "A picture for the link",
       body: (
         <>
-          H.264 of the whole desktop from the host's hardware encoder or libx264, fitted to the link; RemoteFX
-          Progressive tiles; lossless tiles with a video stream for each region that moves, for Wi-Fi or better; or
+          H.264 of the whole desktop from the host's hardware encoder or libx264, fitted to the link, or VP9 at
+          4:4:4 for crisper text; RemoteFX Progressive tiles; lossless tiles with a video stream for each region that moves, for Wi-Fi or better; or
           lossless tiles throughout, for a wired connection.
         </>
       ),
