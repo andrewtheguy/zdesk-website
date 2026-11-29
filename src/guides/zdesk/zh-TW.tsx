@@ -907,7 +907,7 @@ password_ref = "wayland"`}</code>
           />
           <p>
             <em>VP9 4:4:4</em> 是換了一種編碼的視訊：H.264 的 4:2:0 每四個像素保留一個色度取樣，而它每個像素保留一個，因此彩色文字保持清晰，傳送的位元組也比圖塊少。它在主機上以軟體編碼，佔用的處理器約為圖塊的三倍，因此適合處理器有餘裕的主機。它由瀏覽器自己的解碼器播放：Chrome、Edge
-            和 Firefox 可以，Safari 不行，選擇器會在 Safari 中讓它變灰。
+            和 Firefox 可以，Safari 不行，選擇器會在 Safari 中讓它變灰。它需要 zDesk 0.0.529 和 wlshare 0.0.136，或更新的版本。
           </p>
           <p>
             Adaptive 的 <em>Tiles</em> 是 RemoteFX Progressive：先送粗略的一遍，靜止後就地細化，移動的部分以相對於頁面所持內容的變更傳送。頁面自己解碼它們，就像它合成

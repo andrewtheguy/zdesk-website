@@ -967,7 +967,8 @@ password_ref = "wayland"`}</code>
             pixels, it keeps one for every pixel, so coloured text stays crisp, and it sends fewer bytes than the
             tiles. It is coded in software on the host, for about three times the tiles' share of its processor, so it
             is for a host with processor to spare. The browser's own decoder plays it: Chrome, Edge and Firefox do,
-            and Safari does not, where the picker greys it.
+            and Safari does not, where the picker greys it. It needs zDesk 0.0.529 and wlshare 0.0.136, or
+            later.
           </p>
           <p>
             Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and refined in place once still, what moves
