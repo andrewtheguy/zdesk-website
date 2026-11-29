@@ -808,8 +808,9 @@ journalctl --user -b -u wlshare | grep h264
             sample: the video measured is about a quarter of the bytes, about 190 Mbit/s at 1920×1080 and 590 at
             3840×2160 at 30 frames a second, for about a millisecond and a half of wlshare's processor a 1920×1080
             picture and two of the agent's. How far a picture packs depends on what it shows: the further its samples
-            are from what their neighbours predict, the less it packs, and a 3840×2160 video that packs to a third of
-            its bytes or more is past a gigabit link, its frame rate falling. The agent needs nothing set. Leave it off between a guest and its host, where a picture
+            are from what their neighbours predict, the less it packs. A gigabit link carries about 940 Mbit/s of
+            pictures, so at 30 frames a second a 3840×2160 video has to pack to 30% of its bytes or less; one that
+            packs to more has its frame rate fall. The agent needs nothing set. Leave it off between a guest and its host, where a picture
             crosses sooner than it packs.{" "}
             <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>Compressing the pictures on a LAN</a>{" "}
             has the figures.
