@@ -55,7 +55,7 @@ const guide: GuideText = {
           />
           <p>
             <strong>WebCodecs</strong> for the pictures a remote sends as video: <code>VideoDecoder</code> for
-            wlshare's H.264, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The client still starts
+            wlshare's H.264 or VP9, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The client still starts
             without it, and the gateway's tiles, a Standard Mac's Adaptive picture, wlshare's progressive tiles and an
             RDP pipeline without H.264 work anywhere.
           </p>
@@ -67,7 +67,7 @@ const guide: GuideText = {
                     Need <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare's H.264", "A High Performance Mac's HEVC or H.264", "An RDP host's H.264"],
+                items: ["wlshare's H.264 or VP9", "A High Performance Mac's HEVC or H.264", "An RDP host's H.264"],
               },
               {
                 title: "Work in any browser",
@@ -92,7 +92,9 @@ const guide: GuideText = {
             The page asks the browser's decoder beforehand about the Mac's HEVC and the RDP host's H.264: the picker
             greys them, with the reason, where the decoder refuses them. It asks about wlshare's H.264 too, at the High
             profile wlshare codes: where the decoder refuses it, a <code>wlshare</code> target's <em>Video</em> and{" "}
-            <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself. The Mac's
+            <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself. It asks about
+            wlshare's VP9 at 4:4:4 as well, and greys <em>VP9 4:4:4</em> where the decoder refuses it, as Safari's
+            does. The Mac's
             H.264 is not asked about: it is offered to every browser with <code>VideoDecoder</code> and greyed without
             one, and a decoder that refuses it says so in the session, by its error. <code>AudioDecoder</code> plays
             Opus, a Mac's AAC-ELD and FLAC; a browser without it (Safari 16.4 to 18) plays no sound, and a later Safari,
@@ -189,7 +191,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="yes">yes</Mark>,
                 "off, Opus or FLAC",
-                "adaptive, its video or its tiles (alpha), or lossless, settling or fully (experimental), always passed",
+                "adaptive, its video, in H.264 or VP9 (alpha), or its tiles (alpha), or lossless, settling or fully (experimental), always passed",
                 <Mark value="none" />,
               ],
               [
@@ -293,7 +295,8 @@ const guide: GuideText = {
           <p>
             On a <code>wlshare</code> target every picture is wlshare's own and passed through, which the labels leave
             unsaid. The Picture group is chosen kind first, and then a picture under the kind: <em>Adaptive</em>, fitted
-            to the link and never lossless, is <em>Video</em>, the default, wlshare's H.264 of the whole desktop, or{" "}
+            to the link and never lossless, is <em>Video</em>, the default, wlshare's H.264 of the whole desktop,{" "}
+            <em>VP9 4:4:4 (alpha)</em>, that video in VP9 with a colour sample for every pixel, or{" "}
             <em>Tiles (alpha)</em>, its tiles fitted to the link as a Windows host draws without H.264;{" "}
             <em>Lossless (requires high bandwidth)</em>, not recommended on a phone or tablet, is <em>Settles to lossless</em>,
             wlshare's own tiles, lossless once still, for which Wi-Fi or better is recommended, or{" "}
@@ -897,9 +900,9 @@ password_ref = "wayland"`}</code>
           <Still name="wlshare-retina" caption={<>Sway through wlshare at a Mac's Retina density: <code>wlr-randr</code> reports its headless output at scale 2, resized from 3456×1802 to 3456×2168 as the browser went into immersive full screen.</>} />
           <h3>The picture</h3>
           <p>
-            The picker's Picture group has four, in two kinds: <em>Adaptive</em>, fitted to the link and never lossless,
+            The picker's Picture group has five, in two kinds: <em>Adaptive</em>, fitted to the link and never lossless,
             and <em>Lossless (requires high bandwidth)</em>, not recommended on a phone or tablet: Wi-Fi or better is
-            recommended for the picture that settles to lossless, and a wired connection for the fully lossless one. All four are passed through, so no
+            recommended for the picture that settles to lossless, and a wired connection for the fully lossless one. All five are passed through, so no
             label says so, and no key tunes any of them: wlshare codes each one way.
           </p>
           <Compare
@@ -911,6 +914,17 @@ password_ref = "wayland"`}</code>
                   ["On a slower link", "A coarser picture first, then fewer frames; finer again once the desktop stops"],
                   ["Host's processor", "The lighter; the host's hardware encoder where it has one"],
                   ["Text", "Can be less crisp"],
+                  ["Lossless", <Mark value="no">never</Mark>],
+                ],
+              },
+              {
+                title: "VP9 4:4:4",
+                tag: <Tag kind="alpha">alpha</Tag>,
+                sub: "Adaptive: the video in VP9 with a colour sample for every pixel, coded by libvpx on the host's processor.",
+                rows: [
+                  ["On a slower link", "A coarser picture first, then fewer frames; finer again once the desktop stops"],
+                  ["Host's processor", "About three times the tiles', coded in software"],
+                  ["Text", "Crisper than the video, and finer than the tiles while the desktop moves"],
                   ["Lossless", <Mark value="no">never</Mark>],
                 ],
               },
@@ -948,6 +962,13 @@ password_ref = "wayland"`}</code>
               },
             ]}
           />
+          <p>
+            <em>VP9 4:4:4</em> is the video in another codec: where H.264's 4:2:0 keeps a colour sample for every four
+            pixels, it keeps one for every pixel, so coloured text stays crisp, and it sends fewer bytes than the
+            tiles. It is coded in software on the host, for about three times the tiles' share of its processor, so it
+            is for a host with processor to spare. The browser's own decoder plays it: Chrome, Edge and Firefox do,
+            and Safari does not, where the picker greys it.
+          </p>
           <p>
             Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and refined in place once still, what moves
             sent as the change from what the page holds. The page decodes them itself, as it composes an RDP host's

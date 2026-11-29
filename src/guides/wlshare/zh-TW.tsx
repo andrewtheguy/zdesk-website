@@ -594,12 +594,12 @@ layout = "swayvnc"`}</code>
           <p>
             除了標準的 Raw 和 ZRLE，有要求的用戶端會收到 wlshare 自己的其中一種畫面，zDesk
             把它們作為選擇器的 Picture 群組提供（請見<a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>
-            ）：配合連線調整的整個桌面 H.264；RemoteFX Progressive 圖塊；每個移動區域各有一路視訊串流的無損 WebP
+            ）：配合連線調整的整個桌面 H.264；改以 VP9 4:4:4 編碼的這路視訊；RemoteFX Progressive 圖塊；每個移動區域各有一路視訊串流的無損 WebP
             圖塊；或無論靜止或移動都無損的圖塊，移動的部分以中位數預測器編碼。
           </p>
           <p>
             無論是整個桌面還是移動區域的 H.264，只要 VA-API 找得到主機的硬體編碼器就由它編碼，否則由
-            libx264 編碼；<code>hardware_h264 = false</code> 會略過硬體。驅動程式同時提供 Intel
+            libx264 編碼；<code>hardware_h264 = false</code> 會略過硬體。VP9 一律由 libvpx 在處理器上編碼。驅動程式同時提供 Intel
             的兩種編碼器時，啟動時的探測會先嘗試著色器編碼器，再嘗試低功耗編碼器，因為前者以較少的位元組送出更接近原貌的畫面；無論用哪一種，都會要求它的最高品質等級，並記錄它找到的結果：
           </p>
           <pre>

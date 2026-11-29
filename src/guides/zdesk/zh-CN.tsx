@@ -48,7 +48,7 @@ const guide: GuideText = {
             ]}
           />
           <p>
-            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。没有它时，客户端仍然可以启动，网关的图块、标准模式 Mac 的 Adaptive 画面、wlshare 的渐进式图块以及不含 H.264 的 RDP 管道在任何浏览器中都能工作。
+            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。没有它时，客户端仍然可以启动，网关的图块、标准模式 Mac 的 Adaptive 画面、wlshare 的渐进式图块以及不含 H.264 的 RDP 管道在任何浏览器中都能工作。
           </p>
           <Groups
             groups={[
@@ -58,7 +58,7 @@ const guide: GuideText = {
                     需要 <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare 的 H.264", "高性能模式 Mac 的 HEVC 或 H.264", "RDP 主机的 H.264"],
+                items: ["wlshare 的 H.264 或 VP9", "高性能模式 Mac 的 HEVC 或 H.264", "RDP 主机的 H.264"],
               },
               {
                 title: "在任何浏览器中都能工作",
@@ -75,7 +75,7 @@ const guide: GuideText = {
             ]}
           />
           <p>
-            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时，选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰，仍可使用它的图块，由页面自己解码。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
+            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时，选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
           </p>
 
           <h3>在桌面、手机或平板上</h3>
@@ -153,7 +153,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="yes">是</Mark>,
                 "关、Opus 或 FLAC",
-                "自适应：其视频或其图块（alpha）；或无损：逐渐无损或完全无损（实验性），始终直通",
+                "自适应：其视频，H.264 或 VP9（alpha），或其图块（alpha）；或无损：逐渐无损或完全无损（实验性），始终直通",
                 <Mark value="none" />,
               ],
               [
@@ -238,7 +238,7 @@ const guide: GuideText = {
           />
           <p>在 Combined Display（见下文）下 Apple's Adaptive 会被置灰，因为 Combined Display 同样是网关的图块。</p>
           <p>
-            在 <code>wlshare</code> 目标上，每种画面都是 wlshare 自己的，并且都直通，标签对此不再注明。Picture 组先选类别，再选该类别下的画面：<em>Adaptive</em> 按链路调整，从不无损，包括 <em>Video</em>（默认），即 wlshare 对整个桌面编码的 H.264，以及 <em>Tiles (alpha)</em>，即像 Windows 主机在没有 H.264 时那样绘制、按链路调整的图块；<em>Lossless (requires high bandwidth)</em> 需要高带宽，不建议在手机或平板上使用，包括 <em>Settles to lossless</em>，即 wlshare 自己的图块，静止后无损，建议使用 Wi-Fi 或更好的链路，以及 <em>Fully lossless (experimental)</em>，即像 Windows 主机在其 Lossless 策略下那样，每个图块都无损，建议使用有线连接：见 <a href="#wlshare">wlshare</a>。
+            在 <code>wlshare</code> 目标上，每种画面都是 wlshare 自己的，并且都直通，标签对此不再注明。Picture 组先选类别，再选该类别下的画面：<em>Adaptive</em> 按链路调整，从不无损，包括 <em>Video</em>（默认），即 wlshare 对整个桌面编码的 H.264，<em>VP9 4:4:4 (alpha)</em>，即改用 VP9 编码、每个像素都有一个色度采样的这路视频，以及 <em>Tiles (alpha)</em>，即像 Windows 主机在没有 H.264 时那样绘制、按链路调整的图块；<em>Lossless (requires high bandwidth)</em> 需要高带宽，不建议在手机或平板上使用，包括 <em>Settles to lossless</em>，即 wlshare 自己的图块，静止后无损，建议使用 Wi-Fi 或更好的链路，以及 <em>Fully lossless (experimental)</em>，即像 Windows 主机在其 Lossless 策略下那样，每个图块都无损，建议使用有线连接：见 <a href="#wlshare">wlshare</a>。
           </p>
 
           <Part id="displays" icon="displays">
@@ -682,7 +682,7 @@ password_ref = "wayland"`}</code>
           <Still name="wlshare-retina" caption={<>Sway 上的 wlshare，以 Mac 的 Retina 密度显示：<code>wlr-randr</code> 报告其无头输出的缩放为 2，浏览器进入沉浸式全屏后，尺寸从 3456×1802 变为 3456×2168。</>} />
           <h3>画面</h3>
           <p>
-            选择器的 Picture 组有四种画面，分为两类：<em>Adaptive</em> 按链路调整，从不无损；<em>Lossless (requires high bandwidth)</em> 需要高带宽，不建议在手机或平板上使用：静止后无损的画面建议使用 Wi-Fi 或更好的链路，全程无损的画面建议使用有线连接。四种都是直通的，因此没有标签注明这一点，也没有配置键能调整其中任何一种：wlshare 对每一种都只有一种编码方式。
+            选择器的 Picture 组有五种画面，分为两类：<em>Adaptive</em> 按链路调整，从不无损；<em>Lossless (requires high bandwidth)</em> 需要高带宽，不建议在手机或平板上使用：静止后无损的画面建议使用 Wi-Fi 或更好的链路，全程无损的画面建议使用有线连接。五种都是直通的，因此没有标签注明这一点，也没有配置键能调整其中任何一种：wlshare 对每一种都只有一种编码方式。
           </p>
           <Compare
             items={[
@@ -693,6 +693,17 @@ password_ref = "wayland"`}</code>
                   ["较慢的链路上", "画面先变粗糙，然后帧变少；桌面静止后再变精细"],
                   ["主机处理器", "占用较少；主机有硬件编码器时由硬件编码"],
                   ["文字", "可能不够清晰"],
+                  ["无损", <Mark value="no">从不</Mark>],
+                ],
+              },
+              {
+                title: "VP9 4:4:4",
+                tag: <Tag kind="alpha">alpha</Tag>,
+                sub: "属于 Adaptive：改用 VP9 编码的视频，每个像素都有一个色度采样，由 libvpx 在主机处理器上编码。",
+                rows: [
+                  ["较慢的链路上", "画面先变粗糙，然后帧变少；桌面静止后再变精细"],
+                  ["主机处理器", "约为图块的三倍，由软件编码"],
+                  ["文字", "比视频清晰，桌面运动时比图块精细"],
                   ["无损", <Mark value="no">从不</Mark>],
                 ],
               },
@@ -730,6 +741,9 @@ password_ref = "wayland"`}</code>
               },
             ]}
           />
+          <p>
+            <em>VP9 4:4:4</em> 是换了一种编码的视频：H.264 的 4:2:0 每四个像素保留一个色度采样，而它每个像素保留一个，因此彩色文字保持清晰，发送的字节也比图块少。它在主机上由软件编码，占用的处理器约为图块的三倍，因此适合处理器有余量的主机。它由浏览器自己的解码器播放：Chrome、Edge 和 Firefox 可以，Safari 不行，选择器会在 Safari 中将它置灰。
+          </p>
           <p>
             Adaptive 的 <em>Tiles</em> 是 RemoteFX Progressive：先发粗略的一遍，静止后就地细化，运动的部分以相对于页面所持内容的变化发送。页面自己解码它们，就像它合成 RDP 主机的管道那样，因此不需要视频解码器，在页面无法合成管道时会被置灰。<em>Settles to lossless</em> 会在每个运动区域停下后再以无损重发。<em>Fully lossless</em> 无损发送每个变化的图块，较慢的链路上发送得更少，而不会更粗糙：静止的部分使用 RDP 的 planar 编解码器，运动的部分在压缩之前先由相邻像素预测，就像 JPEG-LS 的预测那样。页面像解码 Adaptive 的图块那样解码它们，并在那些图块置灰时同样置灰。
           </p>

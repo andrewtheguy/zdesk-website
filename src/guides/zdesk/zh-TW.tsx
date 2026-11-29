@@ -55,7 +55,7 @@ const guide: GuideText = {
           />
           <p>
             <strong>WebCodecs</strong>，用於遠端以視訊形式傳送的畫面：<code>VideoDecoder</code> 用於 wlshare 的
-            H.264、高效能模式 Mac 的 HEVC 或 H.264，以及 RDP 主機的
+            H.264 或 VP9、高效能模式 Mac 的 HEVC 或 H.264，以及 RDP 主機的
             H.264。沒有它時，用戶端仍然可以啟動，閘道的圖塊、標準模式 Mac 的 Adaptive 畫面、wlshare 的漸進式圖塊以及不含
             H.264 的 RDP 管線在任何瀏覽器中都能運作。
           </p>
@@ -67,7 +67,7 @@ const guide: GuideText = {
                     需要 <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare 的 H.264", "高效能模式 Mac 的 HEVC 或 H.264", "RDP 主機的 H.264"],
+                items: ["wlshare 的 H.264 或 VP9", "高效能模式 Mac 的 HEVC 或 H.264", "RDP 主機的 H.264"],
               },
               {
                 title: "在任何瀏覽器中都能運作",
@@ -87,7 +87,8 @@ const guide: GuideText = {
             頁面會事先詢問瀏覽器的解碼器能否解碼 Mac 的 HEVC 和 RDP 主機的
             H.264：解碼器拒絕時，選擇器會將其變灰並說明原因。它也會詢問 wlshare 的 H.264，即 wlshare
             編碼所用的 High 設定檔（profile）：解碼器拒絕它時，<code>wlshare</code> 目標的 <em>Video</em> 和{" "}
-            <em>Settles to lossless</em> 會變灰，只剩下由頁面自行解碼的圖塊。Mac 的 H.264 不事先詢問：它提供給所有具備{" "}
+            <em>Settles to lossless</em> 會變灰，只剩下由頁面自行解碼的圖塊。它也會詢問 wlshare 的 VP9 4:4:4：解碼器拒絕它時，<em>VP9 4:4:4</em>{" "}
+            會變灰，Safari 的解碼器就是如此。Mac 的 H.264 不事先詢問：它提供給所有具備{" "}
             <code>VideoDecoder</code> 的瀏覽器，沒有時變灰；解碼器不接受它時，會在工作階段中以解碼器的錯誤說明。
             <code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；沒有它的瀏覽器（Safari 16.4 到
             18）不播放聲音，較新的 Safari 的 <code>AudioDecoder</code> 無法解碼 FLAC，但可以播放 Opus 和 Mac 的聲音。
@@ -182,7 +183,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="yes">是</Mark>,
                 "關閉、Opus 或 FLAC",
-                "自適應：其視訊或其圖塊（alpha）；或無損：逐步無損或完全無損（實驗性），一律直通",
+                "自適應：其視訊，H.264 或 VP9（alpha），或其圖塊（alpha）；或無損：逐步無損或完全無損（實驗性），一律直通",
                 <Mark value="none" />,
               ],
               [
@@ -282,7 +283,7 @@ const guide: GuideText = {
           <p>
             在 <code>wlshare</code> 目標上，每種畫面都是 wlshare
             自己的，而且一律直通，因此標籤不再註明。Picture 群組先選類別，再選該類別下的畫面：<em>Adaptive</em>{" "}
-            依連線調整，永不無損，包括 <em>Video</em>（預設），即 wlshare 針對整個桌面編碼的 H.264，以及{" "}
+            依連線調整，永不無損，包括 <em>Video</em>（預設），即 wlshare 針對整個桌面編碼的 H.264，<em>VP9 4:4:4 (alpha)</em>，即改以 VP9 編碼、每個像素都有一個色度取樣的這路視訊，以及{" "}
             <em>Tiles (alpha)</em>，即依連線調整的圖塊，就像 Windows 主機在沒有 H.264 時那樣繪製；<em>Lossless (requires high bandwidth)</em>{" "}
             需要高頻寬，不建議在手機或平板上使用，包括 <em>Settles to lossless</em>，即 wlshare
             自己的圖塊，靜止後無損，建議使用 Wi-Fi 或更好的連線，以及 <em>Fully lossless (experimental)</em>，即像 Windows 主機在其 Lossless
@@ -843,8 +844,8 @@ password_ref = "wayland"`}</code>
           <Still name="wlshare-retina" caption={<>Sway 上的 wlshare，以 Mac 的 Retina 密度顯示：<code>wlr-randr</code> 回報其無頭輸出的縮放比例為 2，瀏覽器進入沉浸式全螢幕後，尺寸從 3456×1802 變為 3456×2168。</>} />
           <h3>畫面</h3>
           <p>
-            選擇器的 Picture 群組有四種，分為兩類：<em>Adaptive</em> 依連線調整，永不無損；<em>Lossless (requires high bandwidth)</em>{" "}
-            需要高頻寬，不建議在手機或平板上使用：靜止後無損的畫面建議使用 Wi-Fi 或更好的連線，全程無損的畫面建議使用有線連線。四種全都直通，因此沒有標籤註明這一點，也沒有任何設定項能調整它們：wlshare
+            選擇器的 Picture 群組有五種，分為兩類：<em>Adaptive</em> 依連線調整，永不無損；<em>Lossless (requires high bandwidth)</em>{" "}
+            需要高頻寬，不建議在手機或平板上使用：靜止後無損的畫面建議使用 Wi-Fi 或更好的連線，全程無損的畫面建議使用有線連線。五種全都直通，因此沒有標籤註明這一點，也沒有任何設定項能調整它們：wlshare
             對每一種都只有一種編碼方式。
           </p>
           <Compare
@@ -856,6 +857,17 @@ password_ref = "wayland"`}</code>
                   ["在較慢的連線上", "畫面先變粗糙，接著影格變少；桌面靜止後再變精細"],
                   ["主機處理器", "負擔較輕；主機有硬體編碼器時由硬體編碼"],
                   ["文字", "可能不夠清晰"],
+                  ["無損", <Mark value="no">永不</Mark>],
+                ],
+              },
+              {
+                title: "VP9 4:4:4",
+                tag: <Tag kind="alpha">alpha</Tag>,
+                sub: "屬於 Adaptive：改以 VP9 編碼的視訊，每個像素都有一個色度取樣，由 libvpx 在主機處理器上編碼。",
+                rows: [
+                  ["在較慢的連線上", "畫面先變粗糙，接著影格變少；桌面靜止後再變精細"],
+                  ["主機處理器", "約為圖塊的三倍，以軟體編碼"],
+                  ["文字", "比視訊清晰，桌面移動時比圖塊精細"],
                   ["無損", <Mark value="no">永不</Mark>],
                 ],
               },
@@ -893,6 +905,10 @@ password_ref = "wayland"`}</code>
               },
             ]}
           />
+          <p>
+            <em>VP9 4:4:4</em> 是換了一種編碼的視訊：H.264 的 4:2:0 每四個像素保留一個色度取樣，而它每個像素保留一個，因此彩色文字保持清晰，傳送的位元組也比圖塊少。它在主機上以軟體編碼，佔用的處理器約為圖塊的三倍，因此適合處理器有餘裕的主機。它由瀏覽器自己的解碼器播放：Chrome、Edge
+            和 Firefox 可以，Safari 不行，選擇器會在 Safari 中讓它變灰。
+          </p>
           <p>
             Adaptive 的 <em>Tiles</em> 是 RemoteFX Progressive：先送粗略的一遍，靜止後就地細化，移動的部分以相對於頁面所持內容的變更傳送。頁面自己解碼它們，就像它合成
             RDP
