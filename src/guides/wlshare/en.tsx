@@ -805,9 +805,11 @@ journalctl --user -b -u wlshare | grep h264
           <p>
             From 0.0.137 on, a gigabit LAN does as well, with <code>compress</code> on in the{" "}
             <code>[enc_agent]</code> table. wlshare then packs each picture before it sends it, exactly, sample for
-            sample: a video is about a quarter of the bytes, about 190 Mbit/s at 1920×1080 and 590 at 3840×2160 at 30
-            frames a second, for about a millisecond and a half of wlshare's processor a 1920×1080 picture and two of
-            the agent's. The agent needs nothing set. Leave it off between a guest and its host, where a picture
+            sample: the video measured is about a quarter of the bytes, about 190 Mbit/s at 1920×1080 and 590 at
+            3840×2160 at 30 frames a second, for about a millisecond and a half of wlshare's processor a 1920×1080
+            picture and two of the agent's. How far a picture packs depends on what it shows: noise, a camera's grain
+            or a fine pattern packs to little less than it was, and a 3840×2160 video of such can be more than a
+            gigabit link carries, its frame rate falling. The agent needs nothing set. Leave it off between a guest and its host, where a picture
             crosses sooner than it packs.{" "}
             <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>Compressing the pictures on a LAN</a>{" "}
             has the figures.
