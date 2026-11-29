@@ -625,8 +625,8 @@ layout = "swayvnc"`}</code>
           <p>
             <Tag kind="experimental">實驗性</Tag> 沒有 GPU 的機器上的 wlshare 以 libx264 在處理器上編碼
             H.264。它也可以改由另一台機器的硬體編碼器編碼，那台機器執行編碼代理程式{" "}
-            <code>wlshare-enc-agent</code>。這是為非常快的有線連線而設計的，最主要的情況是虛擬機器借用其宿主機的編碼器：畫面只經過同一台機器內部的橋接器，不受任何網路卡速度的限制。另一種情況是快於
-            Gigabit 的區域網路上兩台有線連接的機器。它不適用於 Wi-Fi、跨據點的連線或網際網路。
+            <code>wlshare-enc-agent</code>。這是為非常快的有線連線而設計的，最主要的情況是虛擬機器借用其宿主機的編碼器：畫面只經過同一台機器內部的橋接器，不受任何網路卡速度的限制。另一種情況是區域網路上兩台有線連接的機器：區域網路快於
+            Gigabit，或是 Gigabit 區域網路並由 wlshare 壓縮畫面。它不適用於 Wi-Fi、跨據點的連線或網際網路。
           </p>
           <Flow
             stages={[
@@ -748,6 +748,21 @@ journalctl --user -b -u wlshare | grep h264
             步驟相同，<code>LISTEN</code>、<code>ALLOW</code> 和 <code>address</code>{" "}
             改用兩台機器的區域網路位址，並且要在快於 Gigabit 的有線區域網路上：2.5 Gbit/s 或更快。
           </p>
+          <p>
+            從 0.0.137 起，Gigabit 區域網路也可以，只要在 <code>[enc_agent]</code> 表中開啟 <code>compress</code>。wlshare
+            這時會在傳送前把每幅畫面壓縮，完全無損，每個取樣值都不變：實測的視訊樣本位元組數約為原本的四分之一，每秒 30 個影格時 1920×1080 約 190
+            Mbit/s、3840×2160 約 590 Mbit/s，代價是每幅 1920×1080 的畫面占用 wlshare 的處理器約一毫秒半、代理程式的約兩毫秒。能壓縮多少取決於畫面內容：取樣值與由相鄰取樣值預測出的值相差越大，壓縮得越少。Gigabit 連線大約能承載 940 Mbit/s 的畫面資料；每秒 30 個影格時，3840×2160
+            的視訊宜以壓縮到原本的 30% 或更少來規劃，約 900 Mbit/s。壓縮後的位元率超過連線所能承載的，影格率會下降。代理程式不需要任何設定。虛擬機器與宿主機之間不要開啟它：在那裡畫面傳過去比壓縮它還快。數據見{" "}
+            <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>
+              Compressing the pictures on a LAN（英文）
+            </a>
+            。
+          </p>
+          <pre>
+            <code>{`[enc_agent]
+address = "192.168.1.20:5990"
+compress = true`}</code>
+          </pre>
           <h3 id="encoding-agent-trouble">無法運作時</h3>
           <Table
             head={["記錄內容", "代表的意思"]}
