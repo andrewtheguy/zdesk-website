@@ -941,7 +941,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             ]}
           />
           <p>
-            <code>--instances-dir</code> 可以指定其他目录。根目录只有你的账户能访问，因为配置中包含凭据。实例的配置与网关的配置有相同的 <code>[branding]</code> 和 <code>[[targets]]</code>，但没有 <code>[server]</code> 块：TUI 占用端口，并把每个子域名代理到该实例私有的 Unix 套接字或命名管道。
+            <code>--instances-dir</code> 可以指定其他目录。根目录只有你的账户能访问，因为配置中包含凭据。实例的配置与网关的配置有相同的 <code>[branding]</code> 和 <code>[[targets]]</code>，但没有 <code>[server]</code> 块：TUI 占用端口，并把每个子域名代理到该实例私有的 Unix 套接字或命名管道。同一时间只能有一个 TUI 使用同一个根目录；指定同一根目录的第二个 TUI 会拒绝启动。请把根目录放在本地磁盘上，不要放在 NFS 或其他网络共享上：实例用 SQLite 保存计量数据，并依赖文件锁，这两者在网络共享上都不可靠。
           </p>
           <p>
             TUI 自身的设置保存在实例根目录下的 <code>tui.toml</code> 中。其中的 <code>order</code>{" "}

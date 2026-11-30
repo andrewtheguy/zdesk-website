@@ -1223,7 +1223,9 @@ vnc_password_ref = "workstation-vnc"`}</code>
             <code>--instances-dir</code> chooses another. The root is private to your account, because the configs hold
             credentials. An instance's config has the same <code>[branding]</code> and <code>[[targets]]</code> as a
             gateway's and no <code>[server]</code> block: the TUI owns the port and proxies each subdomain to that
-            instance's private Unix socket or named pipe.
+            instance's private Unix socket or named pipe. One TUI uses a root at a time; a second one given the same root
+            refuses to start. Keep the root on a local disk, not on NFS or another network share: an instance keeps its
+            meter in SQLite and relies on file locks, and neither works reliably there.
           </p>
           <p>
             The TUI's own settings are <code>tui.toml</code> in the instances root. Its <code>order</code> lists

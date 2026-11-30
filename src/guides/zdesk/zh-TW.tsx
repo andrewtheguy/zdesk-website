@@ -1148,7 +1148,9 @@ vnc_password_ref = "workstation-vnc"`}</code>
             可以用 <code>--instances-dir</code>{" "}
             指定其他目錄。根目錄只有你的帳號能存取，因為設定中包含憑證。執行個體的設定與閘道的設定有相同的{" "}
             <code>[branding]</code> 和 <code>[[targets]]</code>，但沒有 <code>[server]</code> 區塊：TUI
-            占用連接埠，並把每個子網域代理到該執行個體私有的 Unix 通訊端或具名管道。
+            占用連接埠，並把每個子網域代理到該執行個體私有的 Unix 通訊端或具名管道。同一時間只能有一個 TUI
+            使用同一個根目錄；指定同一根目錄的第二個 TUI 會拒絕啟動。請把根目錄放在本機磁碟上，不要放在 NFS
+            或其他網路共用上：執行個體以 SQLite 儲存計量資料，並仰賴檔案鎖定，這兩者在網路共用上都不可靠。
           </p>
           <p>
             TUI 本身的設定存放在執行個體根目錄中的 <code>tui.toml</code>。其中的 <code>order</code>{" "}
