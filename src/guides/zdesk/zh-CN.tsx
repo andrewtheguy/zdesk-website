@@ -374,7 +374,7 @@ check = "…"
 workstation = "$ZD;1;AES-256-GCM;…"`}</code>
           </pre>
           <p>
-            <code>password encrypt</code> 会要求输入两次密码，或从管道读取一行，并用配置中已有的 <code>[master]</code> 加密，它只读取配置。名称在粘贴时由你决定，也就是 <code>password_ref</code> 写的名称。<code>vnc_password_ref</code> 以同样方式引用 VNC 服务器自己的密码。两个输出中都没有机密信息，因此可以放在任何组装配置的地方：编辑器、Helm values 文件、模板化的 ConfigMap。本地实例的配置由 TUI 负责写入：在其配置界面上，目标的密码一行可以输入新密码，或选用其他目标已经引用的密码，并自己写入两个表。
+            <code>password encrypt</code> 会要求输入两次密码，或从管道读取一行，并用配置中已有的 <code>[master]</code> 加密，它只读取配置。名称在粘贴时由你决定，也就是 <code>password_ref</code> 写的名称。<code>vnc_password_ref</code> 以同样方式引用 VNC 服务器自己的密码。两个输出中都没有机密信息，因此可以放在任何组装配置的地方：编辑器、Helm values 文件、模板化的 ConfigMap。本地实例的配置由 TUI 负责写入：在其配置界面上，目标的 <code>password ref</code> 一行可以输入新密码，或选用其他目标已经引用的密码，并自己写入两个表。
           </p>
           <p>
             值也可以留空，<code>workstation = ""</code>，作为尚未设置的密码的占位符：在粘贴真实的值之前，目标使用空密码应答；名称全是占位符的本地实例配置不需要 <code>[master]</code> 或主密码。
@@ -952,7 +952,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             <code>order = ["work", "home"]</code>
           </pre>
           <p>
-            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code>，把 <code>[passwords]</code> 下的每个值改为空（<code>name = ""</code>），让目标引用的名称仍然存在，再在每个目标的密码一行（<kbd>e</kbd>）重新设置密码。保存的第一个密码会写入新的 <code>[master]</code>。
+            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code>，把 <code>[passwords]</code> 下的每个值改为空（<code>name = ""</code>），让目标引用的名称仍然存在，再在每个目标的 <code>password ref</code> 一行（<kbd>e</kbd>）重新设置密码。保存的第一个密码会写入新的 <code>[master]</code>。
           </p>
           <h3>用 PIN 登录</h3>
           <Flow
