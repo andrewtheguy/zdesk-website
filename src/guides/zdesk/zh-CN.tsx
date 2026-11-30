@@ -3,6 +3,7 @@ import { pagePath, REPO } from "../../content";
 import ICON from "../icons";
 import { repo, type GuideText } from "../links";
 import { Clip, Compare, Groups, Keys, Mark, Options, Part, Routes, Still, Table, Tag, TwoDisplays } from "../visuals";
+import { Mockup } from "../mockups";
 
 const guide: GuideText = {
   intro: (
@@ -116,7 +117,7 @@ const guide: GuideText = {
           <p>
             登录后页面显示目标选择器。点选一个目标会将其展开，其下显示选项，点击 Start 即以这些选项连接。这些选项按会话选择，在会话期间保持不变，并由浏览器按目标记住；它们都不是配置项。
           </p>
-          <Still name="rdp-picker" caption={<><code>rdp</code> 目标的选择器：尺寸跟随窗口，声音使用 FLAC，图形管道始终直通，并以 High quality 绘制。</>} />
+          <Mockup name="rdp-picker" caption={<><code>rdp</code> 目标的选择器：尺寸跟随窗口，声音使用 FLAC，图形管道始终直通，并以 High quality 绘制。</>} />
           <Options
             items={[
               { id: "size", icon: "size", title: "尺寸", body: "保持一个尺寸，或跟随窗口" },
@@ -373,7 +374,7 @@ check = "…"
 workstation = "$ZD;1;AES-256-GCM;…"`}</code>
           </pre>
           <p>
-            <code>password encrypt</code> 会要求输入两次密码，或从管道读取一行，并用配置中已有的 <code>[master]</code> 加密，它只读取配置。名称在粘贴时由你决定，也就是 <code>password_ref</code> 写的名称。<code>vnc_password_ref</code> 以同样方式引用 VNC 服务器自己的密码。两个输出中都没有机密信息，因此可以放在任何组装配置的地方：编辑器、Helm values 文件、模板化的 ConfigMap。本地实例的配置由 TUI 负责写入：它的 <kbd>p</kbd> 会询问名称和密码，并自己写入两个表。
+            <code>password encrypt</code> 会要求输入两次密码，或从管道读取一行，并用配置中已有的 <code>[master]</code> 加密，它只读取配置。名称在粘贴时由你决定，也就是 <code>password_ref</code> 写的名称。<code>vnc_password_ref</code> 以同样方式引用 VNC 服务器自己的密码。两个输出中都没有机密信息，因此可以放在任何组装配置的地方：编辑器、Helm values 文件、模板化的 ConfigMap。本地实例的配置由 TUI 负责写入：在其配置界面上，目标的密码一行可以输入新密码，或选用其他目标已经引用的密码，并自己写入两个表。
           </p>
           <p>
             值也可以留空，<code>workstation = ""</code>，作为尚未设置的密码的占位符：在粘贴真实的值之前，目标使用空密码应答；名称全是占位符的本地实例配置不需要 <code>[master]</code> 或主密码。
@@ -888,13 +889,10 @@ vnc_password_ref = "workstation-vnc"`}</code>
               [
                 ["e"],
                 <>
-                  用 <code>$VISUAL</code> 或 <code>$EDITOR</code>（<code>vi</code>，Windows 上为记事本）编辑其 <code>zdesk.toml</code>；编辑会经过检查，在实例重启后生效
-                </>,
-              ],
-              [
-                ["p"],
-                <>
-                  把密码加密到其 <code>[passwords]</code> 中，会询问名称和密码；没有 <code>[master]</code> 的配置会先得到一个
+                  在 TUI 自己的界面上配置它：目标及其密码，以及配置的其余部分；每个值输入时即检查，保存前逐行列出将写入的内容。在界面中按{" "}
+                  <kbd>f</kbd> 可用 <code>$VISUAL</code> 或 <code>$EDITOR</code>（<code>vi</code>，Windows
+                  上为记事本）编辑 <code>zdesk.toml</code>。无法解析的配置会显示其错误，按 Enter
+                  即在编辑器中打开，列表中标为 <code>invalid</code>。修改在实例重启后生效
                 </>,
               ],
               [["s", "x", "r"], "启动、停止、重启实例"],
@@ -947,7 +945,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             <code>order = ["work", "home"]</code>
           </pre>
           <p>
-            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code> 和 <code>[passwords]</code>，再用 <kbd>p</kbd> 重新设置每个密码。
+            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code>，把 <code>[passwords]</code> 下的每个值改为空（<code>name = ""</code>），让目标引用的名称仍然存在，再在每个目标的密码一行（<kbd>e</kbd>）重新设置密码。保存的第一个密码会写入新的 <code>[master]</code>。
           </p>
           <h3>用 PIN 登录</h3>
           <Flow

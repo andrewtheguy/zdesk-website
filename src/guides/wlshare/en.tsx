@@ -3,6 +3,7 @@ import { pagePath } from "../../content";
 import ICON from "../icons";
 import { type GuideText } from "../links";
 import { Clip, Compare, Mark, Still, StillPair, Table, Tag } from "../visuals";
+import { Mockup, MockupPair } from "../mockups";
 
 const WLSHARE = "https://github.com/andrewtheguy/wlshare";
 const RELEASES = `${WLSHARE}/releases`;
@@ -301,12 +302,12 @@ username = "me"          # leave out under [password]
 password_ref = "wayland"
 # virtual_displays = 2   # on sway, a second headless output`}</code>
           </pre>
-          <Still
+          <Mockup
             name="wlshare-picker"
             caption={
               <>
                 The picker on a <code>wlshare</code> target: the size following the window, sound as Opus or FLAC, the
-                camera and microphone, and wlshare's four pictures.
+                camera and microphone, and wlshare's pictures in their two kinds, <em>Adaptive</em> chosen and its <em>Video</em> under it.
               </>
             }
           />
@@ -894,14 +895,14 @@ vncviewer 192.0.2.12::5900`}</code>
             should be the one wlshare logged when it started. It then asks for the account's username and password
             under <code>[pam]</code>, or for the password alone under <code>[password]</code>.
           </p>
-          <StillPair
+          <MockupPair
             items={[
               {
-                name: "wlshare-tigervnc-fingerprint",
+                name: "tigervnc-fingerprint",
                 caption: <>The fingerprint TigerVNC shows: the one wlshare logged when it made its key.</>,
               },
               {
-                name: "wlshare-tigervnc-login",
+                name: "tigervnc-login",
                 caption: (
                   <>
                     Under <code>[pam]</code>, the account's username and password, asked once RSA-AES has

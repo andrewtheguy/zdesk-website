@@ -3,6 +3,7 @@ import { pagePath } from "../../content";
 import ICON from "../icons";
 import { type GuideText } from "../links";
 import { Clip, Compare, Mark, Still, StillPair, Table, Tag } from "../visuals";
+import { Mockup, MockupPair } from "../mockups";
 
 const WLSHARE = "https://github.com/andrewtheguy/wlshare";
 const RELEASES = `${WLSHARE}/releases`;
@@ -262,11 +263,11 @@ username = "me"          # leave out under [password]
 password_ref = "wayland"
 # virtual_displays = 2   # on sway, a second headless output`}</code>
           </pre>
-          <Still
+          <Mockup
             name="wlshare-picker"
             caption={
               <>
-                <code>wlshare</code> 目标上的选择器：跟随窗口的尺寸、Opus 或 FLAC 的声音、摄像头和麦克风，以及 wlshare 的四种画面。
+                <code>wlshare</code> 目标上的选择器：跟随窗口的尺寸、Opus 或 FLAC 的声音、摄像头和麦克风，以及分为两类的 wlshare 画面：选中 <em>Adaptive</em>，其下选中 <em>Video</em>。
               </>
             }
           />
@@ -746,14 +747,14 @@ vncviewer 192.0.2.12::5900`}</code>
           <p>
             在 <code>[pam]</code> 或 <code>[password]</code> 下，它会先显示服务器密钥的指纹，该指纹应与 wlshare 启动时记入日志的相同。随后，在 <code>[pam]</code> 下它询问账户的用户名和密码，在 <code>[password]</code> 下只询问密码。
           </p>
-          <StillPair
+          <MockupPair
             items={[
               {
-                name: "wlshare-tigervnc-fingerprint",
+                name: "tigervnc-fingerprint",
                 caption: <>TigerVNC 显示的指纹：即 wlshare 生成密钥时记入日志的那个。</>,
               },
               {
-                name: "wlshare-tigervnc-login",
+                name: "tigervnc-login",
                 caption: (
                   <>
                     <code>[pam]</code> 下询问账户的用户名和密码，此时连接已由 RSA-AES 加密。

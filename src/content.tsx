@@ -333,7 +333,7 @@ export const content: Record<Locale, Content> = {
       ),
       desktop: "On a Linux desktop, with a browser and a keychain (GNOME Keyring or KWallet) on the same machine, the control plane can run gateways instead, each with its own config:",
       steps: (
-        <>It listens on loopback only, at <code>http://zdesk.localhost:52380</code>. Press <kbd>n</kbd> to create an instance, <kbd>e</kbd> to add a target to its config, <kbd>p</kbd> to encrypt the target's password, <kbd>s</kbd> to start the instance and <kbd>o</kbd> to open it in the browser. <a href={`${en.guide}#local-instances`}>Local instances</a> lists every key.</>
+        <>It listens on loopback only, at <code>http://zdesk.localhost:52380</code>. Press <kbd>n</kbd> to create an instance and add its first target on the screens that open, <kbd>e</kbd> to configure it later, <kbd>s</kbd> to start it and <kbd>o</kbd> to open it in the browser. <a href={`${en.guide}#local-instances`}>Local instances</a> lists every key.</>
       ),
     },
     docs: (
@@ -538,7 +538,7 @@ export const content: Record<Locale, Content> = {
       ),
       desktop: "在 Linux 桌面上，浏览器和密钥环（GNOME Keyring 或 KWallet）都在本机，也可以改用控制面来运行网关，每个网关都有自己的配置：",
       steps: (
-        <>它只监听回环地址，位于 <code>http://zdesk.localhost:52380</code>。按 <kbd>n</kbd> 创建实例，按 <kbd>e</kbd> 在其配置中添加目标，按 <kbd>p</kbd> 加密目标的密码，按 <kbd>s</kbd> 启动实例，按 <kbd>o</kbd> 在浏览器中打开它。<a href={`${zhCN.guide}#local-instances`}>本地实例</a>列出了所有按键。</>
+        <>它只监听回环地址，位于 <code>http://zdesk.localhost:52380</code>。按 <kbd>n</kbd> 创建实例，并在随后打开的界面上添加它的第一个目标；之后按 <kbd>e</kbd> 配置它，按 <kbd>s</kbd> 启动实例，按 <kbd>o</kbd> 在浏览器中打开它。<a href={`${zhCN.guide}#local-instances`}>本地实例</a>列出了所有按键。</>
       ),
     },
     docs: (
@@ -735,7 +735,7 @@ export const content: Record<Locale, Content> = {
       ),
       desktop: "在 Linux 桌面上，瀏覽器和金鑰圈（GNOME Keyring 或 KWallet）都在本機，也可以改用控制平面來執行閘道，每個閘道都有自己的設定：",
       steps: (
-        <>它只監聽回送位址，位於 <code>http://zdesk.localhost:52380</code>。按 <kbd>n</kbd> 建立執行個體，按 <kbd>e</kbd> 在其設定中新增目標，按 <kbd>p</kbd> 加密目標的密碼，按 <kbd>s</kbd> 啟動執行個體，按 <kbd>o</kbd> 在瀏覽器中開啟它。<a href={`${zhTW.guide}#local-instances`}>本機執行個體</a>列出了所有按鍵。</>
+        <>它只監聽回送位址，位於 <code>http://zdesk.localhost:52380</code>。按 <kbd>n</kbd> 建立執行個體，並在隨後開啟的畫面上新增它的第一個目標；之後按 <kbd>e</kbd> 設定它，按 <kbd>s</kbd> 啟動執行個體，按 <kbd>o</kbd> 在瀏覽器中開啟它。<a href={`${zhTW.guide}#local-instances`}>本機執行個體</a>列出了所有按鍵。</>
       ),
     },
     docs: (
