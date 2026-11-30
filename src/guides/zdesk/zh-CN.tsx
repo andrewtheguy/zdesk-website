@@ -3,6 +3,7 @@ import { pagePath, REPO } from "../../content";
 import ICON from "../icons";
 import { repo, type GuideText } from "../links";
 import { Clip, Compare, Groups, Keys, Mark, Options, Part, Routes, Still, Table, Tag, TwoDisplays } from "../visuals";
+import { Mockup } from "../mockups";
 
 const guide: GuideText = {
   intro: (
@@ -116,7 +117,7 @@ const guide: GuideText = {
           <p>
             登录后页面显示目标选择器。点选一个目标会将其展开，其下显示选项，点击 Start 即以这些选项连接。这些选项按会话选择，在会话期间保持不变，并由浏览器按目标记住；它们都不是配置项。
           </p>
-          <Still name="rdp-picker" caption={<><code>rdp</code> 目标的选择器：尺寸跟随窗口，声音使用 FLAC，图形管道始终直通，并以 High quality 绘制。</>} />
+          <Mockup name="rdp-picker" caption={<><code>rdp</code> 目标的选择器：尺寸跟随窗口，声音使用 FLAC，图形管道始终直通，并以 High quality 绘制。</>} />
           <Options
             items={[
               { id: "size", icon: "size", title: "尺寸", body: "保持一个尺寸，或跟随窗口" },

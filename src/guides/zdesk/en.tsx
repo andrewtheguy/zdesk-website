@@ -3,6 +3,7 @@ import { pagePath, REPO } from "../../content";
 import ICON from "../icons";
 import { repo, type GuideText } from "../links";
 import { Clip, Compare, Groups, Keys, Mark, Options, Part, Routes, Still, Table, Tag, TwoDisplays } from "../visuals";
+import { Mockup } from "../mockups";
 
 const guide: GuideText = {
   intro: (
@@ -154,7 +155,7 @@ const guide: GuideText = {
             Start connects with them. They are chosen per session, held for its life, and remembered by the browser per
             target; none is a config key.
           </p>
-          <Still name="rdp-picker" caption={<>The picker on an <code>rdp</code> target: the size following the window, sound as FLAC, and the pipeline always passed through and drawn High quality.</>} />
+          <Mockup name="rdp-picker" caption={<>The picker on an <code>rdp</code> target: the size following the window, sound as FLAC, and the pipeline always passed through and drawn High quality.</>} />
           <Options
             items={[
               { id: "size", icon: "size", title: "Size", body: "Keep one size, or follow the window" },

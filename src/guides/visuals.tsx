@@ -216,17 +216,13 @@ export function TwoDisplays({ first, second, drag }: { first: ReactNode; second:
 // wider than 1600 pixels has a copy that wide beside it, `<name>-1600.webp`, for a 1x screen.
 const STILLS = {
   "ipad-soft-keyboard": [2266, 1488],
-  "rdp-picker": [940, 1000],
   "windows-retina": [3456, 2234],
   "wlshare-retina": [3456, 2234],
   "local-instance": [3456, 2234],
   "wlshare-sway": [3456, 2234],
   "wlshare-plain-vnc": [3456, 2234],
   "wlshare-lxqt": [3456, 2234],
-  "wlshare-picker": [940, 820],
   "wlshare-tigervnc": [3456, 2234],
-  "wlshare-tigervnc-fingerprint": [1280, 600],
-  "wlshare-tigervnc-login": [1280, 600],
 } as const;
 
 export type StillName = keyof typeof STILLS;

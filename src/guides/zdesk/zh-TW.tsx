@@ -3,6 +3,7 @@ import { pagePath, REPO } from "../../content";
 import ICON from "../icons";
 import { repo, type GuideText } from "../links";
 import { Clip, Compare, Groups, Keys, Mark, Options, Part, Routes, Still, Table, Tag, TwoDisplays } from "../visuals";
+import { Mockup } from "../mockups";
 
 const guide: GuideText = {
   intro: (
@@ -146,7 +147,7 @@ const guide: GuideText = {
             登入後頁面會顯示目標選擇器。點選一個目標會將它展開，下方顯示其選項，按下 Start
             即以這些選項連線。這些選項依工作階段選擇，在工作階段期間維持不變，並由瀏覽器依目標記住；它們都不是設定項。
           </p>
-          <Still name="rdp-picker" caption={<><code>rdp</code> 目標的選擇器：尺寸跟隨視窗，聲音使用 FLAC，圖形管線始終直通，並以 High quality 繪製。</>} />
+          <Mockup name="rdp-picker" caption={<><code>rdp</code> 目標的選擇器：尺寸跟隨視窗，聲音使用 FLAC，圖形管線始終直通，並以 High quality 繪製。</>} />
           <Options
             items={[
               { id: "size", icon: "size", title: "尺寸", body: "維持一個尺寸，或跟隨視窗" },
