@@ -55,6 +55,11 @@ const guide: GuideText = {
             ]}
           />
           <p>
+            代理伺服器也可以把閘道放在某個網站的路徑下提供，例如 <code>https://example.com/zdesk/</code>，而不必給它獨立的來源：設定{" "}
+            <code>[server].base_path = "/zdesk"</code>，並原封不動地轉送該路徑（在 Caddy 中用 <code>handle /zdesk*</code>，而不是{" "}
+            <code>handle_path</code>）。閘道之後只在該路徑下回應，登入也只在該路徑下有效。
+          </p>
+          <p>
             <strong>WebCodecs</strong>，用於遠端以視訊形式傳送的畫面：<code>VideoDecoder</code> 用於 wlshare 的
             H.264 或 VP9、高效能模式 Mac 的 HEVC 或 H.264，以及 RDP 主機的
             H.264。沒有它時，用戶端仍然可以啟動，閘道的圖塊、標準模式 Mac 的 Adaptive 畫面、wlshare 的漸進式圖塊以及不含
