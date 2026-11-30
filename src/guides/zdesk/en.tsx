@@ -464,7 +464,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             pasting, and it is what <code>password_ref</code> says. <code>vnc_password_ref</code> names a VNC server's
             own password the same way. Nothing secret is in either output, so it can go wherever the config is
             assembled: an editor, a Helm values file, a templated ConfigMap. A local instance's config is the TUI's to
-            write: a target's password row on its configure screens takes a new password, or one another target
+            write: a target's password ref row on its configure screens takes a new password, or one another target
             already names, and writes both tables itself.
           </p>
           <p>
@@ -1241,7 +1241,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             the first time, then hands each worker only the key to its own config. An instance config copied from
             another account's keychain does not open under this one: remove its <code>[master]</code>, empty each
             value under <code>[passwords]</code> (<code>name = ""</code>) so the names its targets refer to are still
-            there, and set each password again from its target's password row (<kbd>e</kbd>). The first one saved
+            there, and set each password again from its target's password ref row (<kbd>e</kbd>). The first one saved
             writes a new <code>[master]</code>.
           </p>
           <h3>Logging in with a PIN</h3>
