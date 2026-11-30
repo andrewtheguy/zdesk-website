@@ -439,8 +439,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             加密，它只讀取設定。名稱在貼上時由你決定，也就是 <code>password_ref</code> 寫的名稱。
             <code>vnc_password_ref</code> 以同樣方式指明 VNC
             伺服器自己的密碼。兩個輸出中都沒有機密資訊，因此可以放在任何組裝設定的地方：編輯器、Helm values
-            檔案、範本化的 ConfigMap。本機執行個體的設定由 TUI 負責寫入：它的 <kbd>p</kbd>{" "}
-            會詢問名稱和密碼，並自己寫入兩個表格。
+            檔案、範本化的 ConfigMap。本機執行個體的設定由 TUI 負責寫入：在其設定畫面上，目標的密碼一列可以輸入新密碼，或選用其他目標已經指明的密碼，並自己寫入兩個表格。
           </p>
           <p>
             值也可以留空，<code>workstation = ""</code>
@@ -1093,15 +1092,10 @@ vnc_password_ref = "workstation-vnc"`}</code>
               [
                 ["e"],
                 <>
-                  用 <code>$VISUAL</code> 或 <code>$EDITOR</code>（<code>vi</code>，Windows 上為記事本）編輯其{" "}
-                  <code>zdesk.toml</code>；編輯會經過檢查，在執行個體重新啟動後生效
-                </>,
-              ],
-              [
-                ["p"],
-                <>
-                  把密碼加密到其 <code>[passwords]</code> 中，會詢問名稱和密碼；沒有 <code>[master]</code>{" "}
-                  的設定會先得到一個
+                  在 TUI 自己的畫面上設定它：目標及其密碼，以及設定的其餘部分；每個值輸入時即檢查，儲存前逐行列出將寫入的內容。在畫面中按{" "}
+                  <kbd>f</kbd> 可用 <code>$VISUAL</code> 或 <code>$EDITOR</code>（<code>vi</code>，Windows
+                  上為記事本）編輯 <code>zdesk.toml</code>。無法剖析的設定會顯示其錯誤，按 Enter
+                  即在編輯器中開啟，清單中標為 <code>invalid</code>。變更在執行個體重新啟動後生效
                 </>,
               ],
               [["s", "x", "r"], "啟動、停止、重新啟動執行個體"],
@@ -1160,7 +1154,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             指明了加密密碼的設定需要主密碼才能啟動（請見<a href="#target-passwords">目標密碼</a>）。TUI
             從鑰匙圈中取得主密碼，第一次時在那裡產生，然後只把每個 worker
             自己設定的金鑰交給它。從另一個帳號的鑰匙圈複製來的執行個體設定在本帳號下無法開啟：刪除其{" "}
-            <code>[master]</code> 和 <code>[passwords]</code>，再用 <kbd>p</kbd> 重新設定每個密碼。
+            <code>[master]</code> 和 <code>[passwords]</code>，再在每個目標的密碼一列（<kbd>e</kbd>）重新設定密碼。
           </p>
           <h3>以 PIN 登入</h3>
           <Flow

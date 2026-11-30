@@ -463,7 +463,8 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             pasting, and it is what <code>password_ref</code> says. <code>vnc_password_ref</code> names a VNC server's
             own password the same way. Nothing secret is in either output, so it can go wherever the config is
             assembled: an editor, a Helm values file, a templated ConfigMap. A local instance's config is the TUI's to
-            write: its <kbd>p</kbd> asks for the name and the password and writes both tables itself.
+            write: a target's password row on its configure screens takes a new password, or one another target
+            already names, and writes both tables itself.
           </p>
           <p>
             A value may also be left empty, <code>workstation = ""</code>, as a placeholder for a password not set yet:
@@ -1163,15 +1164,12 @@ vnc_password_ref = "workstation-vnc"`}</code>
               [
                 ["e"],
                 <>
-                  edit its <code>zdesk.toml</code> in <code>$VISUAL</code> or <code>$EDITOR</code> (<code>vi</code>, or
-                  Notepad on Windows); the edit is checked, and applies when the instance is restarted
-                </>,
-              ],
-              [
-                ["p"],
-                <>
-                  encrypt a password into its <code>[passwords]</code>, asking for the name and the password; a config
-                  without <code>[master]</code> gets one first
+                  configure it on the TUI's own screens: its targets and their passwords, and the rest of its config,
+                  each value checked as it is entered and each save shown line by line before it is written.{" "}
+                  <kbd>f</kbd> there edits <code>zdesk.toml</code> in <code>$VISUAL</code> or <code>$EDITOR</code>
+                  (<code>vi</code>, or Notepad on Windows). A config that does not parse is shown with its error, and
+                  Enter opens it there; the list marks it <code>invalid</code>. Changes apply when the instance is
+                  restarted
                 </>,
               ],
               [["s", "x", "r"], "start, stop, restart it"],
@@ -1231,7 +1229,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             <a href="#target-passwords">Target passwords</a>). The TUI takes it from the keychain, generating one there
             the first time, then hands each worker only the key to its own config. An instance config copied from
             another account's keychain does not open under this one: remove its <code>[master]</code> and{" "}
-            <code>[passwords]</code> and set each password again with <kbd>p</kbd>.
+            <code>[passwords]</code> and set each password again from its target's password row (<kbd>e</kbd>).
           </p>
           <h3>Logging in with a PIN</h3>
           <Flow
