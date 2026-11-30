@@ -49,6 +49,14 @@ const guide: GuideText = {
             ]}
           />
           <p>
+            代理也可以把网关放在某个网站的路径下提供，例如 <code>https://example.com/zdesk/</code>，而不必给它单独的源：设置{" "}
+            <code>[server].base_path = "/zdesk"</code>，并按完整路径段、区分大小写地原样转发该路径（在 Caddy 中用{" "}
+            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 配合 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。网关随后只在该路径下响应。
+          </p>
+          <p>
+            路径不是安全边界：同一个源上提供的其他任何内容都可以带着你的登录调用网关。只和你像信任网关一样信任的网站共用一个源，否则请给网关单独的源。
+          </p>
+          <p>
             <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。没有它时，客户端仍然可以启动，网关的图块、标准模式 Mac 的 Adaptive 画面、wlshare 的渐进式图块以及不含 H.264 的 RDP 管道在任何浏览器中都能工作。
           </p>
           <Groups

@@ -55,6 +55,17 @@ const guide: GuideText = {
             ]}
           />
           <p>
+            A proxy can serve the gateway under a path of a site, such as <code>https://example.com/zdesk/</code>,
+            rather than on an origin of its own: set <code>[server].base_path = "/zdesk"</code> and pass the path
+            through unchanged, matched as a whole segment and case-sensitively (in Caddy, <code>@zdesk path_regexp ^/zdesk(/|$)</code> with{" "}
+            <code>handle @zdesk</code>, not <code>handle_path</code>). The gateway then answers only under that path.
+          </p>
+          <p>
+            A path is not a security boundary: anything else served on the same origin can call the gateway with your
+            login. Share an origin only with sites you trust as much as the gateway, and give it an origin of its own
+            otherwise.
+          </p>
+          <p>
             <strong>WebCodecs</strong> for the pictures a remote sends as video: <code>VideoDecoder</code> for
             wlshare's H.264 or VP9, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The client still starts
             without it, and the gateway's tiles, a Standard Mac's Adaptive picture, wlshare's progressive tiles and an
