@@ -50,8 +50,8 @@ const guide: GuideText = {
           />
           <p>
             代理也可以把网关放在某个网站的路径下提供，例如 <code>https://example.com/zdesk/</code>，而不必给它单独的源：设置{" "}
-            <code>[server].base_path = "/zdesk"</code>，并按完整路径段原样转发该路径（在 Caddy 中用{" "}
-            <code>@zdesk path /zdesk /zdesk/*</code> 配合 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。网关随后只在该路径下响应。
+            <code>[server].base_path = "/zdesk"</code>，并按完整路径段、区分大小写地原样转发该路径（在 Caddy 中用{" "}
+            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 配合 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。网关随后只在该路径下响应。
           </p>
           <p>
             路径不是安全边界：同一个源上提供的其他任何内容都可以带着你的登录调用网关。只和你像信任网关一样信任的网站共用一个源，否则请给网关单独的源。

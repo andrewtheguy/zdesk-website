@@ -57,7 +57,7 @@ const guide: GuideText = {
           <p>
             A proxy can serve the gateway under a path of a site, such as <code>https://example.com/zdesk/</code>,
             rather than on an origin of its own: set <code>[server].base_path = "/zdesk"</code> and pass the path
-            through unchanged, matched as a whole segment (in Caddy, <code>@zdesk path /zdesk /zdesk/*</code> with{" "}
+            through unchanged, matched as a whole segment and case-sensitively (in Caddy, <code>@zdesk path_regexp ^/zdesk(/|$)</code> with{" "}
             <code>handle @zdesk</code>, not <code>handle_path</code>). The gateway then answers only under that path.
           </p>
           <p>

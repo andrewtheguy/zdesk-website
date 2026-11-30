@@ -56,8 +56,8 @@ const guide: GuideText = {
           />
           <p>
             代理伺服器也可以把閘道放在某個網站的路徑下提供，例如 <code>https://example.com/zdesk/</code>，而不必給它獨立的來源：設定{" "}
-            <code>[server].base_path = "/zdesk"</code>，並以完整的路徑區段原封不動地轉送該路徑（在 Caddy 中用{" "}
-            <code>@zdesk path /zdesk /zdesk/*</code> 搭配 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。閘道之後只在該路徑下回應。
+            <code>[server].base_path = "/zdesk"</code>，並以完整的路徑區段、區分大小寫地原封不動轉送該路徑（在 Caddy 中用{" "}
+            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 搭配 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。閘道之後只在該路徑下回應。
           </p>
           <p>
             路徑不是安全邊界：同一個來源上提供的其他任何內容，都能帶著你的登入呼叫閘道。只和你像信任閘道一樣信任的網站共用來源，否則請給閘道獨立的來源。
