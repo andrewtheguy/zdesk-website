@@ -1154,7 +1154,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             指明了加密密碼的設定需要主密碼才能啟動（請見<a href="#target-passwords">目標密碼</a>）。TUI
             從鑰匙圈中取得主密碼，第一次時在那裡產生，然後只把每個 worker
             自己設定的金鑰交給它。從另一個帳號的鑰匙圈複製來的執行個體設定在本帳號下無法開啟：刪除其{" "}
-            <code>[master]</code> 和 <code>[passwords]</code>，再在每個目標的密碼一列（<kbd>e</kbd>）重新設定密碼。
+            <code>[master]</code>，把 <code>[passwords]</code> 下的每個值改為空（<code>name = ""</code>），讓目標參照的名稱仍然存在，再在每個目標的密碼一列（<kbd>e</kbd>）重新設定密碼。儲存的第一個密碼會寫入新的 <code>[master]</code>。
           </p>
           <h3>以 PIN 登入</h3>
           <Flow

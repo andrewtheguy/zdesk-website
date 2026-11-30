@@ -944,7 +944,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
             <code>order = ["work", "home"]</code>
           </pre>
           <p>
-            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code> 和 <code>[passwords]</code>，再在每个目标的密码一行（<kbd>e</kbd>）重新设置密码。
+            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code>，把 <code>[passwords]</code> 下的每个值改为空（<code>name = ""</code>），让目标引用的名称仍然存在，再在每个目标的密码一行（<kbd>e</kbd>）重新设置密码。保存的第一个密码会写入新的 <code>[master]</code>。
           </p>
           <h3>用 PIN 登录</h3>
           <Flow

@@ -1228,8 +1228,10 @@ vnc_password_ref = "workstation-vnc"`}</code>
             A config that names encrypted passwords needs the master password to start (see{" "}
             <a href="#target-passwords">Target passwords</a>). The TUI takes it from the keychain, generating one there
             the first time, then hands each worker only the key to its own config. An instance config copied from
-            another account's keychain does not open under this one: remove its <code>[master]</code> and{" "}
-            <code>[passwords]</code> and set each password again from its target's password row (<kbd>e</kbd>).
+            another account's keychain does not open under this one: remove its <code>[master]</code>, empty each
+            value under <code>[passwords]</code> (<code>name = ""</code>) so the names its targets refer to are still
+            there, and set each password again from its target's password row (<kbd>e</kbd>). The first one saved
+            writes a new <code>[master]</code>.
           </p>
           <h3>Logging in with a PIN</h3>
           <Flow
