@@ -1175,6 +1175,14 @@ vnc_password_ref = "workstation-vnc"`}</code>
               ],
               [["s", "x", "r"], "start, stop, restart it"],
               [["a"], "start every stopped one"],
+              [["m"], "rename a stopped one; it moves to its new name's address"],
+              [
+                ["D"],
+                <>
+                  delete a stopped one with everything in its directory, its passwords included, once the word{" "}
+                  <code>delete</code> is typed
+                </>,
+              ],
               [["o"], "open a running one in the browser"],
               [["Enter"], "show its settings"],
               [["R"], "rescan the instances directory and reload the TUI settings"],
