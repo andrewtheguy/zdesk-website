@@ -69,7 +69,7 @@ const guide: GuideText = {
             <em>High quality</em> 或 <em>H.264 region</em> 下的 RDP 管線，以及 wlshare 的 <em>Tiles</em> 和{" "}
             <em>Fully lossless</em>。兩者都沒有時，用戶端仍然可以啟動，閘道的圖塊和標準模式 Mac 的 Adaptive
             畫面在任何瀏覽器中都能運作。瀏覽器的解碼器拒絕 Mac 的 HEVC 時，如果閘道提供選用的軟體解碼器，且瀏覽器支援
-            WebAssembly SIMD、WebGL 2 和跨來源隔離，頁面可以自行解碼。
+            WebCodecs、WebAssembly SIMD、支援 Display P3 的 WebGL 2 和跨來源隔離，頁面可以自行解碼。
           </p>
           <Groups
             groups={[
@@ -101,7 +101,7 @@ const guide: GuideText = {
           />
           <p>
             頁面會事先詢問瀏覽器的解碼器能否解碼 Mac 的 HEVC 和 RDP 主機的
-            H.264：解碼器拒絕時，選擇器會將其變灰並說明原因。它也會詢問 wlshare 的 H.264，即 wlshare
+            H.264：解碼器拒絕時（HEVC 則是頁面也無法自行解碼時），選擇器會將其變灰並說明原因。它也會詢問 wlshare 的 H.264，即 wlshare
             編碼所用的 High 設定檔（profile）：解碼器拒絕它時，<code>wlshare</code> 目標的 <em>Video</em> 和{" "}
             <em>Settles to lossless</em> 會變灰，只剩下由頁面自行解碼的圖塊。它也會詢問 wlshare 的 VP9 4:4:4：解碼器拒絕它時，<em>VP9 4:4:4</em>{" "}
             會變灰，Safari 的解碼器就是如此。Mac 的 H.264 不事先詢問：它提供給所有具備{" "}
@@ -251,7 +251,7 @@ const guide: GuideText = {
             Opus，或無損的 FLAC。不帶聲音啟動的工作階段不向遠端要求聲音，因此主機會繼續在原本的地方播放。工作階段中的 Mute
             和 Unmute 只改變這個瀏覽器是否收聽。手機、平板和 Safari 以靜音啟動。沒有 <code>AudioDecoder</code>{" "}
             的瀏覽器會把 Sound 變灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版無法解碼
-            FLAC：頁面會事先試著解碼一段 FLAC 樣本，解碼失敗時把 FLAC 變灰並說明原因，因此在那裡勾選 Sound 就是使用 Opus。在高效能模式 Mac 上，這類瀏覽器中選單的 Audio 按鈕會顯示{" "}
+            FLAC：頁面會事先試著解碼一段 FLAC 樣本，解碼失敗時把 FLAC 變灰並說明原因，因此在那裡勾選 Sound 就是使用 Opus。在高效能模式 Mac 上，沒有 <code>AudioDecoder</code> 的瀏覽器中選單的 Audio 按鈕會顯示{" "}
             <em>Audio not supported</em>，無法解碼 Mac 的 AAC-ELD 的瀏覽器中則顯示 <em>AAC-ELD not supported</em>。
           </p>
 

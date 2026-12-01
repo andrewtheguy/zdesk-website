@@ -73,8 +73,8 @@ const guide: GuideText = {
             <em>Tiles</em> and <em>Fully lossless</em>, needs WebGL 2 and a cross-origin isolated page instead (see{" "}
             <a href="#windows">Windows</a>). The client still starts without either, and the gateway's tiles and a
             Standard Mac's Adaptive picture work anywhere. Where the browser's decoder refuses a Mac's HEVC, the page can
-            decode it itself, if the gateway serves the optional software decoder and the browser has WebAssembly SIMD,
-            WebGL 2 and a cross-origin isolated page.
+            decode it itself, if the gateway serves the optional software decoder and the browser has WebCodecs,
+            WebAssembly SIMD, WebGL 2 with Display P3 and a cross-origin isolated page.
           </p>
           <Groups
             groups={[
@@ -110,7 +110,7 @@ const guide: GuideText = {
           />
           <p>
             The page asks the browser's decoder beforehand about the Mac's HEVC and the RDP host's H.264: the picker
-            greys them, with the reason, where the decoder refuses them. It asks about wlshare's H.264 too, at the High
+            greys them, with the reason, where the decoder refuses them and, for the HEVC, the page cannot decode it either. It asks about wlshare's H.264 too, at the High
             profile wlshare codes: where the decoder refuses it, a <code>wlshare</code> target's <em>Video</em> and{" "}
             <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself. It asks about
             wlshare's VP9 at 4:4:4 as well, and greys <em>VP9 4:4:4</em> where the decoder refuses it, as Safari's
@@ -265,7 +265,8 @@ const guide: GuideText = {
             keeps playing where it did. In the session, Mute and Unmute change only whether this browser listens. A
             phone, a tablet and Safari start muted. A browser without <code>AudioDecoder</code> greys Sound. Safari's{" "}
             <code>AudioDecoder</code> fails FLAC as of 27.2: the page decodes a sample of FLAC beforehand and greys
-            FLAC, with the reason, where that fails, so ticking Sound there takes Opus. On a High Performance Mac the menu's Audio button reads <em>Audio not supported</em> in such a browser, and{" "}
+            FLAC, with the reason, where that fails, so ticking Sound there takes Opus. On a High Performance Mac the
+            menu's Audio button reads <em>Audio not supported</em> in a browser without <code>AudioDecoder</code>, and{" "}
             <em>AAC-ELD not supported</em> in one that cannot decode the Mac's AAC-ELD.
           </p>
 

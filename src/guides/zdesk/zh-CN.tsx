@@ -57,7 +57,7 @@ const guide: GuideText = {
             路径不是安全边界：同一个源上提供的其他任何内容都可以带着你的登录调用网关。只和你像信任网关一样信任的网站共用一个源，否则请给网关单独的源。
           </p>
           <p>
-            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。页面的合成器则需要 WebGL 2 和跨源隔离的页面（见 <a href="#windows">Windows</a>），它合成 <em>High quality</em> 或 <em>H.264 region</em> 下的 RDP 管道，以及 wlshare 的 <em>Tiles</em> 和 <em>Fully lossless</em>。两者都没有时，客户端仍然可以启动，网关的图块和标准模式 Mac 的 Adaptive 画面在任何浏览器中都能工作。浏览器的解码器拒绝 Mac 的 HEVC 时，如果网关提供可选的软件解码器，且浏览器支持 WebAssembly SIMD、WebGL 2 和跨源隔离，页面可以自己解码它。
+            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。页面的合成器则需要 WebGL 2 和跨源隔离的页面（见 <a href="#windows">Windows</a>），它合成 <em>High quality</em> 或 <em>H.264 region</em> 下的 RDP 管道，以及 wlshare 的 <em>Tiles</em> 和 <em>Fully lossless</em>。两者都没有时，客户端仍然可以启动，网关的图块和标准模式 Mac 的 Adaptive 画面在任何浏览器中都能工作。浏览器的解码器拒绝 Mac 的 HEVC 时，如果网关提供可选的软件解码器，且浏览器支持 WebCodecs、WebAssembly SIMD、支持 Display P3 的 WebGL 2 和跨源隔离，页面可以自己解码它。
           </p>
           <Groups
             groups={[
@@ -88,7 +88,7 @@ const guide: GuideText = {
             ]}
           />
           <p>
-            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时，选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
+            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时（HEVC 则是页面也无法自己解码时），选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
           </p>
 
           <h3>在桌面、手机或平板上</h3>
@@ -212,7 +212,7 @@ const guide: GuideText = {
             声音（Sound）
           </Part>
           <p>
-            Opus，或无损的 FLAC。不带声音启动的会话不向远程请求声音，因此主机会继续在原来的地方播放。会话中的 Mute 和 Unmute 只改变本浏览器是否收听。手机、平板和 Safari 以静音启动。没有 <code>AudioDecoder</code> 的浏览器会把 Sound 置灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版无法解码 FLAC：页面会事先试解一段 FLAC 样本，解码失败时将 FLAC 置灰并说明原因，因此在那里勾选 Sound 即使用 Opus。在高性能模式 Mac 上，这类浏览器中菜单的 Audio 按钮显示 <em>Audio not supported</em>，无法解码 Mac 的 AAC-ELD 的浏览器中则显示 <em>AAC-ELD not supported</em>。
+            Opus，或无损的 FLAC。不带声音启动的会话不向远程请求声音，因此主机会继续在原来的地方播放。会话中的 Mute 和 Unmute 只改变本浏览器是否收听。手机、平板和 Safari 以静音启动。没有 <code>AudioDecoder</code> 的浏览器会把 Sound 置灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版无法解码 FLAC：页面会事先试解一段 FLAC 样本，解码失败时将 FLAC 置灰并说明原因，因此在那里勾选 Sound 即使用 Opus。在高性能模式 Mac 上，没有 <code>AudioDecoder</code> 的浏览器中菜单的 Audio 按钮显示 <em>Audio not supported</em>，无法解码 Mac 的 AAC-ELD 的浏览器中则显示 <em>AAC-ELD not supported</em>。
           </p>
 
           <Part id="passthrough" icon="picture">
