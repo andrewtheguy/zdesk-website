@@ -378,17 +378,27 @@ Description=sway session
 BindsTo=graphical-session.target`}</code>
           </pre>
           <p>
-            合成器在其通訊端建立後，把環境交給使用者管理員並啟動 target，寫在 sway 設定的最後（labwc 則從{" "}
-            <code>~/.config/labwc/autostart</code> 執行同樣的兩行）：
+            合成器在其通訊端建立後，把環境交給使用者管理員並啟動 target，寫在 sway 設定的最後：
           </p>
           <pre>
             <code>{`exec systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP \\
     && systemctl --user start sway-session.target`}</code>
           </pre>
+          <p>
+            labwc 在通訊端建立後以 <code>sh</code> 執行 <code>~/.config/labwc/autostart</code>，因此那裡的兩個指令各占一行，不加
+            sway 的 <code>exec</code>：在 shell 指令碼中，<code>exec</code> 會在 target 啟動之前取代掉指令碼。它的單元和 target
+            與 sway 的相同，只是把 sway 換成 labwc：執行 <code>/usr/bin/labwc</code> 的{" "}
+            <code>labwc-headless.service</code>，以及 <code>labwc-session.target</code>。
+          </p>
+          <pre>
+            <code>{`# ~/.config/labwc/autostart
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+systemctl --user start labwc-session.target`}</code>
+          </pre>
           <pre>
             <code>{`loginctl enable-linger "$USER"
 systemctl --user daemon-reload
-systemctl --user enable --now sway-headless.service wlshare.service`}</code>
+systemctl --user enable --now sway-headless.service wlshare.service   # labwc 上改為 labwc-headless.service`}</code>
           </pre>
           <p>
             結束時若只停止工作階段 target，wlshare 會對著已經不存在的合成器不斷重新啟動，因此合成器的單元會自行停止{" "}

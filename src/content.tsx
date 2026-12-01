@@ -171,7 +171,7 @@ export interface Content {
   noCompat: ReactNode;
   quickStart: ReactNode;
   installNotes: Record<Platform, ReactNode>;
-  serve: { heading: ReactNode; intro: ReactNode; edit: ReactNode; secrets: ReactNode; example: ReactNode; steps: ReactNode };
+  serve: { heading: ReactNode; intro: ReactNode; edit: ReactNode; master: ReactNode; secrets: ReactNode; example: ReactNode; steps: ReactNode };
   tui: { heading: ReactNode; intro: ReactNode; desktop: ReactNode; steps: ReactNode };
   docs: ReactNode;
   footer: ReactNode;
@@ -240,14 +240,14 @@ export const content: Record<Locale, Content> = {
         icon: "terminal",
         title: "Linux through wlshare",
         body: (
-          <>Our own VNC server for wlroots compositors, <a href={en.wlshare}>wlshare</a>, gives zDesk what plain VNC lacks: screen density, sound and a choice of outputs. Other RDP and VNC servers connect through each protocol's baseline.</>
+          <>Our own VNC server for wlroots compositors, <a href={en.wlshare}>wlshare</a>, gives zDesk what plain VNC lacks: screen density, sound and a choice of outputs. A plain VNC server connects through the protocol's baseline, at 1x and with no sound; another RDP server may work but is not tested against.</>
         ),
       },
       {
         icon: "code",
         title: "A lightweight, unprivileged gateway",
         body: (
-          <>One Rust binary serving one session at a time, and once installed it runs as an ordinary user account, with no root or administrator rights.<sup><a href="#note-code">*</a></sup> With the picture and sound decoded in the browser, it holds no decoder for them, so its memory footprint stays low. zDesk is free and open source under the <a href={LICENSE}>MIT licence</a>.</>
+          <>One Rust binary serving one session at a time, and once installed it runs as an ordinary user account, with no root or administrator rights.<sup><a href="#note-code">*</a></sup> Where the remote's picture and sound are passed through, the browser decodes them, so the gateway holds no decoder for them and its memory footprint stays low. zDesk is free and open source under the <a href={LICENSE}>MIT licence</a>.</>
         ),
         note: (
           <>* The <a href="#quick-start">quick start</a> asks for administrator rights once, to install the package and create its directories. For a gateway that never needs them, compile the zdesk binary from source or unpack it from a release package yourself, keep its config in a directory your account owns, and run it on an unprivileged port, such as the default 52380.</>
@@ -264,7 +264,7 @@ export const content: Record<Locale, Content> = {
         icon: "sharp",
         title: "Sharp at its true size",
         body: (
-          <>Windows, a High Performance Mac and wlshare follow the browser window at its screen density, so a Retina or HiDPI display shows them sharp and at their true size, with a second display (beta) in a tab of its own. A Standard Mac shows its displays at the density it reports, and plain VNC at 1x and the server's own size.</>
+          <>Windows, a High Performance Mac and wlshare's headless outputs follow the browser window at its screen density, so a Retina or HiDPI display shows them sharp and at their true size, with a second display (beta) in a tab of its own. A Standard Mac shows its displays at the density it reports, a monitor on wlshare keeps its own mode, and plain VNC shows at 1x and the server's own size.</>
         ),
       },
       {
@@ -288,7 +288,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "Your desktops",
-        body: "Windows' own Remote Desktop, macOS's built-in Screen Sharing, wlshare on Linux, or any other RDP or VNC server. Windows and macOS need nothing installed, only their own sharing switched on.",
+        body: "Windows' own Remote Desktop, macOS's built-in Screen Sharing, wlshare on Linux, or another VNC server, through the protocol's baseline. Windows and macOS need nothing installed, only their own sharing switched on.",
       },
     ],
     hops: ["localhost, an SSH tunnel or your own HTTPS reverse proxy", "RDP, VNC or wlshare"],
@@ -316,8 +316,11 @@ export const content: Record<Locale, Content> = {
       edit: (
         <>Set the web login's username in <code>[server].site_username</code>, set <code>master_password_file = "master-password"</code> under <code>[server]</code>, and replace the example <code>[[targets]]</code> entry with the remote desktop to reach. The web login's password is kept as a bcrypt hash and the target's as itself, both encrypted under a master password (see <a href={`${en.guide}#target-passwords`}>Target passwords</a>):</>
       ),
+      master: (
+        <><code>password master create</code> asks for a new master password, writes it to that file, readable by you alone, and prints a <code>[master]</code> block. Paste it into the config before going on, since the next two commands read it:</>
+      ),
       secrets: (
-        <><code>password master create</code> asks for a new master password, writes it to that file, readable by you alone, and prints a <code>[master]</code> block for the config; <code>password hash</code> prints the web login's password as an encrypted bcrypt hash, pasted as <code>site_passwd_hash</code> under <code>[server]</code>; and <code>password encrypt</code> prints one value, so run it once for each target, added under <code>[passwords]</code> by the name its <code>password_ref</code> gives. Without the example's comments, the finished config reads like this, here with a Windows, a Mac and a wlshare target:</>
+        <><code>password hash</code> prints the web login's password as an encrypted bcrypt hash, pasted as <code>site_passwd_hash</code> under <code>[server]</code>; and <code>password encrypt</code> prints one value, so run it once for each target, added under <code>[passwords]</code> by the name its <code>password_ref</code> gives. Without the example's comments, the finished config reads like this, here with a Windows, a Mac and a wlshare target:</>
       ),
       example: (
         <>For a Mac in High Performance mode (Apple silicon and macOS Sonoma 14 or later), set <code>subtype = "ard-high-performance"</code>; the <a href={en.guide}>guide</a> covers setting up each kind of target. Then start the gateway:</>
@@ -447,14 +450,14 @@ export const content: Record<Locale, Content> = {
         icon: "terminal",
         title: "通过 wlshare 连接 Linux",
         body: (
-          <><a href={zhCN.wlshare}>wlshare</a> 是我们自己为 wlroots 合成器编写的 VNC 服务器，它为 zDesk 补上了普通 VNC 所缺少的功能：屏幕密度、声音和输出选择。其他 RDP 和 VNC 服务器通过各协议的基础功能连接。</>
+          <><a href={zhCN.wlshare}>wlshare</a> 是我们自己为 wlroots 合成器编写的 VNC 服务器，它为 zDesk 补上了普通 VNC 所缺少的功能：屏幕密度、声音和输出选择。普通 VNC 服务器通过该协议的基础功能连接，以 1x 显示且没有声音；其他 RDP 服务器也许可用，但未经测试。</>
         ),
       },
       {
         icon: "code",
         title: "轻量、无需特权的网关",
         body: (
-          <>一个 Rust 二进制文件，一次服务一个会话；安装后以普通用户账户运行，无需 root 或管理员权限<sup><a href="#note-code">*</a></sup>。画面和声音在浏览器中解码，网关无需为它们保留解码器，因此内存占用很低。zDesk 是自由开源软件，采用 <a href={LICENSE}>MIT 许可证</a>。</>
+          <>一个 Rust 二进制文件，一次服务一个会话；安装后以普通用户账户运行，无需 root 或管理员权限<sup><a href="#note-code">*</a></sup>。远程的画面和声音直通时由浏览器解码，网关无需为它们保留解码器，因此内存占用很低。zDesk 是自由开源软件，采用 <a href={LICENSE}>MIT 许可证</a>。</>
         ),
         note: (
           <>* <a href="#quick-start">快速开始</a>中的安装需要一次管理员权限，用于安装软件包并创建其目录。若要完全无需特权，请自行从源代码编译 zdesk 二进制文件，或从发布的软件包中解出，将配置放在你的账户拥有的目录中，并在非特权端口（例如默认的 52380）上运行。</>
@@ -471,7 +474,7 @@ export const content: Record<Locale, Content> = {
         icon: "sharp",
         title: "按真实尺寸清晰显示",
         body: (
-          <>Windows、高性能模式的 Mac 和 wlshare 以浏览器窗口的屏幕密度跟随窗口大小，因此在 Retina 或 HiDPI 显示器上清晰且按真实尺寸显示；第二个显示器（测试版）可在单独的标签页中显示。标准模式的 Mac 按其报告的密度显示其显示器，普通 VNC 则以 1x 和服务器自身的尺寸显示。</>
+          <>Windows、高性能模式的 Mac 和 wlshare 的无头输出以浏览器窗口的屏幕密度跟随窗口大小，因此在 Retina 或 HiDPI 显示器上清晰且按真实尺寸显示；第二个显示器（测试版）可在单独的标签页中显示。标准模式的 Mac 按其报告的密度显示其显示器，wlshare 上的显示器保持其自身的模式，普通 VNC 则以 1x 和服务器自身的尺寸显示。</>
         ),
       },
       {
@@ -493,7 +496,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "你的桌面",
-        body: "Windows 自带的远程桌面、macOS 内置的屏幕共享、Linux 上的 wlshare，或任何其他 RDP 或 VNC 服务器。Windows 和 macOS 无需安装任何软件，只需打开它们自带的共享功能。",
+        body: "Windows 自带的远程桌面、macOS 内置的屏幕共享、Linux 上的 wlshare，或通过该协议基础功能连接的其他 VNC 服务器。Windows 和 macOS 无需安装任何软件，只需打开它们自带的共享功能。",
       },
     ],
     hops: ["localhost、SSH 隧道或你自己的 HTTPS 反向代理", "RDP、VNC 或 wlshare"],
@@ -521,8 +524,11 @@ export const content: Record<Locale, Content> = {
       edit: (
         <>在 <code>[server].site_username</code> 中设置网页登录的用户名，在 <code>[server]</code> 下设置 <code>master_password_file = "master-password"</code>，并把示例中的 <code>[[targets]]</code> 条目替换为要连接的远程桌面。网页登录的密码保存为 bcrypt 哈希，目标的密码保存为密码本身，两者都在主密码之下加密（见<a href={`${zhCN.guide}#target-passwords`}>目标密码</a>）：</>
       ),
+      master: (
+        <><code>password master create</code> 询问新的主密码，把它写入该文件（只有你能读取），并输出一个 <code>[master]</code> 块。请先把它粘贴到配置中再继续，因为接下来的两个命令要读取它：</>
+      ),
       secrets: (
-        <><code>password master create</code> 询问新的主密码，把它写入该文件（只有你能读取），并输出配置所需的 <code>[master]</code> 块；<code>password hash</code> 输出网页登录密码经加密的 bcrypt 哈希，作为 <code>[server]</code> 下的 <code>site_passwd_hash</code> 粘贴；<code>password encrypt</code> 每次输出一个值：为每个目标各运行一次，添加到 <code>[passwords]</code> 下，键名为目标的 <code>password_ref</code>。去掉示例中的注释后，完成的配置如下，这里有一个 Windows 目标、一个 Mac 目标和一个 wlshare 目标：</>
+        <><code>password hash</code> 输出网页登录密码经加密的 bcrypt 哈希，作为 <code>[server]</code> 下的 <code>site_passwd_hash</code> 粘贴；<code>password encrypt</code> 每次输出一个值：为每个目标各运行一次，添加到 <code>[passwords]</code> 下，键名为目标的 <code>password_ref</code>。去掉示例中的注释后，完成的配置如下，这里有一个 Windows 目标、一个 Mac 目标和一个 wlshare 目标：</>
       ),
       example: (
         <>对于高性能模式的 Mac（Apple 芯片，macOS Sonoma 14 或更高版本），请设置 <code>subtype = "ard-high-performance"</code>；<a href={zhCN.guide}>指南</a>介绍了如何设置每一种目标。然后启动网关：</>
@@ -644,14 +650,14 @@ export const content: Record<Locale, Content> = {
         icon: "terminal",
         title: "透過 wlshare 連線 Linux",
         body: (
-          <><a href={zhTW.wlshare}>wlshare</a> 是我們自己為 wlroots 合成器撰寫的 VNC 伺服器，為 zDesk 補足一般 VNC 缺少的功能：螢幕密度、聲音和輸出選擇。其他 RDP 和 VNC 伺服器透過各協定的基本功能連線。</>
+          <><a href={zhTW.wlshare}>wlshare</a> 是我們自己為 wlroots 合成器撰寫的 VNC 伺服器，為 zDesk 補足一般 VNC 缺少的功能：螢幕密度、聲音和輸出選擇。一般 VNC 伺服器透過該協定的基本功能連線，以 1x 顯示且沒有聲音；其他 RDP 伺服器或許可用，但未經測試。</>
         ),
       },
       {
         icon: "code",
         title: "輕量、不需特殊權限的閘道",
         body: (
-          <>一個 Rust 執行檔，一次服務一個工作階段；安裝後以一般使用者帳戶執行，不需要 root 或系統管理員權限<sup><a href="#note-code">*</a></sup>。畫面和聲音在瀏覽器中解碼，閘道不需要為它們保留解碼器，因此記憶體用量很低。zDesk 是自由的開放原始碼軟體，採用 <a href={LICENSE}>MIT 授權條款</a>。</>
+          <>一個 Rust 執行檔，一次服務一個工作階段；安裝後以一般使用者帳戶執行，不需要 root 或系統管理員權限<sup><a href="#note-code">*</a></sup>。遠端的畫面和聲音直通時由瀏覽器解碼，閘道不需要為它們保留解碼器，因此記憶體用量很低。zDesk 是自由的開放原始碼軟體，採用 <a href={LICENSE}>MIT 授權條款</a>。</>
         ),
         note: (
           <>* <a href="#quick-start">快速入門</a>中的安裝需要一次系統管理員權限，用來安裝套件並建立其目錄。若要完全不需特殊權限，請自行從原始碼編譯 zdesk 執行檔，或從發行的套件中取出，將設定放在你的帳戶擁有的目錄中，並在非特殊權限的連接埠（例如預設的 52380）上執行。</>
@@ -668,7 +674,7 @@ export const content: Record<Locale, Content> = {
         icon: "sharp",
         title: "以真實尺寸清晰顯示",
         body: (
-          <>Windows、高效能模式的 Mac 和 wlshare 以瀏覽器視窗的螢幕密度跟隨視窗大小，因此在 Retina 或 HiDPI 顯示器上清晰且以真實尺寸顯示；第二個顯示器（Beta 版）可在獨立的分頁中顯示。標準模式的 Mac 以其回報的密度顯示其顯示器，一般 VNC 則以 1x 和伺服器本身的尺寸顯示。</>
+          <>Windows、高效能模式的 Mac 和 wlshare 的無頭輸出以瀏覽器視窗的螢幕密度跟隨視窗大小，因此在 Retina 或 HiDPI 顯示器上清晰且以真實尺寸顯示；第二個顯示器（Beta 版）可在獨立的分頁中顯示。標準模式的 Mac 以其回報的密度顯示其顯示器，wlshare 上的顯示器保持其本身的模式，一般 VNC 則以 1x 和伺服器本身的尺寸顯示。</>
         ),
       },
       {
@@ -690,7 +696,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "你的桌面",
-        body: "Windows 內建的遠端桌面、macOS 內建的螢幕共享、Linux 上的 wlshare，或任何其他 RDP 或 VNC 伺服器。Windows 和 macOS 不需要安裝任何軟體，只要開啟它們本身的分享功能。",
+        body: "Windows 內建的遠端桌面、macOS 內建的螢幕共享、Linux 上的 wlshare，或透過該協定基本功能連線的其他 VNC 伺服器。Windows 和 macOS 不需要安裝任何軟體，只要開啟它們本身的分享功能。",
       },
     ],
     hops: ["localhost、SSH 通道或你自己的 HTTPS 反向代理伺服器", "RDP、VNC 或 wlshare"],
@@ -718,8 +724,11 @@ export const content: Record<Locale, Content> = {
       edit: (
         <>在 <code>[server].site_username</code> 中設定網頁登入的使用者名稱，在 <code>[server]</code> 下設定 <code>master_password_file = "master-password"</code>，並把範例中的 <code>[[targets]]</code> 項目換成要連線的遠端桌面。網頁登入的密碼儲存為 bcrypt 雜湊，目標的密碼儲存為密碼本身，兩者都在主密碼之下加密（請見<a href={`${zhTW.guide}#target-passwords`}>目標密碼</a>）：</>
       ),
+      master: (
+        <><code>password master create</code> 詢問新的主密碼，把它寫入該檔案（只有你能讀取），並輸出一個 <code>[master]</code> 區塊。請先把它貼到設定中再繼續，因為接下來的兩個指令會讀取它：</>
+      ),
       secrets: (
-        <><code>password master create</code> 詢問新的主密碼，把它寫入該檔案（只有你能讀取），並輸出設定所需的 <code>[master]</code> 區塊；<code>password hash</code> 輸出網頁登入密碼經加密的 bcrypt 雜湊，作為 <code>[server]</code> 下的 <code>site_passwd_hash</code> 貼上；<code>password encrypt</code> 每次輸出一個值：為每個目標各執行一次，加到 <code>[passwords]</code> 下，鍵名為目標的 <code>password_ref</code>。拿掉範例中的註解後，完成的設定如下，這裡有一個 Windows 目標、一個 Mac 目標和一個 wlshare 目標：</>
+        <><code>password hash</code> 輸出網頁登入密碼經加密的 bcrypt 雜湊，作為 <code>[server]</code> 下的 <code>site_passwd_hash</code> 貼上；<code>password encrypt</code> 每次輸出一個值：為每個目標各執行一次，加到 <code>[passwords]</code> 下，鍵名為目標的 <code>password_ref</code>。拿掉範例中的註解後，完成的設定如下，這裡有一個 Windows 目標、一個 Mac 目標和一個 wlshare 目標：</>
       ),
       example: (
         <>若是高效能模式的 Mac（Apple 晶片，macOS Sonoma 14 或更新版本），請設定 <code>subtype = "ard-high-performance"</code>；<a href={zhTW.guide}>指南</a>說明了如何設定每一種目標。然後啟動閘道：</>

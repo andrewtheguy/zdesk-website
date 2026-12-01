@@ -58,7 +58,8 @@ const guide: GuideText = {
             A proxy can serve the gateway under a path of a site, such as <code>https://example.com/zdesk/</code>,
             rather than on an origin of its own: set <code>[server].base_path = "/zdesk"</code> and pass the path
             through unchanged, matched as a whole segment and case-sensitively (in Caddy, <code>@zdesk path_regexp ^/zdesk(/|$)</code> with{" "}
-            <code>handle @zdesk</code>, not <code>handle_path</code>). The gateway then answers only under that path.
+            <code>handle @zdesk</code>, not <code>handle_path</code>). The gateway then answers only under that path, so every path this guide
+            gives, such as <code>/display/2</code>, is under it: <code>/zdesk/display/2</code>.
           </p>
           <p>
             A path is not a security boundary: anything else served on the same origin can call the gateway with your
@@ -67,9 +68,13 @@ const guide: GuideText = {
           </p>
           <p>
             <strong>WebCodecs</strong> for the pictures a remote sends as video: <code>VideoDecoder</code> for
-            wlshare's H.264 or VP9, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The client still starts
-            without it, and the gateway's tiles, a Standard Mac's Adaptive picture, wlshare's progressive tiles and an
-            RDP pipeline without H.264 work anywhere.
+            wlshare's H.264 or VP9, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The page's
+            compositor, which composes an RDP pipeline in <em>High quality</em> or <em>H.264 region</em> and wlshare's{" "}
+            <em>Tiles</em> and <em>Fully lossless</em>, needs WebGL 2 and a cross-origin isolated page instead (see{" "}
+            <a href="#windows">Windows</a>). The client still starts without either, and the gateway's tiles and a
+            Standard Mac's Adaptive picture work anywhere. Where the browser's decoder refuses a Mac's HEVC, the page can
+            decode it itself, if the gateway serves the optional software decoder and the browser has WebAssembly SIMD,
+            WebGL 2 and a cross-origin isolated page.
           </p>
           <Groups
             groups={[
@@ -79,16 +84,19 @@ const guide: GuideText = {
                     Need <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare's H.264 or VP9", "A High Performance Mac's HEVC or H.264", "An RDP host's H.264"],
+                items: [
+                  "wlshare's H.264 or VP9",
+                  "A High Performance Mac's H.264, and its HEVC unless the page decodes it",
+                  "An RDP host's H.264",
+                ],
+              },
+              {
+                title: "Need WebGL 2 and cross-origin isolation",
+                items: ["An RDP pipeline in High quality or H.264 region", "wlshare's Tiles and Fully lossless"],
               },
               {
                 title: "Work in any browser",
-                items: [
-                  "The gateway's tiles",
-                  "A Standard Mac's Adaptive picture",
-                  "wlshare's progressive tiles",
-                  "An RDP pipeline without H.264",
-                ],
+                items: ["The gateway's tiles", "A Standard Mac's Adaptive picture"],
               },
               {
                 title: (
@@ -201,7 +209,7 @@ const guide: GuideText = {
                 <>
                   <code>vnc</code>, <code>wlshare</code>
                 </>,
-                <Mark value="yes">yes</Mark>,
+                <Mark value="yes">headless outputs only</Mark>,
                 "off, Opus or FLAC",
                 "adaptive, its video, in H.264 or VP9 (alpha), or its tiles (alpha), or lossless, settling or fully (experimental), always passed",
                 <Mark value="none" />,
@@ -269,8 +277,9 @@ const guide: GuideText = {
             Performance Mac's picture is always passed, and which stream is the choice: its HEVC, greyed where the
             browser cannot take it, or its H.264 (beta), which is offered to every browser with a{" "}
             <code>VideoDecoder</code> and needs no HEVC decoder in the page. On an <code>rdp</code> target with the
-            pipeline on it is no choice: the picker says it is always passed, with no box to tick, and a browser that
-            cannot compose the pipeline cannot start the target. A passed RDP pipeline follows the browser's link: the
+            pipeline on it is no choice: the picker says it is always passed, with no box to tick. A browser that
+            cannot compose the pipeline starts the target under <em>H.264 full screen</em> where it decodes the host's
+            H.264, and otherwise cannot start it. A passed RDP pipeline follows the browser's link: the
             Windows host draws fewer frames for a browser that falls behind, and under either H.264 choice coarser ones too. A
             Mac's passed stream does not: the Mac sends at its own rate, little on a still screen and much with motion.
           </p>
@@ -338,7 +347,8 @@ const guide: GuideText = {
           </Part>
           <p>
             How an RDP host draws its pipeline, one of three. The two in H.264 are greyed in a browser whose{" "}
-            <code>VideoDecoder</code> cannot decode the host's H.264. On a phone or tablet, choose{" "}
+            <code>VideoDecoder</code> cannot decode the host's H.264, and <em>High quality</em> and <em>H.264 region</em>,
+            which the page composes, where it cannot compose. On a phone or tablet, choose{" "}
             <em>H.264 full screen</em>. See <a href="#a-lossless-picture">A lossless picture</a> for having the host draw
             losslessly.
           </p>
@@ -454,7 +464,10 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>The two tables are printed for you to paste, never typed:</p>
+          <p>
+            The two tables are printed for you to paste, never typed, <code>[master]</code> first, since{" "}
+            <code>encrypt</code> and <code>hash</code> read it:
+          </p>
           <pre>
             <code>{`zdesk password master create -c zdesk.toml   # once: writes the master password file, prints [master]
 zdesk password master show -c zdesk.toml     # each further config: prints [master] under it
@@ -498,7 +511,8 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             gateway's account can read. The file holds the master password alone; a trailing newline is ignored.{" "}
             <code>password master create</code> writes it, readable by its user alone, and refuses to replace one that
             exists unless given <code>--force</code>, after which every value encrypted under the old one stops opening;{" "}
-            <code>password master show</code> prints a <code>[master]</code> block under the one already there. The TUI
+            <code>password master show</code> prints a <code>[master]</code> block under the existing master password, for a
+            config that has none yet. The TUI
             keeps its own in the keychain (the macOS Keychain, Windows Credential Manager, or a Linux desktop's Secret
             Service: GNOME Keyring, KWallet), read once when the TUI starts and generated then if there is none, so you
             never type it. Nothing but the TUI reads the keychain.

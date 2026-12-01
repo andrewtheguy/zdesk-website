@@ -51,13 +51,13 @@ const guide: GuideText = {
           <p>
             代理也可以把网关放在某个网站的路径下提供，例如 <code>https://example.com/zdesk/</code>，而不必给它单独的源：设置{" "}
             <code>[server].base_path = "/zdesk"</code>，并按完整路径段、区分大小写地原样转发该路径（在 Caddy 中用{" "}
-            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 配合 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。网关随后只在该路径下响应。
+            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 配合 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。网关随后只在该路径下响应，因此本指南给出的每个路径（如 <code>/display/2</code>）都在它之下：<code>/zdesk/display/2</code>。
           </p>
           <p>
             路径不是安全边界：同一个源上提供的其他任何内容都可以带着你的登录调用网关。只和你像信任网关一样信任的网站共用一个源，否则请给网关单独的源。
           </p>
           <p>
-            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。没有它时，客户端仍然可以启动，网关的图块、标准模式 Mac 的 Adaptive 画面、wlshare 的渐进式图块以及不含 H.264 的 RDP 管道在任何浏览器中都能工作。
+            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。页面的合成器则需要 WebGL 2 和跨源隔离的页面（见 <a href="#windows">Windows</a>），它合成 <em>High quality</em> 或 <em>H.264 region</em> 下的 RDP 管道，以及 wlshare 的 <em>Tiles</em> 和 <em>Fully lossless</em>。两者都没有时，客户端仍然可以启动，网关的图块和标准模式 Mac 的 Adaptive 画面在任何浏览器中都能工作。浏览器的解码器拒绝 Mac 的 HEVC 时，如果网关提供可选的软件解码器，且浏览器支持 WebAssembly SIMD、WebGL 2 和跨源隔离，页面可以自己解码它。
           </p>
           <Groups
             groups={[
@@ -67,11 +67,15 @@ const guide: GuideText = {
                     需要 <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare 的 H.264 或 VP9", "高性能模式 Mac 的 HEVC 或 H.264", "RDP 主机的 H.264"],
+                items: ["wlshare 的 H.264 或 VP9", "高性能模式 Mac 的 H.264，以及页面不自行解码时的 HEVC", "RDP 主机的 H.264"],
+              },
+              {
+                title: "需要 WebGL 2 和跨源隔离",
+                items: ["High quality 或 H.264 region 下的 RDP 管道", "wlshare 的 Tiles 和 Fully lossless"],
               },
               {
                 title: "在任何浏览器中都能工作",
-                items: ["网关的图块", "标准模式 Mac 的 Adaptive 画面", "wlshare 的渐进式图块", "不含 H.264 的 RDP 管道"],
+                items: ["网关的图块", "标准模式 Mac 的 Adaptive 画面"],
               },
               {
                 title: (
@@ -160,7 +164,7 @@ const guide: GuideText = {
                 <>
                   <code>vnc</code>，<code>wlshare</code>
                 </>,
-                <Mark value="yes">是</Mark>,
+                <Mark value="yes">仅无头输出</Mark>,
                 "关、Opus 或 FLAC",
                 "自适应：其视频，H.264 或 VP9（alpha），或其图块（alpha）；或无损：逐渐无损或完全无损（实验性），始终直通",
                 <Mark value="none" />,
@@ -215,7 +219,7 @@ const guide: GuideText = {
             直通（Passthrough）
           </Part>
           <p>
-            把远程自己的流原样发送给浏览器，而不是由网关编码成图块。高性能模式 Mac 的画面始终直通，可以选择的是哪一路流：其 HEVC，浏览器无法接收时置灰；或其 H.264（beta），它提供给所有具备 <code>VideoDecoder</code> 的浏览器，页面中不需要 HEVC 解码器。在启用管道的 <code>rdp</code> 目标上，这不是一个选项：选择器会说明它始终直通，没有可勾选的框，无法合成管道的浏览器不能启动该目标。直通的 RDP 管道会跟随浏览器的链路：浏览器跟不上时，Windows 主机会绘制更少的帧，选择任一种 H.264 方式时还会更粗糙。Mac 直通的流则不会：Mac 按自己的速率发送，画面静止时很少，运动时很多。
+            把远程自己的流原样发送给浏览器，而不是由网关编码成图块。高性能模式 Mac 的画面始终直通，可以选择的是哪一路流：其 HEVC，浏览器无法接收时置灰；或其 H.264（beta），它提供给所有具备 <code>VideoDecoder</code> 的浏览器，页面中不需要 HEVC 解码器。在启用管道的 <code>rdp</code> 目标上，这不是一个选项：选择器会说明它始终直通，没有可勾选的框。无法合成管道的浏览器如果能解码主机的 H.264，就以 <em>H.264 full screen</em> 启动该目标，否则不能启动。直通的 RDP 管道会跟随浏览器的链路：浏览器跟不上时，Windows 主机会绘制更少的帧，选择任一种 H.264 方式时还会更粗糙。Mac 直通的流则不会：Mac 按自己的速率发送，画面静止时很少，运动时很多。
           </p>
           <p>
             在 <code>ard</code> 目标上，Picture 组为 <em>Apple's Adaptive (beta), passed through</em>（默认）或 <em>Gateway adaptive, settles to lossless</em>。
@@ -265,7 +269,7 @@ const guide: GuideText = {
             图形（Graphics）
           </Part>
           <p>
-            RDP 主机如何绘制其管道，三选一。在 <code>VideoDecoder</code> 无法解码主机 H.264 的浏览器中，两种 H.264 方式会被置灰。在手机或平板上，请选择 <em>H.264 full screen</em>。要让主机无损绘制，见<a href="#a-lossless-picture">无损画面</a>。
+            RDP 主机如何绘制其管道，三选一。在 <code>VideoDecoder</code> 无法解码主机 H.264 的浏览器中，两种 H.264 方式会被置灰；在页面无法合成的浏览器中，由页面合成的 <em>High quality</em> 和 <em>H.264 region</em> 会被置灰。在手机或平板上，请选择 <em>H.264 full screen</em>。要让主机无损绘制，见<a href="#a-lossless-picture">无损画面</a>。
           </p>
           <Compare
             items={[
@@ -366,7 +370,10 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>这两个表由命令输出供你粘贴，从不手动输入：</p>
+          <p>
+            这两个表由命令输出供你粘贴，从不手动输入；先粘贴 <code>[master]</code>，因为 <code>encrypt</code> 和{" "}
+            <code>hash</code> 要读取它：
+          </p>
           <pre>
             <code>{`zdesk password master create -c zdesk.toml   # 一次：写入主密码文件，输出 [master]
 zdesk password master show -c zdesk.toml     # 之后每个配置：输出该主密码下的 [master]
@@ -392,7 +399,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
           </p>
           <h3>主密码</h3>
           <p>
-            <code>[passwords]</code> 中的每个值和网页登录的哈希都用 AES-256-GCM 加密，密钥由你的<strong>主密码</strong>和配置自己的 salt 派生。独立网关从 <code>[server].master_password_file</code> 指定的文件读取主密码：可以是容器的 secret、systemd 的 credential，或只有网关账户能读的文件。该文件只包含主密码；末尾的换行会被忽略。<code>password master create</code> 写入该文件，只有其用户能读取；文件已存在时拒绝替换，除非给出 <code>--force</code>，替换后用旧主密码加密的每个值都无法再打开；<code>password master show</code> 输出已有主密码下的 <code>[master]</code> 块。TUI 把自己的主密码保存在钥匙串中（macOS 钥匙串、Windows 凭据管理器，或 Linux 桌面的 Secret Service：GNOME Keyring、KWallet），在 TUI 启动时读取一次，没有时在那时生成，因此你从不需要输入。除 TUI 外没有任何东西读取钥匙串。
+            <code>[passwords]</code> 中的每个值和网页登录的哈希都用 AES-256-GCM 加密，密钥由你的<strong>主密码</strong>和配置自己的 salt 派生。独立网关从 <code>[server].master_password_file</code> 指定的文件读取主密码：可以是容器的 secret、systemd 的 credential，或只有网关账户能读的文件。该文件只包含主密码；末尾的换行会被忽略。<code>password master create</code> 写入该文件，只有其用户能读取；文件已存在时拒绝替换，除非给出 <code>--force</code>，替换后用旧主密码加密的每个值都无法再打开；<code>password master show</code> 为尚无 <code>[master]</code> 的配置输出已有主密码下的 <code>[master]</code> 块。TUI 把自己的主密码保存在钥匙串中（macOS 钥匙串、Windows 凭据管理器，或 Linux 桌面的 Secret Service：GNOME Keyring、KWallet），在 TUI 启动时读取一次，没有时在那时生成，因此你从不需要输入。除 TUI 外没有任何东西读取钥匙串。
           </p>
           <Table
             head={["启动方式", "主密码来源"]}
