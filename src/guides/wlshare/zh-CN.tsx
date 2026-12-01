@@ -265,9 +265,10 @@ password_ref = "wayland"
           </pre>
           <Mockup
             name="wlshare-picker"
+            locale="zh-CN"
             caption={
               <>
-                <code>wlshare</code> 目标上的选择器：跟随窗口的尺寸、Opus 或 FLAC 的声音、摄像头和麦克风，以及分为两类的 wlshare 画面：选中 <em>Adaptive</em>，其下选中 <em>Video</em>。
+                <code>wlshare</code> 目标上的选择器：跟随窗口的尺寸、Opus 或 FLAC 的声音、摄像头和麦克风，以及分为两类的 wlshare 画面：选中 <em>自适应</em>，其下选中 <em>视频</em>。
               </>
             }
           />
@@ -545,7 +546,7 @@ layout = "swayvnc"`}</code>
             ]}
           />
           <p>
-            除了标准的 Raw 和 ZRLE，提出请求的客户端会收到 wlshare 自己的某种画面，zDesk 把它们作为选择器的 Picture 组提供（见
+            除了标准的 Raw 和 ZRLE，提出请求的客户端会收到 wlshare 自己的某种画面，zDesk 把它们作为选择器的“画面”组提供（见
             <a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>）：按链路调整的整个桌面的 H.264；改用 VP9 4:4:4 编码的这路视频；RemoteFX Progressive 图块；每个运动区域各有一路视频流的无损 WebP 图块；或者无论静止还是运动都无损的图块，运动的部分用中值预测器编码。
           </p>
           <p>
@@ -757,6 +758,7 @@ vncviewer 192.0.2.12::5900`}</code>
             在 <code>[pam]</code> 或 <code>[password]</code> 下，它会先显示服务器密钥的指纹，该指纹应与 wlshare 启动时记入日志的相同。随后，在 <code>[pam]</code> 下它询问账户的用户名和密码，在 <code>[password]</code> 下只询问密码。
           </p>
           <MockupPair
+            locale="zh-CN"
             items={[
               {
                 name: "tigervnc-fingerprint",

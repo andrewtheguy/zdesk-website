@@ -257,7 +257,7 @@ export const content: Record<Locale, Content> = {
         icon: "globe",
         title: "Your desktops from anywhere",
         body: (
-          <>The client is the web page the gateway serves, so your desktops are not tied to one device or place: wherever a browser can reach the gateway, you have your machines. Chrome, Edge or Safari on a desktop, Chrome on Android, and Safari on an iPhone or iPad, with no client to install. On a phone or tablet, fingers act as a trackpad, with pinch zoom and a soft keyboard. Which pictures and sound a browser decodes depends on its WebCodecs support; see <a href={`${en.guide}#the-client`}>The client</a>.</>
+          <>The client is the web page the gateway serves, so your desktops are not tied to one device or place: wherever a browser can reach the gateway, you have your machines. Chrome, Edge or Safari on a desktop, Chrome on Android, and Safari on an iPhone or iPad, with no client to install. On a phone or tablet, fingers act as a trackpad, with pinch zoom and a soft keyboard. Which pictures and sound a browser decodes depends on its WebCodecs support; see <a href={`${en.guide}#the-client`}>The client</a>. The page and the control plane are in English, Simplified Chinese or Traditional Chinese, as their <a href={`${en.guide}#language`}>language</a> setting says.</>
         ),
       },
       {
@@ -336,7 +336,7 @@ export const content: Record<Locale, Content> = {
       ),
       desktop: "On a Linux desktop, with a browser and a keychain (GNOME Keyring or KWallet) on the same machine, the control plane can run gateways instead, each with its own config:",
       steps: (
-        <>It listens on loopback only, at <code>http://zdesk.localhost:52380</code>. Press <kbd>n</kbd> to create an instance and add its first target on the screens that open, <kbd>e</kbd> to configure it later, <kbd>s</kbd> to start it and <kbd>o</kbd> to open it in the browser. <a href={`${en.guide}#local-instances`}>Local instances</a> lists every key.</>
+        <>It listens on loopback only, at <code>http://zdesk.localhost:52380</code>. On its first start it asks for its language, which <kbd>L</kbd> changes later. Press <kbd>n</kbd> to create an instance and add its first target on the screens that open, <kbd>e</kbd> to configure it later, <kbd>s</kbd> to start it and <kbd>o</kbd> to open it in the browser. <a href={`${en.guide}#local-instances`}>Local instances</a> lists every key.</>
       ),
     },
     docs: (
@@ -467,7 +467,7 @@ export const content: Record<Locale, Content> = {
         icon: "globe",
         title: "随时随地访问你的桌面",
         body: (
-          <>客户端就是网关提供的网页，因此你的桌面不局限于某一台设备或某个地点：只要浏览器能访问网关，就能使用你的机器。桌面上的 Chrome、Edge 或 Safari，Android 上的 Chrome，以及 iPhone 或 iPad 上的 Safari，均无需安装客户端。在手机或平板上，手指就像触控板，并支持双指缩放和软键盘。浏览器能解码哪些画面和声音取决于它对 WebCodecs 的支持，见<a href={`${zhCN.guide}#the-client`}>客户端</a>。</>
+          <>客户端就是网关提供的网页，因此你的桌面不局限于某一台设备或某个地点：只要浏览器能访问网关，就能使用你的机器。桌面上的 Chrome、Edge 或 Safari，Android 上的 Chrome，以及 iPhone 或 iPad 上的 Safari，均无需安装客户端。在手机或平板上，手指就像触控板，并支持双指缩放和软键盘。浏览器能解码哪些画面和声音取决于它对 WebCodecs 的支持，见<a href={`${zhCN.guide}#the-client`}>客户端</a>。页面和控制面可以使用英语、简体中文或繁体中文，由其<a href={`${zhCN.guide}#language`}>语言</a>设置决定。</>
         ),
       },
       {
@@ -544,7 +544,7 @@ export const content: Record<Locale, Content> = {
       ),
       desktop: "在 Linux 桌面上，浏览器和密钥环（GNOME Keyring 或 KWallet）都在本机，也可以改用控制面来运行网关，每个网关都有自己的配置：",
       steps: (
-        <>它只监听回环地址，位于 <code>http://zdesk.localhost:52380</code>。按 <kbd>n</kbd> 创建实例，并在随后打开的界面上添加它的第一个目标；之后按 <kbd>e</kbd> 配置它，按 <kbd>s</kbd> 启动实例，按 <kbd>o</kbd> 在浏览器中打开它。<a href={`${zhCN.guide}#local-instances`}>本地实例</a>列出了所有按键。</>
+        <>它只监听回环地址，位于 <code>http://zdesk.localhost:52380</code>。首次启动时它会询问使用哪种语言，之后可按 <kbd>L</kbd> 更改。按 <kbd>n</kbd> 创建实例，并在随后打开的界面上添加它的第一个目标；之后按 <kbd>e</kbd> 配置它，按 <kbd>s</kbd> 启动实例，按 <kbd>o</kbd> 在浏览器中打开它。<a href={`${zhCN.guide}#local-instances`}>本地实例</a>列出了所有按键。</>
       ),
     },
     docs: (
@@ -667,7 +667,7 @@ export const content: Record<Locale, Content> = {
         icon: "globe",
         title: "隨時隨地存取你的桌面",
         body: (
-          <>用戶端就是閘道提供的網頁，因此你的桌面不侷限於某一台裝置或某個地點：只要瀏覽器能連到閘道，就能使用你的電腦。桌面上的 Chrome、Edge 或 Safari，Android 上的 Chrome，以及 iPhone 或 iPad 上的 Safari，都不需要安裝用戶端。在手機或平板上，手指就像觸控板，並支援雙指縮放和螢幕鍵盤。瀏覽器能解碼哪些畫面和聲音，取決於它對 WebCodecs 的支援，請見<a href={`${zhTW.guide}#the-client`}>用戶端</a>。</>
+          <>用戶端就是閘道提供的網頁，因此你的桌面不侷限於某一台裝置或某個地點：只要瀏覽器能連到閘道，就能使用你的電腦。桌面上的 Chrome、Edge 或 Safari，Android 上的 Chrome，以及 iPhone 或 iPad 上的 Safari，都不需要安裝用戶端。在手機或平板上，手指就像觸控板，並支援雙指縮放和螢幕鍵盤。瀏覽器能解碼哪些畫面和聲音，取決於它對 WebCodecs 的支援，請見<a href={`${zhTW.guide}#the-client`}>用戶端</a>。頁面和控制平面可以使用英文、簡體中文或繁體中文，由其<a href={`${zhTW.guide}#language`}>語言</a>設定決定。</>
         ),
       },
       {
@@ -744,7 +744,7 @@ export const content: Record<Locale, Content> = {
       ),
       desktop: "在 Linux 桌面上，瀏覽器和金鑰圈（GNOME Keyring 或 KWallet）都在本機，也可以改用控制平面來執行閘道，每個閘道都有自己的設定：",
       steps: (
-        <>它只監聽回送位址，位於 <code>http://zdesk.localhost:52380</code>。按 <kbd>n</kbd> 建立執行個體，並在隨後開啟的畫面上新增它的第一個目標；之後按 <kbd>e</kbd> 設定它，按 <kbd>s</kbd> 啟動執行個體，按 <kbd>o</kbd> 在瀏覽器中開啟它。<a href={`${zhTW.guide}#local-instances`}>本機執行個體</a>列出了所有按鍵。</>
+        <>它只監聽回送位址，位於 <code>http://zdesk.localhost:52380</code>。第一次啟動時它會詢問要使用哪種語言，之後可按 <kbd>L</kbd> 變更。按 <kbd>n</kbd> 建立執行個體，並在隨後開啟的畫面上新增它的第一個目標；之後按 <kbd>e</kbd> 設定它，按 <kbd>s</kbd> 啟動執行個體，按 <kbd>o</kbd> 在瀏覽器中開啟它。<a href={`${zhTW.guide}#local-instances`}>本機執行個體</a>列出了所有按鍵。</>
       ),
     },
     docs: (

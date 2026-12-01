@@ -161,6 +161,42 @@ const guide: GuideText = {
             Quit and reopen the browser app to pick it up. <code>defaults delete -g NSConvolutionOverride1</code>{" "}
             restores Apple's radius: 26 points on macOS 26, 10 before it.
           </p>
+
+          <h3 id="language">Language</h3>
+          <p>
+            The page, the TUI and the command line's help are in English, Simplified Chinese or Traditional Chinese:{" "}
+            <code>en</code>, <code>zh-CN</code> or <code>zh-TW</code>. None is taken from the browser or the system:
+            each is set, and English is the default.
+          </p>
+          <Table
+            head={["What", "Its language"]}
+            rows={[
+              [
+                "A served gateway's page",
+                <>
+                  <code>[server].language</code> in its config, such as <code>language = "zh-CN"</code>
+                </>,
+              ],
+              [
+                "The TUI, its landing and PIN pages, and every instance's page",
+                <>
+                  <code>language</code> in <code>tui.toml</code>, asked for on the TUI's first start and changed with{" "}
+                  <kbd>L</kbd> (see <a href="#local-instances">Local instances</a>)
+                </>,
+              ],
+              [
+                "The command line's help",
+                <>
+                  <code>--lang</code>, as in <code>zdesk --lang zh-CN --help</code>
+                </>,
+              ],
+            ]}
+          />
+          <p>
+            An instance's config has no <code>[server]</code>, so no language of its own: its page takes the TUI's, from
+            its next start after a change. <code>--lang</code> changes the help and nothing else; the English help's
+            first line points Chinese readers to it.
+          </p>
         </>
       ),
     },
@@ -174,7 +210,7 @@ const guide: GuideText = {
             Start connects with them. They are chosen per session, held for its life, and remembered by the browser per
             target; none is a config key.
           </p>
-          <Mockup name="rdp-picker" caption={<>The picker on an <code>rdp</code> target: the size following the window, sound as FLAC, and the pipeline always passed through and drawn High quality.</>} />
+          <Mockup name="rdp-picker" locale="en" caption={<>The picker on an <code>rdp</code> target: the size following the window, sound as FLAC, and the pipeline always passed through and drawn High quality.</>} />
           <Options
             items={[
               { id: "size", icon: "size", title: "Size", body: "Keep one size, or follow the window" },
@@ -1230,6 +1266,10 @@ vnc_password_ref = "workstation-vnc"`}</code>
                   edit the TUI settings, <code>tui.toml</code>, which apply when saved
                 </>,
               ],
+              [
+                ["L"],
+                "choose the language of the TUI and the pages it serves; a running instance takes it at its next start",
+              ],
               [["P"], "show a new login PIN for the next browser, its time started again"],
               [["?"], "list every key"],
               [["q", "Esc"], "stop every instance and quit"],
@@ -1259,12 +1299,16 @@ vnc_password_ref = "workstation-vnc"`}</code>
             meter in SQLite and relies on file locks, and neither works reliably there.
           </p>
           <p>
-            The TUI's own settings are <code>tui.toml</code> in the instances root. Its <code>order</code> lists
+            The TUI's own settings are <code>tui.toml</code> in the instances root. Its <code>language</code> is the
+            TUI's and every page it serves (see <a href="#language">Language</a>): where it names none, as on the first
+            start, the TUI asks for one before its list, and <kbd>L</kbd> changes it. Its <code>order</code> lists
             instances by name: the TUI and the landing page show those first, in that order, and the rest by name after
-            them. <kbd>K</kbd> and <kbd>J</kbd> write it as they move an instance, so it rarely needs editing by hand.
+            them. <kbd>K</kbd> and <kbd>J</kbd> write it as they move an instance, and <kbd>L</kbd> the language, so the
+            file rarely needs editing by hand.
           </p>
           <pre>
-            <code>order = ["work", "home"]</code>
+            <code>{`language = "zh-CN"
+order = ["work", "home"]`}</code>
           </pre>
           <p>
             A config that names encrypted passwords needs the master password to start (see{" "}

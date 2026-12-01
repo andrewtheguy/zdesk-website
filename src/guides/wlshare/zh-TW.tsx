@@ -294,10 +294,11 @@ password_ref = "wayland"
           </pre>
           <Mockup
             name="wlshare-picker"
+            locale="zh-TW"
             caption={
               <>
                 <code>wlshare</code> 目標上的選擇器：尺寸跟隨視窗、聲音可選 Opus 或 FLAC、攝影機和麥克風，以及分為兩類的
-                wlshare 畫面：選了 <em>Adaptive</em>，其下選了 <em>Video</em>。
+                wlshare 畫面：選了 <em>自適應</em>，其下選了 <em>視訊</em>。
               </>
             }
           />
@@ -605,7 +606,7 @@ layout = "swayvnc"`}</code>
           />
           <p>
             除了標準的 Raw 和 ZRLE，有要求的用戶端會收到 wlshare 自己的其中一種畫面，zDesk
-            把它們作為選擇器的 Picture 群組提供（請見<a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>
+            把它們作為選擇器的「畫面」群組提供（請見<a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>
             ）：配合連線調整的整個桌面 H.264；改以 VP9 4:4:4 編碼的這路視訊；RemoteFX Progressive 圖塊；每個移動區域各有一路視訊串流的無損 WebP
             圖塊；或無論靜止或移動都無損的圖塊，移動的部分以中位數預測器編碼。
           </p>
@@ -849,6 +850,7 @@ vncviewer 192.0.2.12::5900`}</code>
             <code>[password]</code> 下只詢問密碼。
           </p>
           <MockupPair
+            locale="zh-TW"
             items={[
               {
                 name: "tigervnc-fingerprint",
