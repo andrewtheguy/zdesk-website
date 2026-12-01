@@ -96,7 +96,7 @@ const guide: GuideText = {
                     Need <code>AudioDecoder</code>
                   </>
                 ),
-                items: ["Opus", "A Mac's AAC-ELD", "FLAC, which Safari's decoder fails"],
+                items: ["Opus", "A Mac's AAC-ELD", "FLAC, which Safari's decoder fails as of 27.2"],
               },
             ]}
           />
@@ -110,7 +110,7 @@ const guide: GuideText = {
             H.264 is not asked about: it is offered to every browser with <code>VideoDecoder</code> and greyed without
             one, and a decoder that refuses it says so in the session, by its error. <code>AudioDecoder</code> plays
             Opus, a Mac's AAC-ELD and FLAC; a browser without it (Safari 16.4 to 18) plays no sound, and a later Safari,
-            whose <code>AudioDecoder</code> fails FLAC, plays Opus and the Mac's sound.
+            whose <code>AudioDecoder</code> fails FLAC as of 27.2, plays Opus and the Mac's sound.
           </p>
 
           <h3>On a desktop, a phone or a tablet</h3>
@@ -255,9 +255,9 @@ const guide: GuideText = {
           <p>
             Opus, or FLAC, which is lossless. A session started without sound asks the remote for none, so the host
             keeps playing where it did. In the session, Mute and Unmute change only whether this browser listens. A
-            phone, a tablet and Safari start muted. A browser without <code>AudioDecoder</code> greys Sound, and Safari,
-            whose <code>AudioDecoder</code> fails FLAC, greys FLAC, so ticking Sound there takes Opus. On a High
-            Performance Mac the menu's Audio button reads <em>Audio not supported</em> in such a browser, and{" "}
+            phone, a tablet and Safari start muted. A browser without <code>AudioDecoder</code> greys Sound. Safari's{" "}
+            <code>AudioDecoder</code> fails FLAC as of 27.2: the page decodes a sample of FLAC beforehand and greys
+            FLAC, with the reason, where that fails, so ticking Sound there takes Opus. On a High Performance Mac the menu's Audio button reads <em>Audio not supported</em> in such a browser, and{" "}
             <em>AAC-ELD not supported</em> in one that cannot decode the Mac's AAC-ELD.
           </p>
 

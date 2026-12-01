@@ -88,7 +88,7 @@ const guide: GuideText = {
                     需要 <code>AudioDecoder</code>
                   </>
                 ),
-                items: ["Opus", "Mac 的 AAC-ELD", "FLAC，Safari 的解碼器無法解碼"],
+                items: ["Opus", "Mac 的 AAC-ELD", "FLAC，Safari 的解碼器截至 27.2 無法解碼"],
               },
             ]}
           />
@@ -100,7 +100,7 @@ const guide: GuideText = {
             會變灰，Safari 的解碼器就是如此。Mac 的 H.264 不事先詢問：它提供給所有具備{" "}
             <code>VideoDecoder</code> 的瀏覽器，沒有時變灰；解碼器不接受它時，會在工作階段中以解碼器的錯誤說明。
             <code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；沒有它的瀏覽器（Safari 16.4 到
-            18）不播放聲音，較新的 Safari 的 <code>AudioDecoder</code> 無法解碼 FLAC，但可以播放 Opus 和 Mac 的聲音。
+            18）不播放聲音，較新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 無法解碼 FLAC，但可以播放 Opus 和 Mac 的聲音。
           </p>
 
           <h3>在電腦、手機或平板上</h3>
@@ -243,8 +243,8 @@ const guide: GuideText = {
           <p>
             Opus，或無損的 FLAC。不帶聲音啟動的工作階段不向遠端要求聲音，因此主機會繼續在原本的地方播放。工作階段中的 Mute
             和 Unmute 只改變這個瀏覽器是否收聽。手機、平板和 Safari 以靜音啟動。沒有 <code>AudioDecoder</code>{" "}
-            的瀏覽器會把 Sound 變灰；Safari 的 <code>AudioDecoder</code> 無法解碼 FLAC，會把 FLAC 變灰，因此在那裡勾選
-            Sound 就是使用 Opus。在高效能模式 Mac 上，這類瀏覽器中選單的 Audio 按鈕會顯示{" "}
+            的瀏覽器會把 Sound 變灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版無法解碼
+            FLAC：頁面會事先試著解碼一段 FLAC 樣本，解碼失敗時把 FLAC 變灰並說明原因，因此在那裡勾選 Sound 就是使用 Opus。在高效能模式 Mac 上，這類瀏覽器中選單的 Audio 按鈕會顯示{" "}
             <em>Audio not supported</em>，無法解碼 Mac 的 AAC-ELD 的瀏覽器中則顯示 <em>AAC-ELD not supported</em>。
           </p>
 
