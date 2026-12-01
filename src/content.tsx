@@ -320,7 +320,7 @@ export const content: Record<Locale, Content> = {
         <><code>password master create</code> asks for a new master password, writes it to that file, readable by you alone, and prints a <code>[master]</code> block for the config; <code>password hash</code> prints the web login's password as an encrypted bcrypt hash, pasted as <code>site_passwd_hash</code> under <code>[server]</code>; and <code>password encrypt</code> prints one value, so run it once for each target, added under <code>[passwords]</code> by the name its <code>password_ref</code> gives. Without the example's comments, the finished config reads like this, here with a Windows, a Mac and a wlshare target:</>
       ),
       example: (
-        <>For a Mac in High Performance mode, set <code>subtype = "ard-high-performance"</code>; the <a href={en.guide}>guide</a> covers setting up each kind of target. Then start the gateway:</>
+        <>For a Mac in High Performance mode (Apple silicon and macOS Sonoma 14 or later), set <code>subtype = "ard-high-performance"</code>; the <a href={en.guide}>guide</a> covers setting up each kind of target. Then start the gateway:</>
       ),
       steps: (
         <>It listens on loopback, at <code>http://localhost:52380</code>. The page needs a secure context, so from another machine reach it through an SSH tunnel to that port or a TLS-terminating reverse proxy; see <a href={`${en.guide}#the-client`}>The client</a>.</>
@@ -525,7 +525,7 @@ export const content: Record<Locale, Content> = {
         <><code>password master create</code> 询问新的主密码，把它写入该文件（只有你能读取），并输出配置所需的 <code>[master]</code> 块；<code>password hash</code> 输出网页登录密码经加密的 bcrypt 哈希，作为 <code>[server]</code> 下的 <code>site_passwd_hash</code> 粘贴；<code>password encrypt</code> 每次输出一个值：为每个目标各运行一次，添加到 <code>[passwords]</code> 下，键名为目标的 <code>password_ref</code>。去掉示例中的注释后，完成的配置如下，这里有一个 Windows 目标、一个 Mac 目标和一个 wlshare 目标：</>
       ),
       example: (
-        <>对于高性能模式的 Mac，请设置 <code>subtype = "ard-high-performance"</code>；<a href={zhCN.guide}>指南</a>介绍了如何设置每一种目标。然后启动网关：</>
+        <>对于高性能模式的 Mac（Apple 芯片，macOS Sonoma 14 或更高版本），请设置 <code>subtype = "ard-high-performance"</code>；<a href={zhCN.guide}>指南</a>介绍了如何设置每一种目标。然后启动网关：</>
       ),
       steps: (
         <>它监听回环地址，位于 <code>http://localhost:52380</code>。该页面需要安全上下文，因此从其他机器访问时，请通过到该端口的 SSH 隧道或终止 TLS 的反向代理；详见<a href={`${zhCN.guide}#the-client`}>客户端</a>。</>
@@ -722,7 +722,7 @@ export const content: Record<Locale, Content> = {
         <><code>password master create</code> 詢問新的主密碼，把它寫入該檔案（只有你能讀取），並輸出設定所需的 <code>[master]</code> 區塊；<code>password hash</code> 輸出網頁登入密碼經加密的 bcrypt 雜湊，作為 <code>[server]</code> 下的 <code>site_passwd_hash</code> 貼上；<code>password encrypt</code> 每次輸出一個值：為每個目標各執行一次，加到 <code>[passwords]</code> 下，鍵名為目標的 <code>password_ref</code>。拿掉範例中的註解後，完成的設定如下，這裡有一個 Windows 目標、一個 Mac 目標和一個 wlshare 目標：</>
       ),
       example: (
-        <>若是高效能模式的 Mac，請設定 <code>subtype = "ard-high-performance"</code>；<a href={zhTW.guide}>指南</a>說明了如何設定每一種目標。然後啟動閘道：</>
+        <>若是高效能模式的 Mac（Apple 晶片，macOS Sonoma 14 或更新版本），請設定 <code>subtype = "ard-high-performance"</code>；<a href={zhTW.guide}>指南</a>說明了如何設定每一種目標。然後啟動閘道：</>
       ),
       steps: (
         <>它監聽回送位址，位於 <code>http://localhost:52380</code>。此網頁需要安全環境，因此從其他電腦存取時，請透過連到該連接埠的 SSH 通道或終止 TLS 的反向代理伺服器；詳見<a href={`${zhTW.guide}#the-client`}>用戶端</a>。</>

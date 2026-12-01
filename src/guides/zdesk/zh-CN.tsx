@@ -610,7 +610,7 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard-high-performance"</code>
             </strong>{" "}
-            是 Apple 查看器中的高性能模式。Mac 会停用其物理显示器，把所有窗口放到一个由会话决定尺寸的虚拟显示器上，最大 3840×2160 后备像素。画面和声音通过 Mac 的媒体流传输，即通过 SRTP 的 HEVC 和 AAC-ELD：
+            是 Apple 查看器中的高性能模式。Apple 只在搭载 Apple 芯片、运行 macOS Sonoma 14 或更高版本的 Mac 上提供该模式；真实的 Intel Mac 已过时，未经检验。Mac 会停用其物理显示器，把所有窗口放到一个由会话决定尺寸的虚拟显示器上，最大 3840×2160 后备像素。画面和声音通过 Mac 的媒体流传输，即通过 SRTP 的 HEVC 和 AAC-ELD：
           </p>
           <ul>
             <li>

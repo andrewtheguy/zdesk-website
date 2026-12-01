@@ -738,7 +738,8 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard-high-performance"</code>
             </strong>{" "}
-            是 Apple 檢視器中的高效能模式。Mac
+            是 Apple 檢視器中的高效能模式。Apple 只在搭載 Apple 晶片、執行 macOS Sonoma 14
+            或更新版本的 Mac 上提供此模式；真實的 Intel Mac 已經過時，未經檢驗。Mac
             會停用其實體顯示器，把所有視窗放到一個由工作階段決定尺寸的虛擬顯示器上，最大 3840×2160 後備像素。畫面和聲音透過
             Mac 的媒體串流傳輸，即透過 SRTP 的 HEVC 和 AAC-ELD：
           </p>

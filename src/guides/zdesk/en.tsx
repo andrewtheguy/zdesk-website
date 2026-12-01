@@ -787,9 +787,10 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard-high-performance"</code>
             </strong>{" "}
-            is High Performance mode as Apple's viewer has it. The Mac disables its physical displays and puts every
-            window on one virtual display, sized by the session, up to 3840×2160 backing pixels. Picture and sound come
-            over the Mac's media stream, HEVC and AAC-ELD over SRTP:
+            is High Performance mode as Apple's viewer has it. Apple offers it only on a Mac with Apple silicon and
+            macOS Sonoma 14 or later; a real Intel Mac, being obsolete, is not checked. The Mac disables its physical
+            displays and puts every window on one virtual display, sized by the session, up to 3840×2160 backing
+            pixels. Picture and sound come over the Mac's media stream, HEVC and AAC-ELD over SRTP:
           </p>
           <ul>
             <li>
