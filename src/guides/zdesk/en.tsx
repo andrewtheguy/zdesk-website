@@ -833,9 +833,13 @@ password_ref = "mac"`}</code>
           </p>
           <p>
             <strong>
-              A Mac with more than one display connected is best given <code>virtual_display = true</code>
+              For Standard mode, a Mac with more than one display connected is best given{" "}
+              <code>virtual_display = true</code>
             </strong>{" "}
-            (below), which sizes one display to the browser window. Combined Display, every screen at once, is shown at
+            (below). The session then has a single virtual display in place of all of the Mac's displays, which are
+            disabled meanwhile, and that display is resized to follow the browser window, so the whole desktop always
+            fits the window without scrolling; the Mac's physical displays are never resized. It is only ever the one;
+            two virtual displays come with High Performance alone. Combined Display, every screen at once, is shown at
             100%, so it works well only for two small displays side by side that fit one browser window, and anything
             larger has to be scrolled constantly. It has no picture ceiling: every screen is shown whole, however many
             there are and whatever they come to, at the pixels the browser's density gives it, so a 1x browser still has
@@ -934,8 +938,8 @@ password_ref = "mac"`}</code>
           <p>
             <code>virtual_display = true</code> on an <code>ard</code> target opens Standard mode on such a virtual
             display, with resize and without the media stream or sound, the physical displays disabled meanwhile. It is
-            the recommended way to reach a Mac with more than one display connected, whose Combined Display is
-            impractical in a browser past two small screens. Apple's viewer never offers this combination; it was tested
+            the recommended way to reach a Mac with more than one display connected: its one virtual display stands in
+            for all of them, where Combined Display is impractical in a browser past two small screens. Apple's viewer never offers this combination; it was tested
             on macOS 26 only.
           </p>
           <p className="note">
