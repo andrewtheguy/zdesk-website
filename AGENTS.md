@@ -16,6 +16,7 @@ contains and how it is built belong in the README.
   keeps its own vocabulary.
 - Name the product zDesk in prose and on the page, and zdesk where it is a
   command, path or identifier.
-- After a change run `npm run typecheck`, `npm run lint` and `npm run build`.
+- After a change run `npm run format`, `npm run typecheck`, `npm run lint` and
+  `npm run build`.
   Check a page in the prerendered `build/client`, served by `npm run preview`,
   not through the Vite dev server.

@@ -19,7 +19,9 @@ to static pages, served by GitHub Pages.
 npm install
 npm run build    # prerendered site in build/client
 npm run preview  # serve build/client
+npm run format   # rewrite files with Prettier; format:check only reports
 ```
 
 `.github/workflows/pages.yml` builds it on every push to `main` and publishes
-`build/client` to GitHub Pages.
+`build/client` to GitHub Pages. `.github/workflows/format.yml` runs
+`npm run format:check` on every push to `main` and on pull requests.
