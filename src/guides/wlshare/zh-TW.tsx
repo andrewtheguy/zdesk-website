@@ -385,15 +385,15 @@ BindsTo=graphical-session.target`}</code>
     && systemctl --user start sway-session.target`}</code>
           </pre>
           <p>
-            labwc 在通訊端建立後以 <code>sh</code> 執行 <code>~/.config/labwc/autostart</code>，因此那裡的兩個指令各占一行，不加
+            labwc 在通訊端建立後以 <code>sh</code> 執行 <code>~/.config/labwc/autostart</code>，因此那裡的兩個指令不加
             sway 的 <code>exec</code>：在 shell 指令碼中，<code>exec</code> 會在 target 啟動之前取代掉指令碼。它的單元和 target
             與 sway 的相同，只是把 sway 換成 labwc：執行 <code>/usr/bin/labwc</code> 的{" "}
             <code>labwc-headless.service</code>，以及 <code>labwc-session.target</code>。
           </p>
           <pre>
             <code>{`# ~/.config/labwc/autostart
-systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
-systemctl --user start labwc-session.target`}</code>
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \\
+    && systemctl --user start labwc-session.target`}</code>
           </pre>
           <pre>
             <code>{`loginctl enable-linger "$USER"

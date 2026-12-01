@@ -103,7 +103,7 @@ const guide: GuideText = {
             頁面會事先詢問瀏覽器的解碼器能否解碼 Mac 的 HEVC 和 RDP 主機的
             H.264：解碼器拒絕時（HEVC 則是頁面也無法自行解碼時），選擇器會將其變灰並說明原因。它也會詢問 wlshare 的 H.264，即 wlshare
             編碼所用的 High 設定檔（profile）：解碼器拒絕它時，<code>wlshare</code> 目標的 <em>Video</em> 和{" "}
-            <em>Settles to lossless</em> 會變灰，只剩下由頁面自行解碼的圖塊。它也會詢問 wlshare 的 VP9 4:4:4：解碼器拒絕它時，<em>VP9 4:4:4</em>{" "}
+            <em>Settles to lossless</em> 會變灰；頁面能夠合成時，只剩下由頁面自行解碼的圖塊。它也會詢問 wlshare 的 VP9 4:4:4：解碼器拒絕它時，<em>VP9 4:4:4</em>{" "}
             會變灰，Safari 的解碼器就是如此。Mac 的 H.264 不事先詢問：它提供給所有具備{" "}
             <code>VideoDecoder</code> 的瀏覽器，沒有時變灰；解碼器不接受它時，會在工作階段中以解碼器的錯誤說明。
             <code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；沒有它的瀏覽器（Safari 16.4 到
@@ -241,7 +241,7 @@ const guide: GuideText = {
             桌面要不是維持一個尺寸，即目標的 <code>size = "1920x1080"</code>，未設定時為
             1440×900；就是跟隨視窗：要求遠端依視窗的尺寸和瀏覽器的密度算繪，而不是在用戶端縮放。維持的尺寸同樣跟隨瀏覽器的密度。手機只提供維持尺寸的選項。一般{" "}
             <code>vnc</code> 目標以及使用 Mac 實體顯示器的 <code>ard</code> 依遠端自身的尺寸顯示，不接受{" "}
-            <code>size</code>。
+            <code>size</code>。wlshare 上的顯示器保持其本身的模式：只有無頭輸出會跟隨視窗。
           </p>
 
           <Part id="sound" icon="sound">

@@ -88,7 +88,7 @@ const guide: GuideText = {
             ]}
           />
           <p>
-            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时（HEVC 则是页面也无法自己解码时），选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
+            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时（HEVC 则是页面也无法自己解码时），选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰；页面能够合成时，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
           </p>
 
           <h3>在桌面、手机或平板上</h3>
@@ -205,7 +205,7 @@ const guide: GuideText = {
             尺寸（Size）
           </Part>
           <p>
-            桌面要么保持一个尺寸，即目标的 <code>size = "1920x1080"</code>，未设置时为 1440×900；要么跟随窗口：要求远程按窗口的尺寸和浏览器的像素密度渲染，而不是在客户端缩放。保持的尺寸同样跟随浏览器的密度。手机只提供保持尺寸的方式。普通 <code>vnc</code> 目标以及使用 Mac 物理显示器的 <code>ard</code> 按远程自身的尺寸显示，不接受 <code>size</code>。
+            桌面要么保持一个尺寸，即目标的 <code>size = "1920x1080"</code>，未设置时为 1440×900；要么跟随窗口：要求远程按窗口的尺寸和浏览器的像素密度渲染，而不是在客户端缩放。保持的尺寸同样跟随浏览器的密度。手机只提供保持尺寸的方式。普通 <code>vnc</code> 目标以及使用 Mac 物理显示器的 <code>ard</code> 按远程自身的尺寸显示，不接受 <code>size</code>。wlshare 上的显示器保持其自身的模式：只有无头输出会跟随窗口。
           </p>
 
           <Part id="sound" icon="sound">

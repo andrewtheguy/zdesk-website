@@ -112,7 +112,7 @@ const guide: GuideText = {
             The page asks the browser's decoder beforehand about the Mac's HEVC and the RDP host's H.264: the picker
             greys them, with the reason, where the decoder refuses them and, for the HEVC, the page cannot decode it either. It asks about wlshare's H.264 too, at the High
             profile wlshare codes: where the decoder refuses it, a <code>wlshare</code> target's <em>Video</em> and{" "}
-            <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself. It asks about
+            <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself where it can compose. It asks about
             wlshare's VP9 at 4:4:4 as well, and greys <em>VP9 4:4:4</em> where the decoder refuses it, as Safari's
             does. The Mac's
             H.264 is not asked about: it is offered to every browser with <code>VideoDecoder</code> and greyed without
@@ -254,7 +254,8 @@ const guide: GuideText = {
             none, or follows the window: the remote is asked to render at the window's size and the browser's density,
             rather than being scaled on the client. A kept size follows the browser's density too. A phone is offered
             the kept sizes only. A plain <code>vnc</code> target and <code>ard</code> on the Mac's physical displays are
-            shown at the remote's own size and take no <code>size</code>.
+            shown at the remote's own size and take no <code>size</code>. A monitor on wlshare keeps its own mode: only
+            a headless output follows the window.
           </p>
 
           <Part id="sound" icon="sound">

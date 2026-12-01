@@ -399,15 +399,15 @@ BindsTo=graphical-session.target`}</code>
           </pre>
           <p>
             labwc runs <code>~/.config/labwc/autostart</code> with <code>sh</code> once its socket exists, so there the
-            two commands go on lines of their own, without sway's <code>exec</code>, which in a shell script would
+            two commands go without sway's <code>exec</code>, which in a shell script would
             replace the script before the target starts. Its unit and target are sway's with labwc in place of sway:{" "}
             <code>labwc-headless.service</code> running <code>/usr/bin/labwc</code>, and{" "}
             <code>labwc-session.target</code>.
           </p>
           <pre>
             <code>{`# ~/.config/labwc/autostart
-systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
-systemctl --user start labwc-session.target`}</code>
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \\
+    && systemctl --user start labwc-session.target`}</code>
           </pre>
           <pre>
             <code>{`loginctl enable-linger "$USER"
