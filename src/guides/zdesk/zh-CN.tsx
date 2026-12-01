@@ -12,7 +12,7 @@ const guide: GuideText = {
       <a href={repo("zdesk.example.toml")}>
         <code>zdesk.example.toml</code>
       </a>{" "}
-      中，其背后的设计见 <a href={repo("docs/architecture.md")}>Architecture</a>。本页链接的其他文档除安装文档外都只有英文版。
+      中，其背后的设计见 <a href={repo("docs/architecture.md")}>Architecture</a>。本页链接的其他文档除安装文档外都只有英文版。本页引用的页面和 TUI 上的文字，是语言设为简体中文时显示的文字（设置方法见<a href="#language">语言</a>）。
     </>
   ),
   sections: [
@@ -57,7 +57,7 @@ const guide: GuideText = {
             路径不是安全边界：同一个源上提供的其他任何内容都可以带着你的登录调用网关。只和你像信任网关一样信任的网站共用一个源，否则请给网关单独的源。
           </p>
           <p>
-            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。页面的合成器则需要 WebGL 2 和跨源隔离的页面（见 <a href="#windows">Windows</a>），它合成 <em>High quality</em> 或 <em>H.264 region</em> 下的 RDP 管道，以及 wlshare 的 <em>Tiles</em> 和 <em>Fully lossless</em>。两者都没有时，客户端仍然可以启动，网关的图块和标准模式 Mac 的 Adaptive 画面在任何浏览器中都能工作。浏览器的解码器拒绝 Mac 的 HEVC 时，如果网关提供可选的软件解码器，且浏览器支持 WebCodecs、WebAssembly SIMD、支持 Display P3 的 WebGL 2 和跨源隔离，页面可以自己解码它。
+            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。页面的合成器则需要 WebGL 2 和跨源隔离的页面（见 <a href="#windows">Windows</a>），它合成 <em>高质量</em> 或 <em>H.264 区域</em> 下的 RDP 管道，以及 wlshare 的 <em>图块</em> 和 <em>完全无损</em>。两者都没有时，客户端仍然可以启动，网关的图块和标准模式 Mac 的 Adaptive 画面在任何浏览器中都能工作。浏览器的解码器拒绝 Mac 的 HEVC 时，如果网关提供可选的软件解码器，且浏览器支持 WebCodecs、WebAssembly SIMD、支持 Display P3 的 WebGL 2 和跨源隔离，页面可以自己解码它。
           </p>
           <Groups
             groups={[
@@ -71,7 +71,7 @@ const guide: GuideText = {
               },
               {
                 title: "需要 WebGL 2 和跨源隔离",
-                items: ["High quality 或 H.264 region 下的 RDP 管道", "wlshare 的 Tiles 和 Fully lossless"],
+                items: ["高质量或 H.264 区域下的 RDP 管道", "wlshare 的图块和完全无损"],
               },
               {
                 title: "在任何浏览器中都能工作",
@@ -88,22 +88,22 @@ const guide: GuideText = {
             ]}
           />
           <p>
-            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时（HEVC 则是页面也无法自己解码时），选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰；页面能够合成时，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
+            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时（HEVC 则是页面也无法自己解码时），选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>视频</em> 和 <em>逐渐无损</em> 会被置灰；页面能够合成时，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
           </p>
 
           <h3>在桌面、手机或平板上</h3>
           <p>
-            在桌面上使用时，请在 Chrome 或 Edge 中把页面安装为应用。应用窗口会把普通标签页自己保留的组合键（⌘W、⌘T、⌘N 等）交给页面。在标签页中，<strong>Menu → Immersive full screen</strong> 也能做到这一点，并且还能拿到窗口通常拿不到的按键，例如 Super 键和 Alt+Tab。
+            在桌面上使用时，请在 Chrome 或 Edge 中把页面安装为应用。应用窗口会把普通标签页自己保留的组合键（⌘W、⌘T、⌘N 等）交给页面。在标签页中，<strong>菜单 → 沉浸式全屏</strong> 也能做到这一点，并且还能拿到窗口通常拿不到的按键，例如 Super 键和 Alt+Tab。
           </p>
           <p>
-            桌面按 100% 显示，从不缩放以适应窗口：较大的桌面会滚动；而在以跟随窗口方式启动的会话中，则由窗口决定远程的尺寸。手机或平板按宽度适配并支持双指缩放，手指作为触控板，并提供软键盘。在手机或平板上，启动 RDP 主机时请把 <strong>Graphics</strong> 设为 <em>H.264 full screen</em>，它占用的内存最少（见<a href="#graphics">图形</a>），<code>wlshare</code> 目标的画面则保持为 <em>Adaptive</em>。
+            桌面按 100% 显示，从不缩放以适应窗口：较大的桌面会滚动；而在以跟随窗口方式启动的会话中，则由窗口决定远程的尺寸。手机或平板按宽度适配并支持双指缩放，手指作为触控板，并提供软键盘。在手机或平板上，启动 RDP 主机时请把 <strong>图形</strong> 设为 <em>H.264 全屏</em>，它占用的内存最少（见<a href="#graphics">图形</a>），<code>wlshare</code> 目标的画面则保持为 <em>自适应</em>。
           </p>
           <Still
             name="ipad-soft-keyboard"
             caption="iPad 上的 Safari，按宽度适配，软键盘带有功能键、导航键和粘滞修饰键。"
           />
           <p>
-            已安装的应用有 <strong>Window → Size to <em>width</em>×<em>height</em></strong>，它通过{" "}
+            已安装的应用有 <strong>窗口 → 调整为 <em>宽</em>×<em>高</em></strong>，它通过{" "}
             <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/resizeTo">
               <code>window.resizeTo()</code>
             </a>{" "}
@@ -118,6 +118,38 @@ const guide: GuideText = {
           <p>
             退出并重新打开浏览器应用后生效。<code>defaults delete -g NSConvolutionOverride1</code> 恢复 Apple 的半径：macOS 26 上为 26 点，之前为 10 点。
           </p>
+
+          <h3 id="language">语言</h3>
+          <p>
+            页面、TUI 和命令行帮助可以使用英语、简体中文或繁体中文：<code>en</code>、<code>zh-CN</code> 或 <code>zh-TW</code>。语言不从浏览器或系统获取，而是由设置决定，默认为英语。
+          </p>
+          <Table
+            head={["对象", "语言的设置"]}
+            rows={[
+              [
+                "独立网关的页面",
+                <>
+                  其配置中的 <code>[server].language</code>，例如 <code>language = "zh-CN"</code>
+                </>,
+              ],
+              [
+                "TUI、它的首页和 PIN 页面，以及每个实例的页面",
+                <>
+                  <code>tui.toml</code> 中的 <code>language</code>，TUI 首次启动时询问，之后按 <kbd>L</kbd> 更改（见
+                  <a href="#local-instances">本地实例</a>）
+                </>,
+              ],
+              [
+                "命令行帮助",
+                <>
+                  <code>--lang</code>，例如 <code>zdesk --lang zh-CN --help</code>
+                </>,
+              ],
+            ]}
+          />
+          <p>
+            实例的配置没有 <code>[server]</code>，因此没有自己的语言：它的页面使用 TUI 的语言，更改后从下次启动起生效。<code>--lang</code> 只改变帮助的语言；英文帮助的第一行会向中文读者指出这个选项。
+          </p>
         </>
       ),
     },
@@ -127,9 +159,9 @@ const guide: GuideText = {
       body: (
         <>
           <p>
-            登录后页面显示目标选择器。点选一个目标会将其展开，其下显示选项，点击 Start 即以这些选项连接。这些选项按会话选择，在会话期间保持不变，并由浏览器按目标记住；它们都不是配置项。
+            登录后页面显示目标选择器。点选一个目标会将其展开，其下显示选项，点击“开始”即以这些选项连接。这些选项按会话选择，在会话期间保持不变，并由浏览器按目标记住；它们都不是配置项。
           </p>
-          <Mockup name="rdp-picker" caption={<><code>rdp</code> 目标的选择器：尺寸跟随窗口，声音使用 FLAC，图形管道始终直通，并以 High quality 绘制。</>} />
+          <Mockup name="rdp-picker" locale="zh-CN" caption={<><code>rdp</code> 目标的选择器：尺寸跟随窗口，声音使用 FLAC，图形管道始终直通，并以高质量绘制。</>} />
           <Options
             items={[
               { id: "size", icon: "size", title: "尺寸", body: "保持一个尺寸，或跟随窗口" },
@@ -148,7 +180,7 @@ const guide: GuideText = {
                 <Mark value="yes">是</Mark>,
                 "关、Opus 或 FLAC",
                 "图形管道，始终直通",
-                "High quality、H.264 full screen（beta）或 H.264 region（alpha）",
+                "高质量、H.264 全屏（beta）或 H.264 区域（alpha）",
               ],
               [
                 <>
@@ -202,32 +234,32 @@ const guide: GuideText = {
           />
 
           <Part id="size" icon="size">
-            尺寸（Size）
+            尺寸
           </Part>
           <p>
             桌面要么保持一个尺寸，即目标的 <code>size = "1920x1080"</code>，未设置时为 1440×900；要么跟随窗口：要求远程按窗口的尺寸和浏览器的像素密度渲染，而不是在客户端缩放。保持的尺寸同样跟随浏览器的密度。手机只提供保持尺寸的方式。普通 <code>vnc</code> 目标以及使用 Mac 物理显示器的 <code>ard</code> 按远程自身的尺寸显示，不接受 <code>size</code>。wlshare 上的显示器保持其自身的模式：只有无头输出会跟随窗口。
           </p>
 
           <Part id="sound" icon="sound">
-            声音（Sound）
+            声音
           </Part>
           <p>
-            Opus，或无损的 FLAC。不带声音启动的会话不向远程请求声音，因此主机会继续在原来的地方播放。会话中的 Mute 和 Unmute 只改变本浏览器是否收听。手机、平板和 Safari 以静音启动。没有 <code>AudioDecoder</code> 的浏览器会把 Sound 置灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版无法解码 FLAC：页面会事先试解一段 FLAC 样本，解码失败时将 FLAC 置灰并说明原因，因此在那里勾选 Sound 即使用 Opus。在高性能模式 Mac 上，没有 <code>AudioDecoder</code> 的浏览器中菜单的 Audio 按钮显示 <em>Audio not supported</em>，无法解码 Mac 的 AAC-ELD 的浏览器中则显示 <em>AAC-ELD not supported</em>。
+            Opus，或无损的 FLAC。不带声音启动的会话不向远程请求声音，因此主机会继续在原来的地方播放。会话中的“静音”和“取消静音”只改变本浏览器是否收听。手机、平板和 Safari 以静音启动。没有 <code>AudioDecoder</code> 的浏览器会把“声音”置灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版无法解码 FLAC：页面会事先试解一段 FLAC 样本，解码失败时将 FLAC 置灰并说明原因，因此在那里勾选“声音”即使用 Opus。在高性能模式 Mac 上，没有 <code>AudioDecoder</code> 的浏览器中菜单的“音频”按钮显示 <em>不支持音频</em>，无法解码 Mac 的 AAC-ELD 的浏览器中则显示 <em>不支持 AAC-ELD</em>。
           </p>
 
           <Part id="passthrough" icon="picture">
-            直通（Passthrough）
+            直通
           </Part>
           <p>
-            把远程自己的流原样发送给浏览器，而不是由网关编码成图块。高性能模式 Mac 的画面始终直通，可以选择的是哪一路流：其 HEVC，浏览器无法接收时置灰；或其 H.264（beta），它提供给所有具备 <code>VideoDecoder</code> 的浏览器，页面中不需要 HEVC 解码器。在启用管道的 <code>rdp</code> 目标上，这不是一个选项：选择器会说明它始终直通，没有可勾选的框。无法合成管道的浏览器如果能解码主机的 H.264，就以 <em>H.264 full screen</em> 启动该目标，否则不能启动。直通的 RDP 管道会跟随浏览器的链路：浏览器跟不上时，Windows 主机会绘制更少的帧，选择任一种 H.264 方式时还会更粗糙。Mac 直通的流则不会：Mac 按自己的速率发送，画面静止时很少，运动时很多。
+            把远程自己的流原样发送给浏览器，而不是由网关编码成图块。高性能模式 Mac 的画面始终直通，可以选择的是哪一路流：其 HEVC，浏览器无法接收时置灰；或其 H.264（beta），它提供给所有具备 <code>VideoDecoder</code> 的浏览器，页面中不需要 HEVC 解码器。在启用管道的 <code>rdp</code> 目标上，这不是一个选项：选择器会说明它始终直通，没有可勾选的框。无法合成管道的浏览器如果能解码主机的 H.264，就以 <em>H.264 全屏</em> 启动该目标，否则不能启动。直通的 RDP 管道会跟随浏览器的链路：浏览器跟不上时，Windows 主机会绘制更少的帧，选择任一种 H.264 方式时还会更粗糙。Mac 直通的流则不会：Mac 按自己的速率发送，画面静止时很少，运动时很多。
           </p>
           <p>
-            在 <code>ard</code> 目标上，Picture 组为 <em>Apple's Adaptive (beta), passed through</em>（默认）或 <em>Gateway adaptive, settles to lossless</em>。
+            在 <code>ard</code> 目标上，“画面”组为 <em>Apple 的 Adaptive（beta），直通</em>（默认）或 <em>网关自适应，逐渐无损</em>。
           </p>
           <Compare
             items={[
               {
-                title: "Apple's Adaptive",
+                title: "Apple 的 Adaptive",
                 tag: <Tag kind="beta">beta</Tag>,
                 sub: "默认。Mac 自己的 8×8 图块，由本页面解码。",
                 rows: [
@@ -238,7 +270,7 @@ const guide: GuideText = {
                 ],
               },
               {
-                title: "Gateway adaptive",
+                title: "网关自适应",
                 sub: "Mac 的无损 Full 质量，由网关解压后以它的图块发送。",
                 rows: [
                   ["每次变化", "区域变化时用 JPEG，稳定后变为无损"],
@@ -249,16 +281,16 @@ const guide: GuideText = {
               },
             ]}
           />
-          <p>在 Combined Display（见下文）下 Apple's Adaptive 会被置灰，因为 Combined Display 同样是网关的图块。</p>
+          <p>在<em>合并显示</em>（见下文）下 <em>Apple 的 Adaptive</em> 会被置灰，因为合并显示同样是网关的图块。</p>
           <p>
-            在 <code>wlshare</code> 目标上，每种画面都是 wlshare 自己的，并且都直通，标签对此不再注明。Picture 组先选类别，再选该类别下的画面：<em>Adaptive</em> 按链路调整，从不无损，包括 <em>Video</em>（默认），即 wlshare 对整个桌面编码的 H.264，<em>VP9 4:4:4 (alpha)</em>，即改用 VP9 编码、每个像素都有一个色度采样的这路视频，以及 <em>Tiles (alpha)</em>，即像 Windows 主机在没有 H.264 时那样绘制、按链路调整的图块；<em>Lossless (requires high bandwidth)</em> 需要高带宽，不建议在手机或平板上使用，包括 <em>Settles to lossless</em>，即 wlshare 自己的图块，静止后无损，建议使用 Wi-Fi 或更好的链路，以及 <em>Fully lossless (experimental)</em>，即像 Windows 主机在其 Lossless 策略下那样，每个图块都无损，建议使用有线连接：见 <a href="#wlshare">wlshare</a>。
+            在 <code>wlshare</code> 目标上，每种画面都是 wlshare 自己的，并且都直通，标签对此不再注明。“画面”组先选类别，再选该类别下的画面：<em>自适应</em> 按链路调整，从不无损，包括 <em>视频</em>（默认），即 wlshare 对整个桌面编码的 H.264，<em>VP9 4:4:4（alpha）</em>，即改用 VP9 编码、每个像素都有一个色度采样的这路视频，以及 <em>图块（alpha）</em>，即像 Windows 主机在没有 H.264 时那样绘制、按链路调整的图块；<em>无损（需要高带宽）</em> 不建议在手机或平板上使用，包括 <em>逐渐无损</em>，即 wlshare 自己的图块，静止后无损，建议使用 Wi-Fi 或更好的链路，以及 <em>完全无损（实验性）</em>，即像 Windows 主机在其 Lossless 策略下那样，每个图块都无损，建议使用有线连接：见 <a href="#wlshare">wlshare</a>。
           </p>
 
           <Part id="displays" icon="displays">
-            显示器（Displays）
+            显示器
           </Part>
           <p>
-            在共享 Mac 物理屏幕的 <code>ard</code> 目标上：<em>One at a time</em>（beta，默认）从主屏幕开始，在显示器菜单中提供其他屏幕，画面采用上面选择的方式；<em>Combined</em>（alpha）同时显示所有屏幕，相当于 Apple 查看器的 Combined Display，不提供单个屏幕。Combined Display 向 Mac 请求 Full 质量，由网关解码、合成并以它的图块发送，与网关编码的任何画面一样跟随浏览器的链路。在 1x 浏览器上，2x 屏幕由网关缩小为 1x，因此只占用其自身像素四分之一的链路；2x 浏览器收到 Mac 原生的像素，1x 屏幕由浏览器自己放大绘制。仅屏幕共享的标准模式提供。见{" "}
+            在共享 Mac 物理屏幕的 <code>ard</code> 目标上：<em>一次一个</em>（beta，默认）从主屏幕开始，在显示器菜单中提供其他屏幕，画面采用上面选择的方式；<em>合并显示</em>（alpha）同时显示所有屏幕，相当于 Apple 查看器的 Combined Display，不提供单个屏幕。合并显示向 Mac 请求 Full 质量，由网关解码、合成并以它的图块发送，与网关编码的任何画面一样跟随浏览器的链路。在 1x 浏览器上，2x 屏幕由网关缩小为 1x，因此只占用其自身像素四分之一的链路；2x 浏览器收到 Mac 原生的像素，1x 屏幕由浏览器自己放大绘制。仅屏幕共享的标准模式提供。见{" "}
             <a href={repo("docs/architecture.md#a-passed-stream-and-the-browsers-link")}>
               A passed stream and the browser's link
             </a>
@@ -266,15 +298,15 @@ const guide: GuideText = {
           </p>
 
           <Part id="graphics" icon="graphics">
-            图形（Graphics）
+            图形
           </Part>
           <p>
-            RDP 主机如何绘制其管道，三选一。在 <code>VideoDecoder</code> 无法解码主机 H.264 的浏览器中，两种 H.264 方式会被置灰；在页面无法合成的浏览器中，由页面合成的 <em>High quality</em> 和 <em>H.264 region</em> 会被置灰。在手机或平板上，请选择 <em>H.264 full screen</em>。要让主机无损绘制，见<a href="#a-lossless-picture">无损画面</a>。
+            RDP 主机如何绘制其管道，三选一。在 <code>VideoDecoder</code> 无法解码主机 H.264 的浏览器中，两种 H.264 方式会被置灰；在页面无法合成的浏览器中，由页面合成的 <em>高质量</em> 和 <em>H.264 区域</em> 会被置灰。在手机或平板上，请选择 <em>H.264 全屏</em>。要让主机无损绘制，见<a href="#a-lossless-picture">无损画面</a>。
           </p>
           <Compare
             items={[
               {
-                title: "High quality",
+                title: "高质量",
                 sub: "默认。管道中除 H.264 以外的编码，由页面合成，按帧率自适应。",
                 rows: [
                   ["慢速链路上", "帧更少，但每一帧都不会更粗糙"],
@@ -282,7 +314,7 @@ const guide: GuideText = {
                 ],
               },
               {
-                title: "H.264 full screen",
+                title: "H.264 全屏",
                 tag: <Tag kind="beta">beta</Tag>,
                 sub: "整个桌面使用 H.264，码率按浏览器的链路控制，由浏览器自己的解码器作为视频播放，页面中不合成任何内容。",
                 rows: [
@@ -293,7 +325,7 @@ const guide: GuideText = {
                 ],
               },
               {
-                title: "H.264 region",
+                title: "H.264 区域",
                 tag: <Tag kind="alpha">alpha</Tag>,
                 sub: "像视频那样运动的部分使用 H.264，其他部分使用管道的其他编码，由页面在视频解码器之外一并合成。",
                 rows: [
@@ -306,7 +338,7 @@ const guide: GuideText = {
           />
 
           <Part id="devices" icon="camera">
-            摄像头和麦克风（Camera、Microphone） <Tag kind="experimental">实验性</Tag>
+            摄像头和麦克风 <Tag kind="experimental">实验性</Tag>
           </Part>
           <p>
             在 <code>rdp</code> 或 <code>wlshare</code> 目标上，这两个勾选项在整个会话中向远程提供本浏览器的摄像头和麦克风，各自只在远程有程序使用时才打开。见<a href="#camera-and-microphone">摄像头和麦克风</a>。
@@ -314,7 +346,7 @@ const guide: GuideText = {
 
           <h3>每个网关一个会话</h3>
           <p>
-            一个网关只持有一个会话。重新加载或连接断开通常会恢复会话；启用图形管道的 RDP 会话以及标准模式 Mac 的 Adaptive 会话则会重新连接引擎，因为浏览器的合成器或解码器状态已经丢失。以 <em>H.264 full screen</em> 启动的 RDP 会话则是视频流，会从关键帧恢复。另一个浏览器若发现所有者仍连接着，会被询问是否接管；在所有者重新连接的宽限期内到达的浏览器可以直接占用该槽位。两种情况都从选择器开始，使用它自己的选项。远程会保留自己的桌面，因此再次启动该目标会回到相同的窗口。
+            一个网关只持有一个会话。重新加载或连接断开通常会恢复会话；启用图形管道的 RDP 会话以及标准模式 Mac 的 Adaptive 会话则会重新连接引擎，因为浏览器的合成器或解码器状态已经丢失。以 <em>H.264 全屏</em> 启动的 RDP 会话则是视频流，会从关键帧恢复。另一个浏览器若发现所有者仍连接着，会被询问是否接管；在所有者重新连接的宽限期内到达的浏览器可以直接占用该槽位。两种情况都从选择器开始，使用它自己的选项。远程会保留自己的桌面，因此再次启动该目标会回到相同的窗口。
           </p>
           <p>
             见 <a href={repo("docs/architecture.md#what-a-session-is-started-with")}>What a session is started with</a>。
@@ -392,7 +424,7 @@ check = "…"
 workstation = "$ZD;1;AES-256-GCM;…"`}</code>
           </pre>
           <p>
-            <code>password encrypt</code> 会要求输入两次密码，或从管道读取一行，并用配置中已有的 <code>[master]</code> 加密，它只读取配置。名称在粘贴时由你决定，也就是 <code>password_ref</code> 写的名称。<code>vnc_password_ref</code> 以同样方式引用 VNC 服务器自己的密码。两个输出中都没有机密信息，因此可以放在任何组装配置的地方：编辑器、Helm values 文件、模板化的 ConfigMap。本地实例的配置由 TUI 负责写入：在其配置界面上，目标的 <code>password ref</code> 一行可以输入新密码，或选用其他目标已经引用的密码，并自己写入两个表。
+            <code>password encrypt</code> 会要求输入两次密码，或从管道读取一行，并用配置中已有的 <code>[master]</code> 加密，它只读取配置。名称在粘贴时由你决定，也就是 <code>password_ref</code> 写的名称。<code>vnc_password_ref</code> 以同样方式引用 VNC 服务器自己的密码。两个输出中都没有机密信息，因此可以放在任何组装配置的地方：编辑器、Helm values 文件、模板化的 ConfigMap。本地实例的配置由 TUI 负责写入：在其配置界面上，目标的 <code>密码引用</code> 一行可以输入新密码，或选用其他目标已经引用的密码，并自己写入两个表。
           </p>
           <p>
             值也可以留空，<code>workstation = ""</code>，作为尚未设置的密码的占位符：在粘贴真实的值之前，目标使用空密码应答；名称全是占位符的本地实例配置不需要 <code>[master]</code> 或主密码。
@@ -460,7 +492,7 @@ password_ref = "workstation"`}</code>
           />
           <ul>
             <li>
-              主机通过图形管道（MS-RDPEGFX）绘制，每个会话都把它直通给浏览器合成。这几乎把画面的全部工作都从网关上拿走了。它需要 WebGL 2 和跨源隔离（cross-origin isolated）的页面，丢掉网关两个隔离响应头的代理会破坏这一点。主机如何绘制管道，<em>High quality</em>、<em>H.264 full screen</em>（beta）或 <em>H.264 region</em>（alpha），在选择器中选择。<em>H.264 full screen</em> 作为视频播放，不经过合成，因此只需要浏览器能解码 H.264：无法合成的浏览器会以这种方式启动该目标，其他选项显示为灰色；两者都做不到的浏览器则不能启动它。页面无法合成管道时（WebGL 上下文丢失也是原因之一），会说明这一点，并建议改用占用内存更少的 <em>H.264 full screen</em>。
+              主机通过图形管道（MS-RDPEGFX）绘制，每个会话都把它直通给浏览器合成。这几乎把画面的全部工作都从网关上拿走了。它需要 WebGL 2 和跨源隔离（cross-origin isolated）的页面，丢掉网关两个隔离响应头的代理会破坏这一点。主机如何绘制管道，<em>高质量</em>、<em>H.264 全屏</em>（beta）或 <em>H.264 区域</em>（alpha），在选择器中选择。<em>H.264 全屏</em> 作为视频播放，不经过合成，因此只需要浏览器能解码 H.264：无法合成的浏览器会以这种方式启动该目标，其他选项显示为灰色；两者都做不到的浏览器则不能启动它。页面无法合成管道时（WebGL 上下文丢失也是原因之一），会说明这一点，并建议改用占用内存更少的 <em>H.264 全屏</em>。
             </li>
             <li>
               <code>egfx = false</code> 让主机改用位图更新绘制，由网关以图块发送：适用于无法合成管道的浏览器。这时桌面保持固定尺寸：没有管道时，Windows 通过重建共享来调整尺寸，而本网关不接受这种方式。
@@ -471,7 +503,7 @@ password_ref = "workstation"`}</code>
             两个显示器 <Tag kind="beta">beta</Tag>
           </h3>
           <p>
-            <code>virtual_displays = 2</code> 请求主机提供两个显示器，每个都是会话的尺寸。第二个相对第一个的位置在选择器中该目标下的 <strong>Second display</strong> 选择：右、左、上或下，与客户端自己的第二个显示器的位置对应。
+            <code>virtual_displays = 2</code> 请求主机提供两个显示器，每个都是会话的尺寸。第二个相对第一个的位置在选择器中该目标下的 <strong>第二个显示器</strong> 选择：右侧、左侧、上方或下方，与客户端自己的第二个显示器的位置对应。
           </p>
           <TwoDisplays
             first={
@@ -487,13 +519,13 @@ password_ref = "workstation"`}</code>
             drag="在两个标签页之间拖过边缘的窗口会出现在另一个显示器上。"
           />
           <p>
-            会话从浮动菜单 Display 选择器中的 <em>All Displays</em> 开始，它在此处保留第一个显示器，并链接到第二个，即菜单 Display 按钮下的 <strong>Open Display 2 ↗</strong>：它在同一浏览器的新标签页中打开 <code>/display/2</code>，只显示该显示器，有自己的指针和键盘；再次点击会把那个标签页切到前台。选择器中的 <code>Display 1</code> 和 <code>Display 2</code> 在本页面单独显示一个显示器。在两个标签页之间拖过边缘的窗口会出现在另一个显示器上，指针也一样，无论它们的窗口如何摆放。当每个标签页都在各自的显示器上全屏时，边缘相接，窗口会出现在拖到的位置；两幅画面之间隔着什么，窗口就差出多少。
+            会话从浮动菜单显示器选择器中的 <em>所有显示器</em> 开始，它在此处保留第一个显示器，并链接到第二个，即菜单“显示器”按钮下的 <strong>打开 显示器 2 ↗</strong>：它在同一浏览器的新标签页中打开 <code>/display/2</code>，只显示该显示器，有自己的指针和键盘；再次点击会把那个标签页切到前台。选择器中的 <code>显示器 1</code> 和 <code>显示器 2</code> 在本页面单独显示一个显示器。在两个标签页之间拖过边缘的窗口会出现在另一个显示器上，指针也一样，无论它们的窗口如何摆放。当每个标签页都在各自的显示器上全屏时，边缘相接，窗口会出现在拖到的位置；两幅画面之间隔着什么，窗口就差出多少。
           </p>
           <p>
-            选择 <em>All Displays</em> 时，Display 选择器和菜单的 <strong>Info</strong> 也提供同样的链接。页面打开时就显示该显示器。在跟随窗口的会话中，那个标签页的窗口决定显示器 2 的尺寸。它需要持有会话的浏览器的登录，并且一次只在一个标签页中显示：另一个标签页正在显示它时，新打开的标签页会提示它正在使用，并在 <strong>Take over</strong>（接管）之前询问，就像浏览器接管会话前会询问一样；被接管的标签页会说明这一点并提供 <strong>Take it back</strong>。那个标签页菜单中的 <strong>Disconnect</strong> 会断开它，单独选择一个显示器会关闭它。在它没有被显示时打开，会提示不可用。启用管道时，持有会话的浏览器只合成两个显示器一次并显示其中一个；第二个显示器的标签页从同一画面绘制，因此没有任何东西被解码两次。在 <em>H.264 full screen</em> 下，每个显示器都是各自的视频流，由其标签页自行解码。已在一台 Windows 11 主机上检验，其中两个显示器的直通只通过无头浏览器的套接字检验过，尚未用肉眼检查。
+            选择 <em>所有显示器</em> 时，显示器选择器和菜单的 <strong>信息</strong> 也提供同样的链接。页面打开时就显示该显示器。在跟随窗口的会话中，那个标签页的窗口决定显示器 2 的尺寸。它需要持有会话的浏览器的登录，并且一次只在一个标签页中显示：另一个标签页正在显示它时，新打开的标签页会提示它正在使用，并在<strong>接管</strong>之前询问，就像浏览器接管会话前会询问一样；被接管的标签页会说明这一点并提供 <strong>收回</strong>。那个标签页菜单中的 <strong>断开连接</strong> 会断开它，单独选择一个显示器会关闭它。在它没有被显示时打开，会提示不可用。启用管道时，持有会话的浏览器只合成两个显示器一次并显示其中一个；第二个显示器的标签页从同一画面绘制，因此没有任何东西被解码两次。在 <em>H.264 全屏</em> 下，每个显示器都是各自的视频流，由其标签页自行解码。已在一台 Windows 11 主机上检验，其中两个显示器的直通只通过无头浏览器的套接字检验过，尚未用肉眼检查。
           </p>
           <p>
-            第二个显示器的标签页有自己的菜单，位于一个显示该显示器编号 2 的按钮后面，而会话页面上这个按钮显示 1 而不是 ☰。菜单里只有该标签页自己的内容：<strong>Immersive full screen</strong>、该显示器的尺寸和密度，以及 <strong>Disconnect</strong>；其他所有内容都留在会话页面的菜单中。
+            第二个显示器的标签页有自己的菜单，位于一个显示该显示器编号 2 的按钮后面，而会话页面上这个按钮显示 1 而不是 ☰。菜单里只有该标签页自己的内容：<strong>沉浸式全屏</strong>、该显示器的尺寸和密度，以及 <strong>断开连接</strong>；其他所有内容都留在会话页面的菜单中。
           </p>
           <p>
             第二个显示器的标签页适用于有两个物理显示器的客户端，每个显示器显示一个。只有一个显示器的客户端不打开该标签页，在此处像只有一个显示器时那样使用第一个，或者选择一个显示器。手机或平板上不支持该标签页，尽管那里没有任何东西阻止你打开它。
@@ -520,17 +552,17 @@ password_ref = "workstation"`}</code>
             </li>
             <li>
               <p>
-                在选择器中，把 <strong>Graphics</strong> 保持为 <em>High quality</em>。这样主机只使用无损的编码，即 planar 和未压缩的矩形，并原样传给浏览器。
+                在选择器中，把 <strong>图形</strong> 保持为 <em>高质量</em>。这样主机只使用无损的编码，即 planar 和未压缩的矩形，并原样传给浏览器。
               </p>
             </li>
             <li>
               <p>
-                在会话中打开菜单的 <strong>Info</strong>：<em>Host's picture</em> 一行显示 <em>Lossless (Planar)</em> 或类似内容。<em>Lossy (…)</em> 则列出主机改用的编码，说明策略还没有作用到该会话。
+                在会话中打开菜单的 <strong>信息</strong>：<em>主机画面</em> 一行显示 <em>无损（Planar）</em> 或类似内容。<em>有损（…）</em> 则列出主机改用的编码，说明策略还没有作用到该会话。
               </p>
             </li>
           </ol>
           <p>
-            无损的代价很高，因为主机也会无损绘制运动的内容：仅打开时的桌面就约 7.6 MB，窗口中的视频约每秒 19 MB，这还是主机自身压缩之前的数字；该压缩随数据一起到达浏览器，可让 planar 绘制减少约三分之一，滚动减少约一半。这适合局域网。这样的主机在 Lossless 下不绘制 H.264，所以以 <em>H.264 full screen</em> 或 <em>H.264 region</em> 启动的会话会在其第一帧结束，并提示改用 High quality 启动。测量数据见{" "}
+            无损的代价很高，因为主机也会无损绘制运动的内容：仅打开时的桌面就约 7.6 MB，窗口中的视频约每秒 19 MB，这还是主机自身压缩之前的数字；该压缩随数据一起到达浏览器，可让 planar 绘制减少约三分之一，滚动减少约一半。这适合局域网。这样的主机在 Lossless 下不绘制 H.264，所以以 <em>H.264 全屏</em> 或 <em>H.264 区域</em> 启动的会话会在其第一帧结束，并提示改用 High quality 启动。测量数据见{" "}
             <a href={repo("docs/rdp-client.md#lossless-by-the-hosts-policy")}>Lossless, by the host's policy</a>。
           </p>
           <p>
@@ -570,7 +602,7 @@ password_ref = "mac"`}</code>
                   ["显示器", "Mac 的物理显示器，一次一个或合并显示"],
                   ["跟随窗口", <Mark value="no">否</Mark>],
                   ["声音", <Mark value="no">无；Mac 继续播放</Mark>],
-                  ["画面", "Apple's Adaptive（beta）直通，或网关的图块"],
+                  ["画面", "Apple 的 Adaptive（beta）直通，或网关的图块"],
                 ],
               },
               {
@@ -605,13 +637,13 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard"</code>
             </strong>{" "}
-            是屏幕共享的标准模式：Mac 的物理显示器，一次一个或全部，按其自身密度显示。一次一个屏幕的会话以选择器中的 Adaptive（beta，默认）启动，它直通 Mac 自己的 Adaptive 画面供页面解码；或以 Gateway adaptive 启动，即网关对 Mac 无损 Full 质量编码的图块。两者都只在虚拟 Mac 上试过。Combined Display（alpha）会话是网关同时编码所有屏幕的图块。它不支持调整尺寸和声音；Mac 继续在自己的输出设备上播放。
+            是屏幕共享的标准模式：Mac 的物理显示器，一次一个或全部，按其自身密度显示。一次一个屏幕的会话以选择器中的 Apple 的 Adaptive（beta，默认）启动，它直通 Mac 自己的 Adaptive 画面供页面解码；或以网关自适应启动，即网关对 Mac 无损 Full 质量编码的图块。两者都只在虚拟 Mac 上试过。合并显示（alpha）会话是网关同时编码所有屏幕的图块。它不支持调整尺寸和声音；Mac 继续在自己的输出设备上播放。
           </p>
           <p>
             <strong>
               连接了多个显示器的 Mac 最好设置 <code>virtual_display = true</code>
             </strong>
-            （见下文），它把一个显示器调整为浏览器窗口的尺寸。Combined Display 同时显示所有屏幕，按 100% 显示，因此只适合两个并排、能放进一个浏览器窗口的小显示器，再大就得不停地滚动。它没有画面上限：每个屏幕都完整显示，无论有多少个、加起来多大，都按浏览器密度对应的像素显示，因此 1x 浏览器上的 2x 屏幕仍由网关缩小（见上文）。只在虚拟 Mac 上试过。
+            （见下文），它把一个显示器调整为浏览器窗口的尺寸。合并显示同时显示所有屏幕，按 100% 显示，因此只适合两个并排、能放进一个浏览器窗口的小显示器，再大就得不停地滚动。它没有画面上限：每个屏幕都完整显示，无论有多少个、加起来多大，都按浏览器密度对应的像素显示，因此 1x 浏览器上的 2x 屏幕仍由网关缩小（见上文）。只在虚拟 Mac 上试过。
           </p>
           <p>所有 Apple 子类型都传输 Mac 原生的粘贴板。</p>
 
@@ -624,7 +656,7 @@ password_ref = "mac"`}</code>
           </p>
           <ul>
             <li>
-              <Tag kind="beta">beta</Tag> <code>virtual_displays = 2</code> 请求 Mac 提供两个虚拟显示器，即 Apple 查看器的“2 Virtual Displays”，第二个在第一个右侧：位置由 Mac 决定，因此选择器不提供其他方向。要放到其他方向，请在会话打开期间到 Mac 的“系统设置 → 显示器 → 排列”中调整：把第二个显示器拖到第一个的左侧、上方或下方。会话会随之变化：每个标签页保持自己的显示器，指针穿过它们现在共享的那条边；Mac 可能会为下一次会话保留这一排列，没有保留时它又回到右侧。会话从 Display 选择器的 <em>All Displays</em> 开始，它在此处保留第一个显示器，并在同一浏览器的新标签页中打开 <code>/display/2</code> 显示第二个，与 RDP 目标一样，选择器也可以单独显示其中任一个；在跟随窗口的会话中，那个标签页的窗口决定第二个显示器的尺寸。Mac 为每个显示器发送一路流，第二路发到 UDP 端口 5902，网关只直通正在显示的显示器。与 RDP 一样，在两个标签页之间拖过边缘的窗口会出现在另一个显示器上；不建议在只有一个物理显示器的客户端上使用第二个显示器的标签页，手机或平板上也不支持。
+              <Tag kind="beta">beta</Tag> <code>virtual_displays = 2</code> 请求 Mac 提供两个虚拟显示器，即 Apple 查看器的“2 Virtual Displays”，第二个在第一个右侧：位置由 Mac 决定，因此选择器不提供其他方向。要放到其他方向，请在会话打开期间到 Mac 的“系统设置 → 显示器 → 排列”中调整：把第二个显示器拖到第一个的左侧、上方或下方。会话会随之变化：每个标签页保持自己的显示器，指针穿过它们现在共享的那条边；Mac 可能会为下一次会话保留这一排列，没有保留时它又回到右侧。会话从显示器选择器的 <em>所有显示器</em> 开始，它在此处保留第一个显示器，并在同一浏览器的新标签页中打开 <code>/display/2</code> 显示第二个，与 RDP 目标一样，选择器也可以单独显示其中任一个；在跟随窗口的会话中，那个标签页的窗口决定第二个显示器的尺寸。Mac 为每个显示器发送一路流，第二路发到 UDP 端口 5902，网关只直通正在显示的显示器。与 RDP 一样，在两个标签页之间拖过边缘的窗口会出现在另一个显示器上；不建议在只有一个物理显示器的客户端上使用第二个显示器的标签页，手机或平板上也不支持。
             </li>
           </ul>
           <Clip
@@ -668,7 +700,7 @@ password_ref = "mac"`}</code>
             虚拟显示器上的标准模式 <Tag kind="unofficial">非官方</Tag>
           </h3>
           <p>
-            在 <code>ard</code> 目标上设置 <code>virtual_display = true</code>，会在这样的虚拟显示器上以标准模式打开，支持调整尺寸，但没有媒体流和声音，期间物理显示器被停用。这是访问连接了多个显示器的 Mac 的推荐方式，因为超过两个小屏幕时，Combined Display 在浏览器中并不实用。Apple 的查看器从不提供这种组合；只在 macOS 26 上测试过。
+            在 <code>ard</code> 目标上设置 <code>virtual_display = true</code>，会在这样的虚拟显示器上以标准模式打开，支持调整尺寸，但没有媒体流和声音，期间物理显示器被停用。这是访问连接了多个显示器的 Mac 的推荐方式，因为超过两个小屏幕时，合并显示在浏览器中并不实用。Apple 的查看器从不提供这种组合；只在 macOS 26 上测试过。
           </p>
           <p className="note">
             Apple 没有公开这一协议的任何文档。两种模式都是逆向工程得来的，只在测量过的 Mac 上保证正确，macOS 的更新随时可能改变其中任何部分。见{" "}
@@ -701,13 +733,13 @@ password_ref = "wayland"`}</code>
           <Still name="wlshare-retina" caption={<>Sway 上的 wlshare，以 Mac 的 Retina 密度显示：<code>wlr-randr</code> 报告其无头输出的缩放为 2，浏览器进入沉浸式全屏后，尺寸从 3456×1802 变为 3456×2168。</>} />
           <h3>画面</h3>
           <p>
-            选择器的 Picture 组有五种画面，分为两类：<em>Adaptive</em> 按链路调整，从不无损；<em>Lossless (requires high bandwidth)</em> 需要高带宽，不建议在手机或平板上使用：静止后无损的画面建议使用 Wi-Fi 或更好的链路，全程无损的画面建议使用有线连接。五种都是直通的，因此没有标签注明这一点，也没有配置键能调整其中任何一种：wlshare 对每一种都只有一种编码方式。
+            选择器的“画面”组有五种画面，分为两类：<em>自适应</em> 按链路调整，从不无损；<em>无损（需要高带宽）</em> 不建议在手机或平板上使用：静止后无损的画面建议使用 Wi-Fi 或更好的链路，全程无损的画面建议使用有线连接。五种都是直通的，因此没有标签注明这一点，也没有配置键能调整其中任何一种：wlshare 对每一种都只有一种编码方式。
           </p>
           <Compare
             items={[
               {
-                title: "Video",
-                sub: "属于 Adaptive，默认。wlshare 对整个桌面编码的 H.264，4:2:0，质量由 wlshare 决定。",
+                title: "视频",
+                sub: "属于自适应，默认。wlshare 对整个桌面编码的 H.264，4:2:0，质量由 wlshare 决定。",
                 rows: [
                   ["较慢的链路上", "画面先变粗糙，然后帧变少；桌面静止后再变精细"],
                   ["主机处理器", "占用较少；主机有硬件编码器时由硬件编码"],
@@ -718,7 +750,7 @@ password_ref = "wayland"`}</code>
               {
                 title: "VP9 4:4:4",
                 tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "属于 Adaptive：改用 VP9 编码的视频，每个像素都有一个色度采样，由 libvpx 在主机处理器上编码。",
+                sub: "属于自适应：改用 VP9 编码的视频，每个像素都有一个色度采样，由 libvpx 在主机处理器上编码。",
                 rows: [
                   ["较慢的链路上", "画面先变粗糙，然后帧变少；桌面静止后再变精细"],
                   ["主机处理器", "约为图块的三倍，由软件编码"],
@@ -727,9 +759,9 @@ password_ref = "wayland"`}</code>
                 ],
               },
               {
-                title: "Tiles",
+                title: "图块",
                 tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "属于 Adaptive，适用于带宽并非一直充裕的链路：每个图块都是 RemoteFX Progressive，就像 Windows 主机通过 RDP 在没有 H.264 时绘制的那样。",
+                sub: "属于自适应，适用于带宽并非一直充裕的链路：每个图块都是 RemoteFX Progressive，就像 Windows 主机通过 RDP 在没有 H.264 时绘制的那样。",
                 rows: [
                   ["较慢的链路上", "首遍更粗糙，帧更少"],
                   ["主机处理器", "比视频占用更多，由软件编码"],
@@ -738,8 +770,8 @@ password_ref = "wayland"`}</code>
                 ],
               },
               {
-                title: "Settles to lossless",
-                sub: "属于 Lossless，建议使用 Wi-Fi 或更好的链路：静止的部分为无损的 WebP，每个运动区域有自己的一路视频流。",
+                title: "逐渐无损",
+                sub: "属于无损，建议使用 Wi-Fi 或更好的链路：静止的部分为无损的 WebP，每个运动区域有自己的一路视频流。",
                 rows: [
                   ["链路", "需要充裕的带宽：视频数倍的字节数，大面积运动时达每秒数十 Mbit"],
                   ["运动区域", "主机硬件编码器或 libx264 编码的 H.264"],
@@ -748,12 +780,12 @@ password_ref = "wayland"`}</code>
                 ],
               },
               {
-                title: "Fully lossless",
+                title: "完全无损",
                 tag: <Tag kind="experimental">实验性</Tag>,
-                sub: "属于 Lossless，建议使用有线连接：每个图块无论静止还是运动都无损，就像 Windows 主机在其 Lossless 策略下通过 RDP 绘制的那样。",
+                sub: "属于无损，建议使用有线连接：每个图块无论静止还是运动都无损，就像 Windows 主机在其 Lossless 策略下通过 RDP 绘制的那样。",
                 rows: [
                   ["链路", "局域网：静止的桌面约为 PNG 字节数的九分之一或更少，播放视频时达每秒数百 Mbit"],
-                  ["主机处理器", "有内容运动时比 Settles to lossless 占用更多，由软件编码"],
+                  ["主机处理器", "有内容运动时比逐渐无损占用更多，由软件编码"],
                   ["文字", "无损"],
                   ["无损", <Mark value="yes">始终</Mark>],
                 ],
@@ -764,13 +796,13 @@ password_ref = "wayland"`}</code>
             <em>VP9 4:4:4</em> 是换了一种编码的视频：H.264 的 4:2:0 每四个像素保留一个色度采样，而它每个像素保留一个，因此彩色文字保持清晰，发送的字节也比图块少。它在主机上由软件编码，占用的处理器约为图块的三倍，因此适合处理器有余量的主机。它由浏览器自己的解码器播放：Chrome、Edge 和 Firefox 可以，Safari 不行，选择器会在 Safari 中将它置灰。它需要 zDesk 0.0.529 和 wlshare 0.0.136，或更新的版本。
           </p>
           <p>
-            Adaptive 的 <em>Tiles</em> 是 RemoteFX Progressive：先发粗略的一遍，静止后就地细化，运动的部分以相对于页面所持内容的变化发送。页面自己解码它们，就像它合成 RDP 主机的管道那样，因此不需要视频解码器，在页面无法合成管道时会被置灰。<em>Settles to lossless</em> 会在每个运动区域停下后再以无损重发。<em>Fully lossless</em> 无损发送每个变化的图块，较慢的链路上发送得更少，而不会更粗糙：静止的部分使用 RDP 的 planar 编解码器，运动的部分在压缩之前先由相邻像素预测，就像 JPEG-LS 的预测那样。页面像解码 Adaptive 的图块那样解码它们，并在那些图块置灰时同样置灰。
+            自适应的 <em>图块</em> 是 RemoteFX Progressive：先发粗略的一遍，静止后就地细化，运动的部分以相对于页面所持内容的变化发送。页面自己解码它们，就像它合成 RDP 主机的管道那样，因此不需要视频解码器，在页面无法合成管道时会被置灰。<em>逐渐无损</em> 会在每个运动区域停下后再以无损重发。<em>完全无损</em> 无损发送每个变化的图块，较慢的链路上发送得更少，而不会更粗糙：静止的部分使用 RDP 的 planar 编解码器，运动的部分在压缩之前先由相邻像素预测，就像 JPEG-LS 的预测那样。页面像解码自适应的图块那样解码它们，并在那些图块置灰时同样置灰。
           </p>
           <h3>
             两个输出 <Tag kind="beta">beta</Tag>
           </h3>
           <p>
-            恰好有两个输出（显示器或无头输出）的桌面会列出 <em>All Displays</em> 并从它开始：第一个留在此处，第二个在同一浏览器的新标签页中打开 <code>/display/2</code>，有自己的指针和键盘，与有<a href="#two-displays">两个虚拟显示器</a>的 <code>rdp</code> 目标一样。<code>virtual_displays = 2</code> 请求 wlshare 提供两个，就像请求 Windows 主机或 Mac 那样：在 sway 上，wlshare 会让合成器创建第二个无头输出，以两个启动的会话在请求一个（默认）时保持一个；在其他合成器上，输出就是合成器已有的那些。
+            恰好有两个输出（显示器或无头输出）的桌面会列出 <em>所有显示器</em> 并从它开始：第一个留在此处，第二个在同一浏览器的新标签页中打开 <code>/display/2</code>，有自己的指针和键盘，与有<a href="#two-displays">两个虚拟显示器</a>的 <code>rdp</code> 目标一样。<code>virtual_displays = 2</code> 请求 wlshare 提供两个，就像请求 Windows 主机或 Mac 那样：在 sway 上，wlshare 会让合成器创建第二个无头输出，以两个启动的会话在请求一个（默认）时保持一个；在其他合成器上，输出就是合成器已有的那些。
           </p>
           <h3>登录与版本</h3>
           <p>
@@ -814,7 +846,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
       body: (
         <>
           <p>
-            <strong>Camera</strong> 和 <strong>Microphone</strong> 是 <code>rdp</code> 或 <code>wlshare</code> 目标在选择器中的勾选项，用于向远程提供本浏览器的摄像头和麦克风。两者都是 <Tag kind="experimental">实验性</Tag> 功能，勾选前保持关闭，并像其他所有选项一样按目标记住。勾选摄像头启动的会话在连接时就给远程一个摄像头，本浏览器的摄像头只在远程有程序使用它时才打开，其余时间指示灯不亮；信息卡片的 Camera 一行会说明当前状态。麦克风也一样：会话连接时就接入，本浏览器的麦克风只在远程有程序录音时才打开，信息卡片的 Microphone 一行会说明。它们面向临时需要的场景，例如一次通话或录制，并以尽可能低的开销发送：浏览器的 H.264 不经转码直通，以及低固定比特率的单声道语音 Opus。Apple 目标和普通 <code>vnc</code> 目标都不提供这两项。
+            <strong>摄像头</strong> 和 <strong>麦克风</strong> 是 <code>rdp</code> 或 <code>wlshare</code> 目标在选择器中的勾选项，用于向远程提供本浏览器的摄像头和麦克风。两者都是 <Tag kind="experimental">实验性</Tag> 功能，勾选前保持关闭，并像其他所有选项一样按目标记住。勾选摄像头启动的会话在连接时就给远程一个摄像头，本浏览器的摄像头只在远程有程序使用它时才打开，其余时间指示灯不亮；“信息”卡片的“摄像头”一行会说明当前状态。麦克风也一样：会话连接时就接入，本浏览器的麦克风只在远程有程序录音时才打开，“信息”卡片的“麦克风”一行会说明。它们面向临时需要的场景，例如一次通话或录制，并以尽可能低的开销发送：浏览器的 H.264 不经转码直通，以及低固定比特率的单声道语音 Opus。Apple 目标和普通 <code>vnc</code> 目标都不提供这两项。
           </p>
           <Table
             head={["目标", "摄像头", "麦克风"]}
@@ -910,7 +942,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
                   在 TUI 自己的界面上配置它：目标及其密码，以及配置的其余部分；每个值输入时即检查，保存前逐行列出将写入的内容。在界面中按{" "}
                   <kbd>f</kbd> 可用 <code>$VISUAL</code> 或 <code>$EDITOR</code>（<code>vi</code>，Windows
                   上为记事本）编辑 <code>zdesk.toml</code>。无法解析的配置会显示其错误，按 Enter
-                  即在编辑器中打开，列表中标为 <code>invalid</code>。修改在实例重启后生效
+                  即在编辑器中打开，列表中标为 <code>无效</code>。修改在实例重启后生效
                 </>,
               ],
               [["s", "x", "r"], "启动、停止、重启实例"],
@@ -938,6 +970,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
                   编辑 TUI 设置 <code>tui.toml</code>，保存后即生效
                 </>,
               ],
+              [["L"], "选择 TUI 及其提供的页面所用的语言；运行中的实例在下次启动时改用它"],
               [["P"], "为下一个浏览器显示新的登录 PIN，并重新开始计时"],
               [["?"], "列出所有按键"],
               [["q", "Esc"], "停止所有实例并退出"],
@@ -962,15 +995,16 @@ vnc_password_ref = "workstation-vnc"`}</code>
             <code>--instances-dir</code> 可以指定其他目录。根目录只有你的账户能访问，因为配置中包含凭据。实例的配置与网关的配置有相同的 <code>[branding]</code> 和 <code>[[targets]]</code>，但没有 <code>[server]</code> 块：TUI 占用端口，并把每个子域名代理到该实例私有的 Unix 套接字或命名管道。同一时间只能有一个 TUI 使用同一个根目录；指定同一根目录的第二个 TUI 会拒绝启动。请把根目录放在本地磁盘上，不要放在 NFS 或其他网络共享上：实例用 SQLite 保存计量数据，并依赖文件锁，这两者在网络共享上都不可靠。
           </p>
           <p>
-            TUI 自身的设置保存在实例根目录下的 <code>tui.toml</code> 中。其中的 <code>order</code>{" "}
+            TUI 自身的设置保存在实例根目录下的 <code>tui.toml</code> 中。其中的 <code>language</code> 是 TUI 及其提供的每个页面的语言（见<a href="#language">语言</a>）：未指定时，例如首次启动时，TUI 会在显示列表之前询问，之后按 <kbd>L</kbd> 更改。其中的 <code>order</code>{" "}
             按名称列出实例：TUI 和首页先按此顺序显示这些实例，其余实例按名称排在后面。<kbd>K</kbd> 和{" "}
-            <kbd>J</kbd> 移动实例时会写入它，因此很少需要手动编辑。
+            <kbd>J</kbd> 移动实例时会写入 <code>order</code>，<kbd>L</kbd> 会写入语言，因此这个文件很少需要手动编辑。
           </p>
           <pre>
-            <code>order = ["work", "home"]</code>
+            <code>{`language = "zh-CN"
+order = ["work", "home"]`}</code>
           </pre>
           <p>
-            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code>，把 <code>[passwords]</code> 下的每个值改为空（<code>name = ""</code>），让目标引用的名称仍然存在，再在每个目标的 <code>password ref</code> 一行（<kbd>e</kbd>）重新设置密码。保存的第一个密码会写入新的 <code>[master]</code>。
+            引用了加密密码的配置需要主密码才能启动（见<a href="#target-passwords">目标密码</a>）。TUI 从钥匙串中获取主密码，首次时在那里生成，然后只把每个 worker 自己配置的密钥交给它。从另一个账户的钥匙串复制来的实例配置在本账户下打不开：删除其 <code>[master]</code>，把 <code>[passwords]</code> 下的每个值改为空（<code>name = ""</code>），让目标引用的名称仍然存在，再在每个目标的 <code>密码引用</code> 一行（<kbd>e</kbd>）重新设置密码。保存的第一个密码会写入新的 <code>[master]</code>。
           </p>
           <h3>用 PIN 登录</h3>
           <Flow

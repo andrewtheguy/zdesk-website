@@ -304,6 +304,7 @@ password_ref = "wayland"
           </pre>
           <Mockup
             name="wlshare-picker"
+            locale="en"
             caption={
               <>
                 The picker on a <code>wlshare</code> target: the size following the window, sound as Opus or FLAC, the
@@ -911,6 +912,7 @@ vncviewer 192.0.2.12::5900`}</code>
             under <code>[pam]</code>, or for the password alone under <code>[password]</code>.
           </p>
           <MockupPair
+            locale="en"
             items={[
               {
                 name: "tigervnc-fingerprint",
