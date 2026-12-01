@@ -2,19 +2,35 @@ import Flow from "../../Flow";
 import { pagePath, REPO } from "../../content";
 import ICON from "../icons";
 import { repo, type GuideText } from "../links";
-import { Clip, Compare, Groups, Keys, Mark, Options, Part, Routes, Still, Table, Tag, TwoDisplays } from "../visuals";
+import {
+  Clip,
+  Compare,
+  Groups,
+  Keys,
+  Mark,
+  Options,
+  Part,
+  Routes,
+  Still,
+  Table,
+  Tag,
+  TwoDisplays,
+} from "../visuals";
 import { Mockup } from "../mockups";
 
 const guide: GuideText = {
   intro: (
     <>
-      What an operator and a user need to know once the gateway is <a href={repo("docs/install.md")}>installed</a>: how
-      the page is reached, what a session is started with, how each kind of target is set up, and the local
-      multi-instance control plane. Every configuration key is in the annotated{" "}
+      What an operator and a user need to know once the gateway is{" "}
+      <a href={repo("docs/install.md")}>installed</a>: how the page is reached,
+      what a session is started with, how each kind of target is set up, and the
+      local multi-instance control plane. Every configuration key is in the
+      annotated{" "}
       <a href={repo("zdesk.example.toml")}>
         <code>zdesk.example.toml</code>
       </a>
-      , and the design behind all of it is in <a href={repo("docs/architecture.md")}>Architecture</a>.
+      , and the design behind all of it is in{" "}
+      <a href={repo("docs/architecture.md")}>Architecture</a>.
     </>
   ),
   sections: [
@@ -23,12 +39,17 @@ const guide: GuideText = {
       title: "The client",
       body: (
         <>
-          <p>The client is the page the gateway serves, compiled into the gateway binary. It needs:</p>
           <p>
-            <strong>A secure context.</strong> The gateway speaks plain HTTP and has no TLS listener, so reach it on
-            loopback (<code>localhost</code>, <code>127.0.0.1</code>, <code>[::1]</code>, any <code>.localhost</code>{" "}
-            name) or through a TLS-terminating reverse proxy. A LAN address over plain <code>http://</code> is refused,
-            by name.
+            The client is the page the gateway serves, compiled into the gateway
+            binary. It needs:
+          </p>
+          <p>
+            <strong>A secure context.</strong> The gateway speaks plain HTTP and
+            has no TLS listener, so reach it on loopback (<code>localhost</code>
+            , <code>127.0.0.1</code>, <code>[::1]</code>, any{" "}
+            <code>.localhost</code> name) or through a TLS-terminating reverse
+            proxy. A LAN address over plain <code>http://</code> is refused, by
+            name.
           </p>
           <Routes
             routes={[
@@ -37,12 +58,17 @@ const guide: GuideText = {
                 title: "Loopback",
                 body: (
                   <>
-                    <code>localhost</code>, <code>127.0.0.1</code>, <code>[::1]</code> or any <code>.localhost</code>{" "}
-                    name, on the gateway's machine or through an SSH tunnel to its port
+                    <code>localhost</code>, <code>127.0.0.1</code>,{" "}
+                    <code>[::1]</code> or any <code>.localhost</code> name, on
+                    the gateway's machine or through an SSH tunnel to its port
                   </>
                 ),
               },
-              { ok: true, title: "A TLS-terminating reverse proxy", body: "HTTPS of your own in front of the gateway" },
+              {
+                ok: true,
+                title: "A TLS-terminating reverse proxy",
+                body: "HTTPS of your own in front of the gateway",
+              },
               {
                 ok: false,
                 title: (
@@ -55,26 +81,37 @@ const guide: GuideText = {
             ]}
           />
           <p>
-            A proxy can serve the gateway under a path of a site, such as <code>https://example.com/zdesk/</code>,
-            rather than on an origin of its own: set <code>[server].base_path = "/zdesk"</code> and pass the path
-            through unchanged, matched as a whole segment and case-sensitively (in Caddy, <code>@zdesk path_regexp ^/zdesk(/|$)</code> with{" "}
-            <code>handle @zdesk</code>, not <code>handle_path</code>). The gateway then answers only under that path, so every path this guide
-            gives, such as <code>/display/2</code>, is under it: <code>/zdesk/display/2</code>.
+            A proxy can serve the gateway under a path of a site, such as{" "}
+            <code>https://example.com/zdesk/</code>, rather than on an origin of
+            its own: set <code>[server].base_path = "/zdesk"</code> and pass the
+            path through unchanged, matched as a whole segment and
+            case-sensitively (in Caddy,{" "}
+            <code>@zdesk path_regexp ^/zdesk(/|$)</code> with{" "}
+            <code>handle @zdesk</code>, not <code>handle_path</code>). The
+            gateway then answers only under that path, so every path this guide
+            gives, such as <code>/display/2</code>, is under it:{" "}
+            <code>/zdesk/display/2</code>.
           </p>
           <p>
-            A path is not a security boundary: anything else served on the same origin can call the gateway with your
-            login. Share an origin only with sites you trust as much as the gateway, and give it an origin of its own
-            otherwise.
+            A path is not a security boundary: anything else served on the same
+            origin can call the gateway with your login. Share an origin only
+            with sites you trust as much as the gateway, and give it an origin
+            of its own otherwise.
           </p>
           <p>
-            <strong>WebCodecs</strong> for the pictures a remote sends as video: <code>VideoDecoder</code> for
-            wlshare's H.264 or VP9, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The page's
-            compositor, which composes an RDP pipeline in <em>High quality</em> or <em>H.264 region</em> and wlshare's{" "}
-            <em>Tiles</em> and <em>Fully lossless</em>, needs WebGL 2 and a cross-origin isolated page instead (see{" "}
-            <a href="#windows">Windows</a>). The client still starts without either, and the gateway's tiles and a
-            Standard Mac's Adaptive picture work anywhere. Where the browser's decoder refuses a Mac's HEVC, the page can
-            decode it itself, if the gateway serves the optional software decoder and the browser has WebCodecs,
-            WebAssembly SIMD, WebGL 2 with Display P3 and a cross-origin isolated page.
+            <strong>WebCodecs</strong> for the pictures a remote sends as video:{" "}
+            <code>VideoDecoder</code> for wlshare's H.264 or VP9, a High
+            Performance Mac's HEVC or H.264 and an RDP host's H.264. The page's
+            compositor, which composes an RDP pipeline in <em>High quality</em>{" "}
+            or <em>H.264 region</em> and wlshare's <em>Tiles</em> and{" "}
+            <em>Fully lossless</em>, needs WebGL 2 and a cross-origin isolated
+            page instead (see <a href="#windows">Windows</a>). The client still
+            starts without either, and the gateway's tiles and a Standard Mac's
+            Adaptive picture work anywhere. Where the browser's decoder refuses
+            a Mac's HEVC, the page can decode it itself, if the gateway serves
+            the optional software decoder and the browser has WebCodecs,
+            WebAssembly SIMD, WebGL 2 with Display P3 and a cross-origin
+            isolated page.
           </p>
           <Groups
             groups={[
@@ -92,11 +129,17 @@ const guide: GuideText = {
               },
               {
                 title: "Need WebGL 2 and cross-origin isolation",
-                items: ["An RDP pipeline in High quality or H.264 region", "wlshare's Tiles and Fully lossless"],
+                items: [
+                  "An RDP pipeline in High quality or H.264 region",
+                  "wlshare's Tiles and Fully lossless",
+                ],
               },
               {
                 title: "Work in any browser",
-                items: ["The gateway's tiles", "A Standard Mac's Adaptive picture"],
+                items: [
+                  "The gateway's tiles",
+                  "A Standard Mac's Adaptive picture",
+                ],
               },
               {
                 title: (
@@ -104,71 +147,96 @@ const guide: GuideText = {
                     Need <code>AudioDecoder</code>
                   </>
                 ),
-                items: ["Opus", "A Mac's AAC-ELD", "FLAC, which Safari's decoder fails as of 27.2"],
+                items: [
+                  "Opus",
+                  "A Mac's AAC-ELD",
+                  "FLAC, which Safari's decoder fails as of 27.2",
+                ],
               },
             ]}
           />
           <p>
-            The page asks the browser's decoder beforehand about the Mac's HEVC and the RDP host's H.264: the picker
-            greys them, with the reason, where the decoder refuses them and, for the HEVC, the page cannot decode it either. It asks about wlshare's H.264 too, at the High
-            profile wlshare codes: where the decoder refuses it, a <code>wlshare</code> target's <em>Video</em> and{" "}
-            <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself where it can compose. It asks about
-            wlshare's VP9 at 4:4:4 as well, and greys <em>VP9 4:4:4</em> where the decoder refuses it, as Safari's
-            does. The Mac's
-            H.264 is not asked about: it is offered to every browser with <code>VideoDecoder</code> and greyed without
-            one, and a decoder that refuses it says so in the session, by its error. <code>AudioDecoder</code> plays
-            Opus, a Mac's AAC-ELD and FLAC; a browser without it (Safari 16.4 to 18) plays no sound, and a later Safari,
-            whose <code>AudioDecoder</code> fails FLAC as of 27.2, plays Opus and the Mac's sound.
+            The page asks the browser's decoder beforehand about the Mac's HEVC
+            and the RDP host's H.264: the picker greys them, with the reason,
+            where the decoder refuses them and, for the HEVC, the page cannot
+            decode it either. It asks about wlshare's H.264 too, at the High
+            profile wlshare codes: where the decoder refuses it, a{" "}
+            <code>wlshare</code> target's <em>Video</em> and{" "}
+            <em>Settles to lossless</em> are greyed, leaving its tiles, which
+            the page decodes itself where it can compose. It asks about
+            wlshare's VP9 at 4:4:4 as well, and greys <em>VP9 4:4:4</em> where
+            the decoder refuses it, as Safari's does. The Mac's H.264 is not
+            asked about: it is offered to every browser with{" "}
+            <code>VideoDecoder</code> and greyed without one, and a decoder that
+            refuses it says so in the session, by its error.{" "}
+            <code>AudioDecoder</code> plays Opus, a Mac's AAC-ELD and FLAC; a
+            browser without it (Safari 16.4 to 18) plays no sound, and a later
+            Safari, whose <code>AudioDecoder</code> fails FLAC as of 27.2, plays
+            Opus and the Mac's sound.
           </p>
 
           <h3>On a desktop, a phone or a tablet</h3>
           <p>
-            For desktop use, install the page as an app in Chrome or Edge. An app window hands the page the key chords a
-            normal tab keeps for itself (⌘W, ⌘T, ⌘N and the like). In a tab, <strong>Menu → Immersive full screen</strong>{" "}
-            does the same and, where the browser grants it the Keyboard Lock, adds the keys no window is otherwise
-            given, such as the Super key and Alt+Tab. A browser without Keyboard Lock offers a plain{" "}
-            <strong>Full screen</strong> instead, and one that refuses the lock leaves those keys with the host.
+            For desktop use, install the page as an app in Chrome or Edge. An
+            app window hands the page the key chords a normal tab keeps for
+            itself (⌘W, ⌘T, ⌘N and the like). In a tab,{" "}
+            <strong>Menu → Immersive full screen</strong> does the same and,
+            where the browser grants it the Keyboard Lock, adds the keys no
+            window is otherwise given, such as the Super key and Alt+Tab. A
+            browser without Keyboard Lock offers a plain{" "}
+            <strong>Full screen</strong> instead, and one that refuses the lock
+            leaves those keys with the host.
           </p>
           <p>
-            The desktop is shown at 100%, never scaled to fit: a larger desktop scrolls, and in a session started with
-            resize the window drives the remote's size instead. A phone or tablet fits to width and pinch-zooms, with
-            fingers as a trackpad and a soft keyboard. On a phone or tablet, start an RDP host with{" "}
-            <strong>Graphics</strong> on <em>H.264 full screen</em>, which takes the least memory (see{" "}
-            <a href="#graphics">Graphics</a>), and leave a <code>wlshare</code> target's picture on{" "}
-            <em>Adaptive</em>.
+            The desktop is shown at 100%, never scaled to fit: a larger desktop
+            scrolls, and in a session started with resize the window drives the
+            remote's size instead. A phone or tablet fits to width and
+            pinch-zooms, with fingers as a trackpad and a soft keyboard. On a
+            phone or tablet, start an RDP host with <strong>Graphics</strong> on{" "}
+            <em>H.264 full screen</em>, which takes the least memory (see{" "}
+            <a href="#graphics">Graphics</a>), and leave a <code>wlshare</code>{" "}
+            target's picture on <em>Adaptive</em>.
           </p>
           <Still
             name="ipad-soft-keyboard"
             caption="Safari on an iPad, fitted to width, with the soft keyboard's function, navigation and sticky modifier keys."
           />
           <p>
-            An installed app has <strong>Window → Size to <em>width</em>×<em>height</em></strong>, which resizes the
-            local window to the remote desktop's size through{" "}
+            An installed app has{" "}
+            <strong>
+              Window → Size to <em>width</em>×<em>height</em>
+            </strong>
+            , which resizes the local window to the remote desktop's size
+            through{" "}
             <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/resizeTo">
               <code>window.resizeTo()</code>
             </a>
-            . It resizes the local window and never scales or resizes the remote desktop. It works in installed Chrome
-            and Edge app windows and is best-effort in other browsers; ordinary tabs cannot resize their window, and
-            mobile browsers ignore the request.
+            . It resizes the local window and never scales or resizes the remote
+            desktop. It works in installed Chrome and Edge app windows and is
+            best-effort in other browsers; ordinary tabs cannot resize their
+            window, and mobile browsers ignore the request.
           </p>
           <p>
-            On macOS the window's rounded corners are masked over the page, so a window sized to the desktop loses the
-            framebuffer's corner pixels. The radius is a system-wide setting; one point is square enough to see every
-            pixel:
+            On macOS the window's rounded corners are masked over the page, so a
+            window sized to the desktop loses the framebuffer's corner pixels.
+            The radius is a system-wide setting; one point is square enough to
+            see every pixel:
           </p>
           <pre>
             <code>defaults write -g NSConvolutionOverride1 -float 1</code>
           </pre>
           <p>
-            Quit and reopen the browser app to pick it up. <code>defaults delete -g NSConvolutionOverride1</code>{" "}
-            restores Apple's radius: 26 points on macOS 26, 10 before it.
+            Quit and reopen the browser app to pick it up.{" "}
+            <code>defaults delete -g NSConvolutionOverride1</code> restores
+            Apple's radius: 26 points on macOS 26, 10 before it.
           </p>
 
           <h3 id="language">Language</h3>
           <p>
-            The page, the TUI and the command line's help are in English, Simplified Chinese or Traditional Chinese:{" "}
-            <code>en</code>, <code>zh-CN</code> or <code>zh-TW</code>. None is taken from the browser or the system:
-            each is set, and English is the default.
+            The page, the TUI and the command line's help are in English,
+            Simplified Chinese or Traditional Chinese: <code>en</code>,{" "}
+            <code>zh-CN</code> or <code>zh-TW</code>. None is taken from the
+            browser or the system: each is set, and English is the default.
           </p>
           <Table
             head={["What", "Its language"]}
@@ -176,28 +244,32 @@ const guide: GuideText = {
               [
                 "A served gateway's page",
                 <>
-                  <code>[server].language</code> in its config, such as <code>language = "zh-CN"</code>
+                  <code>[server].language</code> in its config, such as{" "}
+                  <code>language = "zh-CN"</code>
                 </>,
               ],
               [
                 "The TUI, its landing and PIN pages, and every instance's page",
                 <>
-                  <code>language</code> in <code>tui.toml</code>, asked for on the TUI's first start and changed with{" "}
-                  <kbd>L</kbd> (see <a href="#local-instances">Local instances</a>)
+                  <code>language</code> in <code>tui.toml</code>, asked for on
+                  the TUI's first start and changed with <kbd>L</kbd> (see{" "}
+                  <a href="#local-instances">Local instances</a>)
                 </>,
               ],
               [
                 "The command line's help",
                 <>
-                  <code>--lang</code>, as in <code>zdesk --lang zh-CN --help</code>
+                  <code>--lang</code>, as in{" "}
+                  <code>zdesk --lang zh-CN --help</code>
                 </>,
               ],
             ]}
           />
           <p>
-            An instance's config has no <code>[server]</code>, so no language of its own: its page takes the TUI's, from
-            its next start after a change. <code>--lang</code> changes the help and nothing else; the English help's
-            first line points Chinese readers to it.
+            An instance's config has no <code>[server]</code>, so no language of
+            its own: its page takes the TUI's, from its next start after a
+            change. <code>--lang</code> changes the help and nothing else; the
+            English help's first line points Chinese readers to it.
           </p>
         </>
       ),
@@ -208,23 +280,70 @@ const guide: GuideText = {
       body: (
         <>
           <p>
-            After login the page shows the target picker. Picking a target opens it, its options show under it, and
-            Start connects with them. They are chosen per session, held for its life, and remembered by the browser per
-            target; none is a config key.
+            After login the page shows the target picker. Picking a target opens
+            it, its options show under it, and Start connects with them. They
+            are chosen per session, held for its life, and remembered by the
+            browser per target; none is a config key.
           </p>
-          <Mockup name="rdp-picker" locale="en" caption={<>The picker on an <code>rdp</code> target: the size following the window, sound as FLAC, and the pipeline always passed through and drawn High quality.</>} />
+          <Mockup
+            name="rdp-picker"
+            locale="en"
+            caption={
+              <>
+                The picker on an <code>rdp</code> target: the size following the
+                window, sound as FLAC, and the pipeline always passed through
+                and drawn High quality.
+              </>
+            }
+          />
           <Options
             items={[
-              { id: "size", icon: "size", title: "Size", body: "Keep one size, or follow the window" },
-              { id: "sound", icon: "sound", title: "Sound", body: "Off, Opus or lossless FLAC" },
-              { id: "passthrough", icon: "picture", title: "Passthrough", body: "The remote's own stream, or the gateway's tiles" },
-              { id: "displays", icon: "displays", title: "Displays", body: "A Mac's screens, one at a time or combined" },
-              { id: "graphics", icon: "graphics", title: "Graphics", body: "How an RDP host draws its pipeline" },
-              { id: "devices", icon: "camera", title: "Camera and Microphone", body: "This browser's, offered to the remote" },
+              {
+                id: "size",
+                icon: "size",
+                title: "Size",
+                body: "Keep one size, or follow the window",
+              },
+              {
+                id: "sound",
+                icon: "sound",
+                title: "Sound",
+                body: "Off, Opus or lossless FLAC",
+              },
+              {
+                id: "passthrough",
+                icon: "picture",
+                title: "Passthrough",
+                body: "The remote's own stream, or the gateway's tiles",
+              },
+              {
+                id: "displays",
+                icon: "displays",
+                title: "Displays",
+                body: "A Mac's screens, one at a time or combined",
+              },
+              {
+                id: "graphics",
+                icon: "graphics",
+                title: "Graphics",
+                body: "How an RDP host draws its pipeline",
+              },
+              {
+                id: "devices",
+                icon: "camera",
+                title: "Camera and Microphone",
+                body: "This browser's, offered to the remote",
+              },
             ]}
           />
           <Table
-            head={["Target", "Window drives the size", "Sound", "Passthrough", "Graphics"]}
+            head={[
+              "Target",
+              "Window drives the size",
+              "Sound",
+              "Passthrough",
+              "Graphics",
+            ]}
             rows={[
               [
                 <code>rdp</code>,
@@ -242,7 +361,13 @@ const guide: GuideText = {
                 <Mark value="none" />,
                 <Mark value="none" />,
               ],
-              [<code>vnc</code>, <Mark value="no">no</Mark>, "none", <Mark value="none" />, <Mark value="none" />],
+              [
+                <code>vnc</code>,
+                <Mark value="no">no</Mark>,
+                "none",
+                <Mark value="none" />,
+                <Mark value="none" />,
+              ],
               [
                 <>
                   <code>vnc</code>, <code>wlshare</code>
@@ -263,7 +388,8 @@ const guide: GuideText = {
               ],
               [
                 <>
-                  <code>vnc</code>, <code>ard</code> with <code>virtual_display</code>
+                  <code>vnc</code>, <code>ard</code> with{" "}
+                  <code>virtual_display</code>
                 </>,
                 <Mark value="yes">yes</Mark>,
                 "none",
@@ -288,48 +414,65 @@ const guide: GuideText = {
             Size
           </Part>
           <p>
-            A desktop either keeps one size or follows the window: the remote is asked to render at the window's size
-            and the browser's density, rather than being scaled on the client. A kept size follows the browser's
-            density too. Where a target that can be resized sets no size, a desktop browser is offered only{" "}
-            <em>This window's size</em> and a tablet only <em>This screen's size</em>; the target's{" "}
-            <code>size = "1920x1080"</code> puts that size beside it, chosen first. A phone is offered kept sizes only:
-            the target's <code>size</code> beside the 1440×900 default, or the default alone where it sets none. A
-            plain <code>vnc</code> target and <code>ard</code> on the Mac's physical displays are
-            shown at the remote's own size and take no <code>size</code>. A monitor on wlshare keeps its own mode: only
-            a headless output follows the window.
+            A desktop either keeps one size or follows the window: the remote is
+            asked to render at the window's size and the browser's density,
+            rather than being scaled on the client. A kept size follows the
+            browser's density too. Where a target that can be resized sets no
+            size, a desktop browser is offered only <em>This window's size</em>{" "}
+            and a tablet only <em>This screen's size</em>; the target's{" "}
+            <code>size = "1920x1080"</code> puts that size beside it, chosen
+            first. A phone is offered kept sizes only: the target's{" "}
+            <code>size</code> beside the 1440×900 default, or the default alone
+            where it sets none. A plain <code>vnc</code> target and{" "}
+            <code>ard</code> on the Mac's physical displays are shown at the
+            remote's own size and take no <code>size</code>. A monitor on
+            wlshare keeps its own mode: only a headless output follows the
+            window.
           </p>
 
           <Part id="sound" icon="sound">
             Sound
           </Part>
           <p>
-            Opus, or FLAC, which is lossless. A session started without sound asks the remote for none, so the host
-            keeps playing where it did. In the session, Mute and Unmute change only whether this browser listens. A
-            phone, a tablet and Safari start muted. A browser without <code>AudioDecoder</code> greys Sound. Safari's{" "}
-            <code>AudioDecoder</code> fails FLAC as of 27.2: the page decodes a sample of FLAC beforehand and greys
-            FLAC, with the reason, where that fails, so ticking Sound there takes Opus. On a High Performance Mac the
-            menu's Audio button reads <em>Audio not supported</em> in a browser without <code>AudioDecoder</code>, and{" "}
-            <em>AAC-ELD not supported</em> in one that cannot decode the Mac's AAC-ELD.
+            Opus, or FLAC, which is lossless. A session started without sound
+            asks the remote for none, so the host keeps playing where it did. In
+            the session, Mute and Unmute change only whether this browser
+            listens. A phone, a tablet and Safari start muted. A browser without{" "}
+            <code>AudioDecoder</code> greys Sound. Safari's{" "}
+            <code>AudioDecoder</code> fails FLAC as of 27.2: the page decodes a
+            sample of FLAC beforehand and greys FLAC, with the reason, where
+            that fails, so ticking Sound there takes Opus. On a High Performance
+            Mac the menu's Audio button reads <em>Audio not supported</em> in a
+            browser without <code>AudioDecoder</code>, and{" "}
+            <em>AAC-ELD not supported</em> in one that cannot decode the Mac's
+            AAC-ELD.
           </p>
 
           <Part id="passthrough" icon="picture">
             Passthrough
           </Part>
           <p>
-            Sends the remote's own stream to the browser as it came instead of tiles coded by the gateway. A High
-            Performance Mac's picture is always passed, and which stream is the choice: its HEVC, greyed where the
-            browser cannot take it, or its H.264 (beta), which is offered to every browser with a{" "}
-            <code>VideoDecoder</code> and needs no HEVC decoder in the page. On an <code>rdp</code> target with the
-            pipeline on it is no choice: the picker says it is always passed, with no box to tick. A browser that
-            cannot compose the pipeline starts the target under <em>H.264 full screen</em> where it decodes the host's
-            H.264, and otherwise cannot start it. A passed RDP pipeline follows the browser's link: the
-            Windows host draws fewer frames for a browser that falls behind, and under either H.264 choice coarser ones too. A
-            High Performance Mac's passed stream does not: the Mac sends at its own rate, little on a still screen and
-            much with motion. A Standard Mac's passed Adaptive picture does, its connection read as the page paints.
+            Sends the remote's own stream to the browser as it came instead of
+            tiles coded by the gateway. A High Performance Mac's picture is
+            always passed, and which stream is the choice: its HEVC, greyed
+            where the browser cannot take it, or its H.264 (beta), which is
+            offered to every browser with a <code>VideoDecoder</code> and needs
+            no HEVC decoder in the page. On an <code>rdp</code> target with the
+            pipeline on it is no choice: the picker says it is always passed,
+            with no box to tick. A browser that cannot compose the pipeline
+            starts the target under <em>H.264 full screen</em> where it decodes
+            the host's H.264, and otherwise cannot start it. A passed RDP
+            pipeline follows the browser's link: the Windows host draws fewer
+            frames for a browser that falls behind, and under either H.264
+            choice coarser ones too. A High Performance Mac's passed stream does
+            not: the Mac sends at its own rate, little on a still screen and
+            much with motion. A Standard Mac's passed Adaptive picture does, its
+            connection read as the page paints.
           </p>
           <p>
-            On an <code>ard</code> target the Picture group is <em>Apple's Adaptive (beta), passed through</em>, the
-            default, or <em>Gateway adaptive, settles to lossless</em>.
+            On an <code>ard</code> target the Picture group is{" "}
+            <em>Apple's Adaptive (beta), passed through</em>, the default, or{" "}
+            <em>Gateway adaptive, settles to lossless</em>.
           </p>
           <Compare
             items={[
@@ -339,7 +482,10 @@ const guide: GuideText = {
                 sub: "The default. The Mac's own 8×8 tiles, which this page decodes.",
                 rows: [
                   ["Each change", "A coarse pass, then its refinement"],
-                  ["On a slower link", "The same precision, fewer updates, refined once the screen is still"],
+                  [
+                    "On a slower link",
+                    "The same precision, fewer updates, refined once the screen is still",
+                  ],
                   ["Lossless", <Mark value="no">never</Mark>],
                   ["Browser comes back", "Started over, not resumed"],
                 ],
@@ -348,7 +494,10 @@ const guide: GuideText = {
                 title: "Gateway adaptive",
                 sub: "The Mac's lossless Full quality, which the gateway inflates and sends as its tiles.",
                 rows: [
-                  ["Each change", "JPEG while a region changes, lossless once it has settled"],
+                  [
+                    "Each change",
+                    "JPEG while a region changes, lossless once it has settled",
+                  ],
                   ["On a slower link", "Fitted to the link"],
                   ["Lossless", <Mark value="yes">once settled</Mark>],
                   ["Browser comes back", "Resumed"],
@@ -356,31 +505,49 @@ const guide: GuideText = {
               },
             ]}
           />
-          <p>Apple's Adaptive is greyed under Combined Display (below), which is the gateway's tiles too.</p>
           <p>
-            On a <code>wlshare</code> target every picture is wlshare's own and passed through, which the labels leave
-            unsaid. The Picture group is chosen kind first, and then a picture under the kind: <em>Adaptive</em>, fitted
-            to the link and never lossless, is <em>Video</em>, the default, wlshare's H.264 of the whole desktop,{" "}
-            <em>VP9 4:4:4 (alpha)</em>, that video in VP9 with a colour sample for every pixel, or{" "}
-            <em>Tiles (alpha)</em>, its tiles fitted to the link as a Windows host draws without H.264;{" "}
-            <em>Lossless (requires high bandwidth)</em>, not recommended on a phone or tablet, is <em>Settles to lossless</em>,
-            wlshare's own tiles, lossless once still, for which Wi-Fi or better is recommended, or{" "}
-            <em>Fully lossless (experimental)</em>, every tile lossless as a Windows host draws under its Lossless
-            policy, for which a wired connection is recommended: see <a href="#wlshare">wlshare</a>.
+            Apple's Adaptive is greyed under Combined Display (below), which is
+            the gateway's tiles too.
+          </p>
+          <p>
+            On a <code>wlshare</code> target every picture is wlshare's own and
+            passed through, which the labels leave unsaid. The Picture group is
+            chosen kind first, and then a picture under the kind:{" "}
+            <em>Adaptive</em>, fitted to the link and never lossless, is{" "}
+            <em>Video</em>, the default, wlshare's H.264 of the whole desktop,{" "}
+            <em>VP9 4:4:4 (alpha)</em>, that video in VP9 with a colour sample
+            for every pixel, or <em>Tiles (alpha)</em>, its tiles fitted to the
+            link as a Windows host draws without H.264;{" "}
+            <em>Lossless (requires high bandwidth)</em>, not recommended on a
+            phone or tablet, is <em>Settles to lossless</em>, wlshare's own
+            tiles, lossless once still, for which Wi-Fi or better is
+            recommended, or <em>Fully lossless (experimental)</em>, every tile
+            lossless as a Windows host draws under its Lossless policy, for
+            which a wired connection is recommended: see{" "}
+            <a href="#wlshare">wlshare</a>.
           </p>
 
           <Part id="displays" icon="displays">
             Displays
           </Part>
           <p>
-            On an <code>ard</code> target sharing the Mac's physical screens: <em>One at a time</em> (beta), the
-            default, starts on the main screen and offers the others in the display menu, in the picture chosen above;{" "}
-            <em>Combined</em> (alpha) shows every screen at once, as Apple's viewer's Combined Display, and offers no
-            single screen. Combined Display asks the Mac for its Full quality, which the gateway decodes, composes and
-            sends as its tiles, following the browser's link as any picture coded here does. On a 1x browser a 2x
-            screen is scaled down to 1x by the gateway, so it costs the link a quarter of its own pixels; a 2x browser is
-            sent the Mac's own pixels and draws a 1x screen up itself. Screen Sharing Standard's alone. See{" "}
-            <a href={repo("docs/architecture.md#a-passed-stream-and-the-browsers-link")}>
+            On an <code>ard</code> target sharing the Mac's physical screens:{" "}
+            <em>One at a time</em> (beta), the default, starts on the main
+            screen and offers the others in the display menu, in the picture
+            chosen above; <em>Combined</em> (alpha) shows every screen at once,
+            as Apple's viewer's Combined Display, and offers no single screen.
+            Combined Display asks the Mac for its Full quality, which the
+            gateway decodes, composes and sends as its tiles, following the
+            browser's link as any picture coded here does. On a 1x browser a 2x
+            screen is scaled down to 1x by the gateway, so it costs the link a
+            quarter of its own pixels; a 2x browser is sent the Mac's own pixels
+            and draws a 1x screen up itself. Screen Sharing Standard's alone.
+            See{" "}
+            <a
+              href={repo(
+                "docs/architecture.md#a-passed-stream-and-the-browsers-link",
+              )}
+            >
               A passed stream and the browser's link
             </a>
             .
@@ -390,11 +557,13 @@ const guide: GuideText = {
             Graphics
           </Part>
           <p>
-            How an RDP host draws its pipeline, one of three. The two in H.264 are greyed in a browser whose{" "}
-            <code>VideoDecoder</code> cannot decode the host's H.264, and <em>High quality</em> and <em>H.264 region</em>,
-            which the page composes, where it cannot compose. On a phone or tablet, choose{" "}
-            <em>H.264 full screen</em>. See <a href="#a-lossless-picture">A lossless picture</a> for having the host draw
-            losslessly.
+            How an RDP host draws its pipeline, one of three. The two in H.264
+            are greyed in a browser whose <code>VideoDecoder</code> cannot
+            decode the host's H.264, and <em>High quality</em> and{" "}
+            <em>H.264 region</em>, which the page composes, where it cannot
+            compose. On a phone or tablet, choose <em>H.264 full screen</em>.
+            See <a href="#a-lossless-picture">A lossless picture</a> for having
+            the host draw losslessly.
           </p>
           <Compare
             items={[
@@ -403,7 +572,10 @@ const guide: GuideText = {
                 sub: "The default. The pipeline's codecs without H.264, composed by the page, adaptive by frame rate.",
                 rows: [
                   ["On a slow link", "Fewer frames, none of them coarser"],
-                  ["Picture", "Exact where the host's policy is Lossless, and otherwise mostly at full quality at once, the rest sharpened within a moment of going still"],
+                  [
+                    "Picture",
+                    "Exact where the host's policy is Lossless, and otherwise mostly at full quality at once, the rest sharpened within a moment of going still",
+                  ],
                 ],
               },
               {
@@ -411,9 +583,18 @@ const guide: GuideText = {
                 tag: <Tag kind="beta">beta</Tag>,
                 sub: "The whole desktop in H.264, rate-controlled to the browser's link, played as video by the browser's own decoder, with nothing composed in the page.",
                 rows: [
-                  ["On a slow link", "Coarser on a slow link, finer on a fast one"],
-                  ["Text", "Softer than the other two: the host draws it in H.264 at 4:2:0"],
-                  ["Memory", "The least of the three: recommended on a phone or tablet"],
+                  [
+                    "On a slow link",
+                    "Coarser on a slow link, finer on a fast one",
+                  ],
+                  [
+                    "Text",
+                    "Softer than the other two: the host draws it in H.264 at 4:2:0",
+                  ],
+                  [
+                    "Memory",
+                    "The least of the three: recommended on a phone or tablet",
+                  ],
                   ["Decoder failure", "Picks up again from the next keyframe"],
                 ],
               },
@@ -422,9 +603,15 @@ const guide: GuideText = {
                 tag: <Tag kind="alpha">alpha</Tag>,
                 sub: "H.264 where the desktop moves like video and the pipeline's other codecs elsewhere, composed by the page beside a video decoder.",
                 rows: [
-                  ["On a slow link", "The H.264 by its rate, the rest coarser first while the link is behind"],
+                  [
+                    "On a slow link",
+                    "The H.264 by its rate, the rest coarser first while the link is behind",
+                  ],
                   ["Text", "Stays sharp"],
-                  ["Memory", "The most of the three: not recommended on a phone or tablet"],
+                  [
+                    "Memory",
+                    "The most of the three: not recommended on a phone or tablet",
+                  ],
                 ],
               },
             ]}
@@ -434,24 +621,33 @@ const guide: GuideText = {
             Camera and Microphone <Tag kind="experimental">experimental</Tag>
           </Part>
           <p>
-            On an <code>rdp</code> or <code>wlshare</code> target, ticks that offer the remote this browser's camera and
-            microphone for the whole session, each opening only while an application on the remote uses it. See{" "}
-            <a href="#camera-and-microphone">Camera and microphone</a>.
+            On an <code>rdp</code> or <code>wlshare</code> target, ticks that
+            offer the remote this browser's camera and microphone for the whole
+            session, each opening only while an application on the remote uses
+            it. See <a href="#camera-and-microphone">Camera and microphone</a>.
           </p>
 
           <h3>One session per gateway</h3>
           <p>
-            One gateway holds one session. A reload or a dropped connection normally resumes it; an RDP session with the
-            graphics pipeline on or a Standard Mac's Adaptive session instead reconnects the engine, because the
-            browser's compositor or decoder state is gone. An RDP session in <em>H.264 full screen</em> is a video stream
-            instead, and resumes from a keyframe. A different browser that finds the owner attached is asked
-            whether to take over; one arriving during the owner's reattach grace may claim the slot directly. Either
-            starts at the picker with its own choices. The remote keeps its own desktop, so starting the target again
-            returns to the same windows.
+            One gateway holds one session. A reload or a dropped connection
+            normally resumes it; an RDP session with the graphics pipeline on or
+            a Standard Mac's Adaptive session instead reconnects the engine,
+            because the browser's compositor or decoder state is gone. An RDP
+            session in <em>H.264 full screen</em> is a video stream instead, and
+            resumes from a keyframe. A different browser that finds the owner
+            attached is asked whether to take over; one arriving during the
+            owner's reattach grace may claim the slot directly. Either starts at
+            the picker with its own choices. The remote keeps its own desktop,
+            so starting the target again returns to the same windows.
           </p>
           <p>
             See{" "}
-            <a href={repo("docs/architecture.md#what-a-session-is-started-with")}>What a session is started with</a>.
+            <a
+              href={repo("docs/architecture.md#what-a-session-is-started-with")}
+            >
+              What a session is started with
+            </a>
+            .
           </p>
         </>
       ),
@@ -462,8 +658,8 @@ const guide: GuideText = {
       body: (
         <>
           <p>
-            A target never writes its password. It names it, and the config keeps it encrypted in{" "}
-            <code>[passwords]</code> under that name:
+            A target never writes its password. It names it, and the config
+            keeps it encrypted in <code>[passwords]</code> under that name:
           </p>
           <Flow
             stages={[
@@ -472,7 +668,8 @@ const guide: GuideText = {
                 title: "The target names it",
                 body: (
                   <p>
-                    <code>password_ref = "workstation"</code> in its <code>[[targets]]</code>
+                    <code>password_ref = "workstation"</code> in its{" "}
+                    <code>[[targets]]</code>
                   </p>
                 ),
               },
@@ -481,7 +678,8 @@ const guide: GuideText = {
                 title: "The config keeps it encrypted",
                 body: (
                   <p>
-                    <code>workstation = "$ZD;1;AES-256-GCM;…"</code> under <code>[passwords]</code>
+                    <code>workstation = "$ZD;1;AES-256-GCM;…"</code> under{" "}
+                    <code>[passwords]</code>
                   </p>
                 ),
               },
@@ -490,15 +688,13 @@ const guide: GuideText = {
                 title: "Under your master password",
                 body: (
                   <p>
-                    Checked by <code>[master]</code>, and read from a file or, under <code>zdesk tui</code>, the keychain
+                    Checked by <code>[master]</code>, and read from a file or,
+                    under <code>zdesk tui</code>, the keychain
                   </p>
                 ),
               },
             ]}
-            hops={[
-              "by name",
-              "AES-256-GCM, with the config's own salt",
-            ]}
+            hops={["by name", "AES-256-GCM, with the config's own salt"]}
           />
           <pre>
             <code>{`[[targets]]
@@ -508,15 +704,23 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>The two tables are printed for you to paste, never typed. For a new master password file, which this command writes:</p>
+          <p>
+            The two tables are printed for you to paste, never typed. For a new
+            master password file, which this command writes:
+          </p>
           <pre>
             <code>{`zdesk password master create -c zdesk.toml   # prints [master]`}</code>
           </pre>
-          <p>Or, for a further config under an existing master password file:</p>
+          <p>
+            Or, for a further config under an existing master password file:
+          </p>
           <pre>
             <code>{`zdesk password master show -c zdesk.toml     # prints [master] under it`}</code>
           </pre>
-          <p>Paste it into the config before printing the passwords: <code>encrypt</code> and <code>hash</code> read it.</p>
+          <p>
+            Paste it into the config before printing the passwords:{" "}
+            <code>encrypt</code> and <code>hash</code> read it.
+          </p>
           <pre>
             <code>{`zdesk password encrypt -c zdesk.toml         # prints one value for [passwords]
 zdesk password hash -c zdesk.toml            # prints the web login's [server].site_passwd_hash`}</code>
@@ -530,39 +734,55 @@ check = "…"
 workstation = "$ZD;1;AES-256-GCM;…"`}</code>
           </pre>
           <p>
-            <code>password encrypt</code> asks for the password twice, or reads one line from a pipe, and encrypts it
-            under the <code>[master]</code> already in the config, which it only reads. The name is yours to give when
-            pasting, and it is what <code>password_ref</code> says. <code>vnc_password_ref</code> names a VNC server's
-            own password the same way. Nothing secret is in either output, so it can go wherever the config is
-            assembled: an editor, a Helm values file, a templated ConfigMap. A local instance's config is the TUI's to
-            write: a target's password ref row on its configure screens takes a new password, or one another target
+            <code>password encrypt</code> asks for the password twice, or reads
+            one line from a pipe, and encrypts it under the{" "}
+            <code>[master]</code> already in the config, which it only reads.
+            The name is yours to give when pasting, and it is what{" "}
+            <code>password_ref</code> says. <code>vnc_password_ref</code> names
+            a VNC server's own password the same way. Nothing secret is in
+            either output, so it can go wherever the config is assembled: an
+            editor, a Helm values file, a templated ConfigMap. A local
+            instance's config is the TUI's to write: a target's password ref row
+            on its configure screens takes a new password, or one another target
             already names, and writes both tables itself.
           </p>
           <p>
-            A value may also be left empty, <code>workstation = ""</code>, as a placeholder for a password not set yet:
-            the target answers with the empty password until the real value is pasted over it, and a local instance's
-            config whose names are all placeholders needs no <code>[master]</code> or master password.
+            A value may also be left empty, <code>workstation = ""</code>, as a
+            placeholder for a password not set yet: the target answers with the
+            empty password until the real value is pasted over it, and a local
+            instance's config whose names are all placeholders needs no{" "}
+            <code>[master]</code> or master password.
           </p>
           <p>
-            A served gateway's web login is kept under the same <code>[master]</code>, but as a bcrypt hash, as an
-            htpasswd file keeps one, since the gateway only checks it. <code>[server].site_username</code> names the one
-            user, and <code>[server].site_passwd_hash</code> holds the encrypted hash <code>password hash</code> prints.
-            Nobody holding the config has the hash to test a guess against without the master password, and with it
-            every guess still pays bcrypt's cost, so a served config always needs its master password.
+            A served gateway's web login is kept under the same{" "}
+            <code>[master]</code>, but as a bcrypt hash, as an htpasswd file
+            keeps one, since the gateway only checks it.{" "}
+            <code>[server].site_username</code> names the one user, and{" "}
+            <code>[server].site_passwd_hash</code> holds the encrypted hash{" "}
+            <code>password hash</code> prints. Nobody holding the config has the
+            hash to test a guess against without the master password, and with
+            it every guess still pays bcrypt's cost, so a served config always
+            needs its master password.
           </p>
           <h3>The master password</h3>
           <p>
-            Every <code>[passwords]</code> value and the web login's hash is AES-256-GCM, under a key
-            derived from your <strong>master password</strong> and the config's own salt. A served gateway reads it from a file named by{" "}
-            <code>[server].master_password_file</code>: a container secret, a systemd credential, or a file only the
-            gateway's account can read. The file holds the master password alone; a trailing newline is ignored.{" "}
-            <code>password master create</code> writes it, readable by its user alone, and refuses to replace one that
-            exists unless given <code>--force</code>, after which every value encrypted under the old one stops opening;{" "}
-            <code>password master show</code> prints a <code>[master]</code> block under the existing master password, for a
-            config that has none yet. The TUI
-            keeps its own in the keychain (the macOS Keychain, Windows Credential Manager, or a Linux desktop's Secret
-            Service: GNOME Keyring, KWallet), read once when the TUI starts and generated then if there is none, so you
-            never type it. Nothing but the TUI reads the keychain.
+            Every <code>[passwords]</code> value and the web login's hash is
+            AES-256-GCM, under a key derived from your{" "}
+            <strong>master password</strong> and the config's own salt. A served
+            gateway reads it from a file named by{" "}
+            <code>[server].master_password_file</code>: a container secret, a
+            systemd credential, or a file only the gateway's account can read.
+            The file holds the master password alone; a trailing newline is
+            ignored. <code>password master create</code> writes it, readable by
+            its user alone, and refuses to replace one that exists unless given{" "}
+            <code>--force</code>, after which every value encrypted under the
+            old one stops opening; <code>password master show</code> prints a{" "}
+            <code>[master]</code> block under the existing master password, for
+            a config that has none yet. The TUI keeps its own in the keychain
+            (the macOS Keychain, Windows Credential Manager, or a Linux
+            desktop's Secret Service: GNOME Keyring, KWallet), read once when
+            the TUI starts and generated then if there is none, so you never
+            type it. Nothing but the TUI reads the keychain.
           </p>
           <Table
             head={["Started as", "Master password from"]}
@@ -570,8 +790,9 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
               [
                 <code>zdesk serve</code>,
                 <>
-                  <code>[server].master_password_file</code>; refused without it, since the web login's password is
-                  always encrypted; never asked
+                  <code>[server].master_password_file</code>; refused without
+                  it, since the web login's password is always encrypted; never
+                  asked
                 </>,
               ],
               [
@@ -581,18 +802,21 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
               [
                 <code>zdesk password</code>,
                 <>
-                  <code>[server].master_password_file</code>, else asked; <code>password master create</code> asks twice
-                  and writes that file
+                  <code>[server].master_password_file</code>, else asked;{" "}
+                  <code>password master create</code> asks twice and writes that
+                  file
                 </>,
               ],
             ]}
           />
           <p>
-            A local instance has no <code>[server]</code> block, so its master password always comes from the keychain.
+            A local instance has no <code>[server]</code> block, so its master
+            password always comes from the keychain.
           </p>
           <p>
-            A wrong master password is reported as one at start-up. Changing the master password means setting each
-            password again under a new <code>[master]</code>.
+            A wrong master password is reported as one at start-up. Changing the
+            master password means setting each password again under a new{" "}
+            <code>[master]</code>.
           </p>
         </>
       ),
@@ -615,9 +839,11 @@ username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
           <p>
-            The RDP client is the gateway's own, tested against Windows 10 and 11's Remote Desktop over NLA. It carries
-            the desktop, pointer, keyboard, mouse, resize, the clipboard, sound, and the browser's camera and
-            microphone. It does not carry touch. Windows Home cannot be reached: it does not host Remote Desktop.
+            The RDP client is the gateway's own, tested against Windows 10 and
+            11's Remote Desktop over NLA. It carries the desktop, pointer,
+            keyboard, mouse, resize, the clipboard, sound, and the browser's
+            camera and microphone. It does not carry touch. Windows Home cannot
+            be reached: it does not host Remote Desktop.
           </p>
           <Still
             name="windows-retina"
@@ -625,20 +851,27 @@ password_ref = "workstation"`}</code>
           />
           <ul>
             <li>
-              The host draws through the graphics pipeline (MS-RDPEGFX), which every session passes to the browser to
-              compose. That takes nearly all of the picture's work off the gateway. It needs WebGL 2 and a cross-origin
-              isolated page, which a proxy that drops the gateway's two isolation headers undoes. How the host draws the
-              pipeline, <em>High quality</em>, <em>H.264 full screen</em> (beta) or <em>H.264 region</em> (alpha), is
-              chosen at the picker. <em>H.264 full screen</em> is played as video and composed by nothing, so it needs
-              only a browser that decodes H.264: a browser that cannot compose starts the target that way, with the other
-              choices greyed, and one that can do neither cannot start it. A page that fails to compose the pipeline, its
-              WebGL context lost among the causes, says so and points to <em>H.264 full screen</em>, which needs less
-              memory.
+              The host draws through the graphics pipeline (MS-RDPEGFX), which
+              every session passes to the browser to compose. That takes nearly
+              all of the picture's work off the gateway. It needs WebGL 2 and a
+              cross-origin isolated page, which a proxy that drops the gateway's
+              two isolation headers undoes. How the host draws the pipeline,{" "}
+              <em>High quality</em>, <em>H.264 full screen</em> (beta) or{" "}
+              <em>H.264 region</em> (alpha), is chosen at the picker.{" "}
+              <em>H.264 full screen</em> is played as video and composed by
+              nothing, so it needs only a browser that decodes H.264: a browser
+              that cannot compose starts the target that way, with the other
+              choices greyed, and one that can do neither cannot start it. A
+              page that fails to compose the pipeline, its WebGL context lost
+              among the causes, says so and points to <em>H.264 full screen</em>
+              , which needs less memory.
             </li>
             <li>
-              <code>egfx = false</code> makes the host draw with bitmap updates instead, which the gateway sends as
-              tiles: the target for a browser that cannot compose the pipeline. The desktop then keeps its size: without
-              the pipeline Windows resizes by rebuilding the share, which this gateway does not take.
+              <code>egfx = false</code> makes the host draw with bitmap updates
+              instead, which the gateway sends as tiles: the target for a
+              browser that cannot compose the pipeline. The desktop then keeps
+              its size: without the pipeline Windows resizes by rebuilding the
+              share, which this gateway does not take.
             </li>
           </ul>
 
@@ -646,9 +879,11 @@ password_ref = "workstation"`}</code>
             Two displays <Tag kind="beta">beta</Tag>
           </h3>
           <p>
-            <code>virtual_displays = 2</code> asks the host for two displays, each the session's size. Where the second
-            sits against the first is chosen under the target at the picker, <strong>Second display</strong>: right,
-            left, top or bottom, to match where the client's own second display is.
+            <code>virtual_displays = 2</code> asks the host for two displays,
+            each the session's size. Where the second sits against the first is
+            chosen under the target at the picker,{" "}
+            <strong>Second display</strong>: right, left, top or bottom, to
+            match where the client's own second display is.
           </p>
           <TwoDisplays
             first={
@@ -658,97 +893,130 @@ password_ref = "workstation"`}</code>
             }
             second={
               <>
-                <strong>Display 2</strong> opens at <code>/display/2</code> in a new tab
+                <strong>Display 2</strong> opens at <code>/display/2</code> in a
+                new tab
               </>
             }
             drag="A window dragged over the edge between the two tabs arrives on the other display."
           />
           <p>
-            The session starts on <em>All Displays</em>, in the floating menu's Display picker, which keeps the first
-            display here and links to the second, <strong>Open Display 2 ↗</strong> under the menu's Display button: it
-            opens at <code>/display/2</code> in a new tab of the same browser, just that display, with its own pointer
-            and keyboard, and clicked again it brings that tab to the front. The picker's <code>Display 1</code> and{" "}
-            <code>Display 2</code> show one display alone on this page. A window dragged over the edge between the two
-            tabs arrives on the other display, as the pointer does, however their windows are arranged. With each tab
-            full screen on a display of its own the edges meet, so it arrives where it was dragged to; with anything
-            between the two pictures it arrives short by that much.
+            The session starts on <em>All Displays</em>, in the floating menu's
+            Display picker, which keeps the first display here and links to the
+            second, <strong>Open Display 2 ↗</strong> under the menu's Display
+            button: it opens at <code>/display/2</code> in a new tab of the same
+            browser, just that display, with its own pointer and keyboard, and
+            clicked again it brings that tab to the front. The picker's{" "}
+            <code>Display 1</code> and <code>Display 2</code> show one display
+            alone on this page. A window dragged over the edge between the two
+            tabs arrives on the other display, as the pointer does, however
+            their windows are arranged. With each tab full screen on a display
+            of its own the edges meet, so it arrives where it was dragged to;
+            with anything between the two pictures it arrives short by that
+            much.
           </p>
           <p>
-            While <em>All Displays</em> is chosen the Display picker and the menu's <strong>Info</strong> carry the same
-            link. The page shows the display as it opens. On a session that follows the window, that tab's window sizes
-            display 2. It needs the login of the browser holding the session and is shown in one tab at a time: a tab
-            opening it while another shows it says it is in use and asks before it <strong>Take</strong>s it{" "}
-            <strong>over</strong>, as a browser asks before taking a session, and the tab it was taken from says so and
-            offers <strong>Take it back</strong>. That tab's menu <strong>Disconnect</strong>s it, and choosing one
-            display alone closes it. Opened while it is not shown, it says it is not available. With the pipeline on,
-            the browser holding the session composes both displays once and shows one; the second display's tab is
-            painted from that same picture, so nothing is decoded twice. Under <em>H.264 full screen</em> each display is
-            a video stream of its own, which its tab decodes. Checked against one Windows 11 host, the
-            passthrough over two displays by a headless browser's sockets only, not yet by eye.
+            While <em>All Displays</em> is chosen the Display picker and the
+            menu's <strong>Info</strong> carry the same link. The page shows the
+            display as it opens. On a session that follows the window, that
+            tab's window sizes display 2. It needs the login of the browser
+            holding the session and is shown in one tab at a time: a tab opening
+            it while another shows it says it is in use and asks before it{" "}
+            <strong>Take</strong>s it <strong>over</strong>, as a browser asks
+            before taking a session, and the tab it was taken from says so and
+            offers <strong>Take it back</strong>. That tab's menu{" "}
+            <strong>Disconnect</strong>s it, and choosing one display alone
+            closes it. Opened while it is not shown, it says it is not
+            available. With the pipeline on, the browser holding the session
+            composes both displays once and shows one; the second display's tab
+            is painted from that same picture, so nothing is decoded twice.
+            Under <em>H.264 full screen</em> each display is a video stream of
+            its own, which its tab decodes. Checked against one Windows 11 host,
+            the passthrough over two displays by a headless browser's sockets
+            only, not yet by eye.
           </p>
           <p>
-            The second display's tab has a menu of its own, behind a button showing the display's number, 2, where the
-            session's page shows 1 instead of ☰. It holds what is that tab's alone,{" "}
-            <strong>Immersive full screen</strong>, that display's size and density, and <strong>Disconnect</strong>;
-            everything else stays in the menu on the session's page.
+            The second display's tab has a menu of its own, behind a button
+            showing the display's number, 2, where the session's page shows 1
+            instead of ☰. It holds what is that tab's alone,{" "}
+            <strong>Immersive full screen</strong>, that display's size and
+            density, and <strong>Disconnect</strong>; everything else stays in
+            the menu on the session's page.
           </p>
           <p>
-            The second display's tab is for a client with two physical displays, one for each. A client with one leaves
-            the tab unopened, and has the first display here as it would alone, or picks a display. The tab is not
-            supported on a phone or tablet, though nothing there stops you opening it.
+            The second display's tab is for a client with two physical displays,
+            one for each. A client with one leaves the tab unopened, and has the
+            first display here as it would alone, or picks a display. The tab is
+            not supported on a phone or tablet, though nothing there stops you
+            opening it.
           </p>
 
           <h3 id="a-lossless-picture">A lossless picture</h3>
           <p>
-            By default a Windows host draws much of its desktop lossily, as RemoteFX Progressive and ClearCodec's
-            NSCodec, which blur text and colours slightly. Its own policy decides that, and no setting in zDesk
-            overrides it. To have it draw every pixel losslessly:
+            By default a Windows host draws much of its desktop lossily, as
+            RemoteFX Progressive and ClearCodec's NSCodec, which blur text and
+            colours slightly. Its own policy decides that, and no setting in
+            zDesk overrides it. To have it draw every pixel losslessly:
           </p>
           <ol className="steps">
             <li>
               <p>
-                On the host, open the Local Group Policy Editor (<code>gpedit.msc</code>) and go to Computer
-                Configuration &gt; Administrative Templates &gt; Windows Components &gt; Remote Desktop Services &gt;
-                Remote Desktop Session Host &gt; Remote Session Environment. Enable{" "}
-                <em>Configure image quality for RemoteFX Adaptive Graphics</em> and set it to <strong>Lossless</strong>.
-                A Windows edition without the editor takes the same setting in the registry, from an elevated prompt:
+                On the host, open the Local Group Policy Editor (
+                <code>gpedit.msc</code>) and go to Computer Configuration &gt;
+                Administrative Templates &gt; Windows Components &gt; Remote
+                Desktop Services &gt; Remote Desktop Session Host &gt; Remote
+                Session Environment. Enable{" "}
+                <em>Configure image quality for RemoteFX Adaptive Graphics</em>{" "}
+                and set it to <strong>Lossless</strong>. A Windows edition
+                without the editor takes the same setting in the registry, from
+                an elevated prompt:
               </p>
               <pre>
                 <code>{`reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" /v ImageQuality /t REG_DWORD /d 1 /f`}</code>
               </pre>
-              <p>A domain's Group Policy, where one sets it, wins over either.</p>
-            </li>
-            <li>
               <p>
-                Run <code>gpupdate /force</code>, then start a new session: one already running keeps the quality it
-                started with.
+                A domain's Group Policy, where one sets it, wins over either.
               </p>
             </li>
             <li>
               <p>
-                At the picker, keep <strong>Graphics</strong> on <em>High quality</em>. The host then draws only lossless
-                codecs, planar and uncompressed rectangles, and passes them to the browser as they are.
+                Run <code>gpupdate /force</code>, then start a new session: one
+                already running keeps the quality it started with.
               </p>
             </li>
             <li>
               <p>
-                In the session, open the menu's <strong>Info</strong>: the <em>Host's picture</em> row reads{" "}
-                <em>Lossless (Planar)</em> or similar. <em>Lossy (…)</em> names what the host drew with instead, and
-                means the policy has not reached the session.
+                At the picker, keep <strong>Graphics</strong> on{" "}
+                <em>High quality</em>. The host then draws only lossless codecs,
+                planar and uncompressed rectangles, and passes them to the
+                browser as they are.
+              </p>
+            </li>
+            <li>
+              <p>
+                In the session, open the menu's <strong>Info</strong>: the{" "}
+                <em>Host's picture</em> row reads <em>Lossless (Planar)</em> or
+                similar. <em>Lossy (…)</em> names what the host drew with
+                instead, and means the policy has not reached the session.
               </p>
             </li>
           </ol>
           <p>
-            Lossless is costly, because the host draws what moves losslessly too: the opening desktop alone is about 7.6
-            MB, and a video in a window about 19 MB a second, before the host's own compression, which reaches the
-            browser with them and takes about a third off planar drawing and half off scrolling. That suits a LAN.
-            Such a host draws no H.264 under Lossless, so a session started with <em>H.264 full screen</em> or{" "}
-            <em>H.264 region</em> ends at its first frame and says to start it High quality. See{" "}
-            <a href={repo("docs/rdp-client.md#lossless-by-the-hosts-policy")}>Lossless, by the host's policy</a> for
-            what was measured.
+            Lossless is costly, because the host draws what moves losslessly
+            too: the opening desktop alone is about 7.6 MB, and a video in a
+            window about 19 MB a second, before the host's own compression,
+            which reaches the browser with them and takes about a third off
+            planar drawing and half off scrolling. That suits a LAN. Such a host
+            draws no H.264 under Lossless, so a session started with{" "}
+            <em>H.264 full screen</em> or <em>H.264 region</em> ends at its
+            first frame and says to start it High quality. See{" "}
+            <a href={repo("docs/rdp-client.md#lossless-by-the-hosts-policy")}>
+              Lossless, by the host's policy
+            </a>{" "}
+            for what was measured.
           </p>
           <p>
-            Another RDP server, an older Windows or xrdp say, may happen to work but is not tested against. See{" "}
+            Another RDP server, an older Windows or xrdp say, may happen to work
+            but is not tested against. See{" "}
             <a href={repo("docs/rdp-client.md")}>The RDP client</a>.
           </p>
         </>
@@ -773,12 +1041,18 @@ username = "andrew"
 password_ref = "mac"`}</code>
           </pre>
           <p>
-            A Mac needs no additional software. Give the target the Mac <em>account's</em> username and password, not a
-            Screen Sharing password: that selects Apple Remote Desktop authentication, so the connection lands at the
-            user's own screen rather than a login window. The Mac must grant that account Observe and Control in Remote
-            Management's per-user access list; the default "All users" setting rejects the connection with the same
-            error as wrong credentials. See{" "}
-            <a href={repo("docs/apple-vnc-889.md#remote-management-access")}>Remote Management access</a>.
+            A Mac needs no additional software. Give the target the Mac{" "}
+            <em>account's</em> username and password, not a Screen Sharing
+            password: that selects Apple Remote Desktop authentication, so the
+            connection lands at the user's own screen rather than a login
+            window. The Mac must grant that account Observe and Control in
+            Remote Management's per-user access list; the default "All users"
+            setting rejects the connection with the same error as wrong
+            credentials. See{" "}
+            <a href={repo("docs/apple-vnc-889.md#remote-management-access")}>
+              Remote Management access
+            </a>
+            .
           </p>
           <Compare
             items={[
@@ -786,10 +1060,19 @@ password_ref = "mac"`}</code>
                 title: "Standard",
                 sub: <code>subtype = "ard"</code>,
                 rows: [
-                  ["Displays", "The Mac's physical displays, one at a time or combined"],
+                  [
+                    "Displays",
+                    "The Mac's physical displays, one at a time or combined",
+                  ],
                   ["Follows the window", <Mark value="no">no</Mark>],
-                  ["Sound", <Mark value="no">none; the Mac keeps playing</Mark>],
-                  ["Picture", "Apple's Adaptive (beta), passed, or the gateway's tiles"],
+                  [
+                    "Sound",
+                    <Mark value="no">none; the Mac keeps playing</Mark>,
+                  ],
+                  [
+                    "Picture",
+                    "Apple's Adaptive (beta), passed, or the gateway's tiles",
+                  ],
                 ],
               },
               {
@@ -797,21 +1080,33 @@ password_ref = "mac"`}</code>
                 tag: <Tag kind="unofficial">unofficial</Tag>,
                 sub: (
                   <>
-                    <code>subtype = "ard"</code>, <code>virtual_display = true</code>
+                    <code>subtype = "ard"</code>,{" "}
+                    <code>virtual_display = true</code>
                   </>
                 ),
                 rows: [
-                  ["Displays", "One virtual display, the physical ones disabled meanwhile"],
+                  [
+                    "Displays",
+                    "One virtual display, the physical ones disabled meanwhile",
+                  ],
                   ["Follows the window", <Mark value="yes">yes</Mark>],
                   ["Sound", <Mark value="no">none</Mark>],
-                  ["Picture", <>as <code>ard</code></>],
+                  [
+                    "Picture",
+                    <>
+                      as <code>ard</code>
+                    </>,
+                  ],
                 ],
               },
               {
                 title: "High Performance",
                 sub: <code>subtype = "ard-high-performance"</code>,
                 rows: [
-                  ["Displays", "One virtual display up to 3840×2160 backing pixels, or two (beta)"],
+                  [
+                    "Displays",
+                    "One virtual display up to 3840×2160 backing pixels, or two (beta)",
+                  ],
                   ["Follows the window", <Mark value="yes">yes</Mark>],
                   ["Sound", <Mark value="yes">always, AAC-ELD</Mark>],
                   ["Picture", "HEVC, or H.264 (beta), passed"],
@@ -824,26 +1119,34 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard"</code>
             </strong>{" "}
-            is Screen Sharing's Standard mode: the Mac's physical displays, one at a time or all of them, at their own
-            density. A session of one screen at a time is started with the picker's Adaptive (beta), the default, which
-            passes the Mac's own Adaptive picture for the page to decode, or Gateway adaptive, the gateway's tiles of the
-            Mac's lossless Full quality. Both have been tried on a virtual Mac alone. A session of Combined Display
-            (alpha) is the gateway's tiles of every screen at once. It has no resize and no sound; the Mac keeps playing
-            on its own output.
+            is Screen Sharing's Standard mode: the Mac's physical displays, one
+            at a time or all of them, at their own density. A session of one
+            screen at a time is started with the picker's Adaptive (beta), the
+            default, which passes the Mac's own Adaptive picture for the page to
+            decode, or Gateway adaptive, the gateway's tiles of the Mac's
+            lossless Full quality. Both have been tried on a virtual Mac alone.
+            A session of Combined Display (alpha) is the gateway's tiles of
+            every screen at once. It has no resize and no sound; the Mac keeps
+            playing on its own output.
           </p>
           <p>
             <strong>
-              For Standard mode, a Mac with more than one display connected is best given{" "}
-              <code>virtual_display = true</code>
+              For Standard mode, a Mac with more than one display connected is
+              best given <code>virtual_display = true</code>
             </strong>{" "}
-            (below). The session then has a single virtual display in place of all of the Mac's displays, which are
-            disabled meanwhile, and that display is resized to follow the browser window, so the whole desktop always
-            fits the window without scrolling; the Mac's physical displays are never resized. It is only ever the one;
-            two virtual displays come with High Performance alone. Combined Display, every screen at once, is shown at
-            100%, so it works well only for two small displays side by side that fit one browser window, and anything
-            larger has to be scrolled constantly. It has no picture ceiling: every screen is shown whole, however many
-            there are and whatever they come to, at the pixels the browser's density gives it, so a 1x browser still has
-            a 2x screen scaled down by the gateway (above). Tried on a virtual Mac alone.
+            (below). The session then has a single virtual display in place of
+            all of the Mac's displays, which are disabled meanwhile, and that
+            display is resized to follow the browser window, so the whole
+            desktop always fits the window without scrolling; the Mac's physical
+            displays are never resized. It is only ever the one; two virtual
+            displays come with High Performance alone. Combined Display, every
+            screen at once, is shown at 100%, so it works well only for two
+            small displays side by side that fit one browser window, and
+            anything larger has to be scrolled constantly. It has no picture
+            ceiling: every screen is shown whole, however many there are and
+            whatever they come to, at the pixels the browser's density gives it,
+            so a 1x browser still has a 2x screen scaled down by the gateway
+            (above). Tried on a virtual Mac alone.
           </p>
           <p>Every Apple subtype carries the Mac's native pasteboard.</p>
 
@@ -852,26 +1155,36 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard-high-performance"</code>
             </strong>{" "}
-            is High Performance mode as Apple's viewer has it. Apple offers it only on a Mac with Apple silicon and
-            macOS Sonoma 14 or later; a real Intel Mac, being obsolete, is not checked. The Mac disables its physical
-            displays and puts every window on one virtual display, sized by the session, up to 3840×2160 backing
-            pixels. Picture and sound come over the Mac's media stream, HEVC and AAC-ELD over SRTP:
+            is High Performance mode as Apple's viewer has it. Apple offers it
+            only on a Mac with Apple silicon and macOS Sonoma 14 or later; a
+            real Intel Mac, being obsolete, is not checked. The Mac disables its
+            physical displays and puts every window on one virtual display,
+            sized by the session, up to 3840×2160 backing pixels. Picture and
+            sound come over the Mac's media stream, HEVC and AAC-ELD over SRTP:
           </p>
           <ul>
             <li>
-              <Tag kind="beta">beta</Tag> <code>virtual_displays = 2</code> asks the Mac for two virtual displays, Apple's
-              viewer's "2 Virtual Displays", the second to the right of the first: the Mac places it, so the picker
-              offers no other side. To have it on another side, arrange the displays on the Mac while the session is
-              open, in System Settings → Displays → Arrange: drag the second display to the left of the first, above it
-              or below it. The session follows — each tab keeps its own display and the pointer crosses the edge they
-              now share — and the Mac may keep the arrangement for the next session; when it has not, it is on the
-              right again. The session starts on the Display picker's <em>All Displays</em>, which keeps the first here
-              and links to the second: <strong>Open Display 2 ↗</strong> under the menu's Display button opens it at{" "}
-              <code>/display/2</code> in a new tab of the same browser, as on an RDP target, and
-              the picker shows either alone; on a session that follows the window that tab's window sizes the second
-              display. The Mac sends a stream for each display, the second to UDP port 5902, and the gateway passes only
-              the displays shown. As on RDP, a window dragged over the edge between the two tabs arrives on the other
-              display, and the second display's tab is not recommended on a client with one physical display, and not
+              <Tag kind="beta">beta</Tag> <code>virtual_displays = 2</code> asks
+              the Mac for two virtual displays, Apple's viewer's "2 Virtual
+              Displays", the second to the right of the first: the Mac places
+              it, so the picker offers no other side. To have it on another
+              side, arrange the displays on the Mac while the session is open,
+              in System Settings → Displays → Arrange: drag the second display
+              to the left of the first, above it or below it. The session
+              follows — each tab keeps its own display and the pointer crosses
+              the edge they now share — and the Mac may keep the arrangement for
+              the next session; when it has not, it is on the right again. The
+              session starts on the Display picker's <em>All Displays</em>,
+              which keeps the first here and links to the second:{" "}
+              <strong>Open Display 2 ↗</strong> under the menu's Display button
+              opens it at <code>/display/2</code> in a new tab of the same
+              browser, as on an RDP target, and the picker shows either alone;
+              on a session that follows the window that tab's window sizes the
+              second display. The Mac sends a stream for each display, the
+              second to UDP port 5902, and the gateway passes only the displays
+              shown. As on RDP, a window dragged over the edge between the two
+              tabs arrives on the other display, and the second display's tab is
+              not recommended on a client with one physical display, and not
               supported on a phone or tablet.
             </li>
           </ul>
@@ -881,71 +1194,91 @@ password_ref = "mac"`}</code>
           />
           <ul>
             <li>
-              The Mac sends to the gateway's UDP ports 5900 and 5901, and 5902 for a second display, so a firewall or
-              NAT between them must let that through.
+              The Mac sends to the gateway's UDP ports 5900 and 5901, and 5902
+              for a second display, so a firewall or NAT between them must let
+              that through.
             </li>
             <li>
-              <Tag kind="qa">QA only</Tag> Where it cannot, as for a virtual Mac behind its host's NAT,{" "}
-              <code>relay = "host:port"</code> reaches the Mac through{" "}
+              <Tag kind="qa">QA only</Tag> Where it cannot, as for a virtual Mac
+              behind its host's NAT, <code>relay = "host:port"</code> reaches
+              the Mac through{" "}
               <a href={repo("crates/zdesk-relay/README.md")}>
                 <code>zdesk-relay</code>
               </a>
-              , run on a machine that reaches both, with <code>host</code> the Mac as the relay reaches it. The gateway
-              only connects out, to the relay's one TCP port, which carries the media stream too. The relay has no
-              authentication yet.
+              , run on a machine that reaches both, with <code>host</code> the
+              Mac as the relay reaches it. The gateway only connects out, to the
+              relay's one TCP port, which carries the media stream too. The
+              relay has no authentication yet.
             </li>
             <li>
-              A Linux gateway needs <code>net.core.rmem_max</code> of at least 4194304 for the picture's socket, and the
-              log warns when it is lower: the stock 212992 loses keyframes at Retina sizes.
+              A Linux gateway needs <code>net.core.rmem_max</code> of at least
+              4194304 for the picture's socket, and the log warns when it is
+              lower: the stock 212992 loses keyframes at Retina sizes.
             </li>
             <li>
-              The gateway decodes neither of the Mac's streams: the picture is passed, as the HEVC or the H.264 chosen at
-              the picker.
+              The gateway decodes neither of the Mac's streams: the picture is
+              passed, as the HEVC or the H.264 chosen at the picker.
             </li>
             <li>
-              The H.264 passthrough needs nothing added in the page: the Mac is asked for H.264 in place of its HEVC, and
-              the browser decodes it with its own decoder, which more browsers have for H.264 than for HEVC. So a
-              default build serves the target, with no software decoder, to any browser that has{" "}
-              <code>VideoDecoder</code>, Firefox included, and the picker offers the H.264 only in those browsers;
-              without <code>VideoDecoder</code> it is greyed. The picker does not ask the decoder itself: a browser
-              whose decoder does not take the Mac's H.264 says so in the session, by the decoder's error.
+              The H.264 passthrough needs nothing added in the page: the Mac is
+              asked for H.264 in place of its HEVC, and the browser decodes it
+              with its own decoder, which more browsers have for H.264 than for
+              HEVC. So a default build serves the target, with no software
+              decoder, to any browser that has <code>VideoDecoder</code>,
+              Firefox included, and the picker offers the H.264 only in those
+              browsers; without <code>VideoDecoder</code> it is greyed. The
+              picker does not ask the decoder itself: a browser whose decoder
+              does not take the Mac's H.264 says so in the session, by the
+              decoder's error.
             </li>
             <li>
-              The HEVC passthrough sends the HEVC only when the page's startup probe finds a decoder path. Support
-              depends on the browser, platform and GPU, so the picker is authoritative. The gateway can also serve the
-              optional software picture decoder described in{" "}
+              The HEVC passthrough sends the HEVC only when the page's startup
+              probe finds a decoder path. Support depends on the browser,
+              platform and GPU, so the picker is authoritative. The gateway can
+              also serve the optional software picture decoder described in{" "}
               <a href={repo("zdesk.example.toml")}>
                 <code>zdesk.example.toml</code>
               </a>
               .
             </li>
             <li>
-              The Mac's HEVC is 4:4:4, a colour sample for every pixel, which keeps coloured text crisp. Safari may show
-              it at 4:2:0, a colour sample for every four pixels: Safari 27.2 does, on a Mac and on an iPhone, and a
-              later one may not. Chrome and Edge on a desktop keep the colour whole where they decode this HEVC. This
-              is the HEVC's alone: the Mac's H.264 is 4:2:0 in every browser.
+              The Mac's HEVC is 4:4:4, a colour sample for every pixel, which
+              keeps coloured text crisp. Safari may show it at 4:2:0, a colour
+              sample for every four pixels: Safari 27.2 does, on a Mac and on an
+              iPhone, and a later one may not. Chrome and Edge on a desktop keep
+              the colour whole where they decode this HEVC. This is the HEVC's
+              alone: the Mac's H.264 is 4:2:0 in every browser.
             </li>
             <li>
-              The Mac mutes its own speakers while it streams, so a session always carries AAC-ELD sound. The page
-              probes that separately; if it cannot decode the sound, the session continues without audio and the menu
-              says why.
+              The Mac mutes its own speakers while it streams, so a session
+              always carries AAC-ELD sound. The page probes that separately; if
+              it cannot decode the sound, the session continues without audio
+              and the menu says why.
             </li>
           </ul>
 
           <h3>
-            Standard on a virtual display <Tag kind="unofficial">unofficial</Tag>
+            Standard on a virtual display{" "}
+            <Tag kind="unofficial">unofficial</Tag>
           </h3>
           <p>
-            <code>virtual_display = true</code> on an <code>ard</code> target opens Standard mode on such a virtual
-            display, with resize and without the media stream or sound, the physical displays disabled meanwhile. It is
-            the recommended way to reach a Mac with more than one display connected: its one virtual display stands in
-            for all of them, where Combined Display is impractical in a browser past two small screens. Apple's viewer never offers this combination; it was tested
-            on macOS 26 only.
+            <code>virtual_display = true</code> on an <code>ard</code> target
+            opens Standard mode on such a virtual display, with resize and
+            without the media stream or sound, the physical displays disabled
+            meanwhile. It is the recommended way to reach a Mac with more than
+            one display connected: its one virtual display stands in for all of
+            them, where Combined Display is impractical in a browser past two
+            small screens. Apple's viewer never offers this combination; it was
+            tested on macOS 26 only.
           </p>
           <p className="note">
-            Apple documents none of this protocol. Both modes are reverse engineered and only as correct as the Macs they
-            were measured against, and a macOS update is free to change any of it. See{" "}
-            <a href={repo("docs/apple-vnc-889.md")}>Apple RFB 003.889, as measured</a>.
+            Apple documents none of this protocol. Both modes are reverse
+            engineered and only as correct as the Macs they were measured
+            against, and a macOS update is free to change any of it. See{" "}
+            <a href={repo("docs/apple-vnc-889.md")}>
+              Apple RFB 003.889, as measured
+            </a>
+            .
           </p>
         </>
       ),
@@ -969,21 +1302,37 @@ username = "me"
 password_ref = "wayland"`}</code>
           </pre>
           <p>
-            <a href={pagePath("en", "wlshare")}>wlshare</a> is this project's own VNC server for wlroots-based
-            Wayland desktops. The subtype makes the gateway list wlshare's private RFB extensions: its
-            H.264 stream of the whole desktop, which is passed through untouched and paced to the browser's link, pixel
-            density, the output list, sound, and, in a session started with them, the browser's camera and microphone as
-            PipeWire devices on the desktop. Without the subtype the same server is read as any VNC server is.
-            Setting up wlshare itself, from installing it to a headless desktop up at boot, is in the{" "}
+            <a href={pagePath("en", "wlshare")}>wlshare</a> is this project's
+            own VNC server for wlroots-based Wayland desktops. The subtype makes
+            the gateway list wlshare's private RFB extensions: its H.264 stream
+            of the whole desktop, which is passed through untouched and paced to
+            the browser's link, pixel density, the output list, sound, and, in a
+            session started with them, the browser's camera and microphone as
+            PipeWire devices on the desktop. Without the subtype the same server
+            is read as any VNC server is. Setting up wlshare itself, from
+            installing it to a headless desktop up at boot, is in the{" "}
             <a href={pagePath("en", "wlshare-guide")}>wlshare guide</a>.
           </p>
-          <Still name="wlshare-retina" caption={<>Sway through wlshare at a Mac's Retina density: <code>wlr-randr</code> reports its headless output at scale 2, resized from 3456×1802 to 3456×2168 as the browser went into immersive full screen.</>} />
+          <Still
+            name="wlshare-retina"
+            caption={
+              <>
+                Sway through wlshare at a Mac's Retina density:{" "}
+                <code>wlr-randr</code> reports its headless output at scale 2,
+                resized from 3456×1802 to 3456×2168 as the browser went into
+                immersive full screen.
+              </>
+            }
+          />
           <h3>The picture</h3>
           <p>
-            The picker's Picture group has five, in two kinds: <em>Adaptive</em>, fitted to the link and never lossless,
-            and <em>Lossless (requires high bandwidth)</em>, not recommended on a phone or tablet: Wi-Fi or better is
-            recommended for the picture that settles to lossless, and a wired connection for the fully lossless one. All five are passed through, so no
-            label says so, and no key tunes any of them: wlshare codes each one way.
+            The picker's Picture group has five, in two kinds: <em>Adaptive</em>
+            , fitted to the link and never lossless, and{" "}
+            <em>Lossless (requires high bandwidth)</em>, not recommended on a
+            phone or tablet: Wi-Fi or better is recommended for the picture that
+            settles to lossless, and a wired connection for the fully lossless
+            one. All five are passed through, so no label says so, and no key
+            tunes any of them: wlshare codes each one way.
           </p>
           <Compare
             items={[
@@ -991,8 +1340,14 @@ password_ref = "wayland"`}</code>
                 title: "Video",
                 sub: "Adaptive, and the default. The whole desktop as wlshare's H.264, 4:2:0, at the quality wlshare decides.",
                 rows: [
-                  ["On a slower link", "A coarser picture first, then fewer frames; finer again once the desktop stops"],
-                  ["Host's processor", "The lighter; the host's hardware encoder where it has one"],
+                  [
+                    "On a slower link",
+                    "A coarser picture first, then fewer frames; finer again once the desktop stops",
+                  ],
+                  [
+                    "Host's processor",
+                    "The lighter; the host's hardware encoder where it has one",
+                  ],
                   ["Text", "Can be less crisp"],
                   ["Lossless", <Mark value="no">never</Mark>],
                 ],
@@ -1002,9 +1357,18 @@ password_ref = "wayland"`}</code>
                 tag: <Tag kind="alpha">alpha</Tag>,
                 sub: "Adaptive: the video in VP9 with a colour sample for every pixel, coded by libvpx on the host's processor.",
                 rows: [
-                  ["On a slower link", "A coarser picture first, then fewer frames; finer again once the desktop stops"],
-                  ["Host's processor", "About three times the tiles', coded in software"],
-                  ["Text", "Crisper than the video, and finer than the tiles while the desktop moves"],
+                  [
+                    "On a slower link",
+                    "A coarser picture first, then fewer frames; finer again once the desktop stops",
+                  ],
+                  [
+                    "Host's processor",
+                    "About three times the tiles', coded in software",
+                  ],
+                  [
+                    "Text",
+                    "Crisper than the video, and finer than the tiles while the desktop moves",
+                  ],
                   ["Lossless", <Mark value="no">never</Mark>],
                 ],
               },
@@ -1014,7 +1378,10 @@ password_ref = "wayland"`}</code>
                 sub: "Adaptive, for a link that is not always wide: every tile RemoteFX Progressive, as a Windows host draws over RDP without H.264.",
                 rows: [
                   ["On a slower link", "Coarser first passes and fewer frames"],
-                  ["Host's processor", "More than the video, coded in software"],
+                  [
+                    "Host's processor",
+                    "More than the video, coded in software",
+                  ],
                   ["Text", "Crisper"],
                   ["Lossless", <Mark value="no">never</Mark>],
                 ],
@@ -1023,8 +1390,14 @@ password_ref = "wayland"`}</code>
                 title: "Settles to lossless",
                 sub: "Lossless, Wi-Fi or better recommended: what is still as lossless WebP, and a video stream of its own for each region that moves.",
                 rows: [
-                  ["Link", "Room to spare: several times the video's bytes, tens of Mbit/s while something large moves"],
-                  ["Moving regions", "H.264 from the host's hardware encoder or libx264"],
+                  [
+                    "Link",
+                    "Room to spare: several times the video's bytes, tens of Mbit/s while something large moves",
+                  ],
+                  [
+                    "Moving regions",
+                    "H.264 from the host's hardware encoder or libx264",
+                  ],
                   ["Text", "Lossless once still"],
                   ["Lossless", <Mark value="yes">once a region stops</Mark>],
                 ],
@@ -1034,8 +1407,14 @@ password_ref = "wayland"`}</code>
                 tag: <Tag kind="experimental">experimental</Tag>,
                 sub: "Lossless, a wired connection recommended: every tile lossless, still or moving, as a Windows host draws over RDP under its Lossless policy.",
                 rows: [
-                  ["Link", "A LAN: about a ninth of a PNG's bytes or less on a still desktop, hundreds of Mbit/s while a video plays"],
-                  ["Host's processor", "More than Settles to lossless while something moves, coded in software"],
+                  [
+                    "Link",
+                    "A LAN: about a ninth of a PNG's bytes or less on a still desktop, hundreds of Mbit/s while a video plays",
+                  ],
+                  [
+                    "Host's processor",
+                    "More than Settles to lossless while something moves, coded in software",
+                  ],
                   ["Text", "Lossless"],
                   ["Lossless", <Mark value="yes">always</Mark>],
                 ],
@@ -1043,52 +1422,70 @@ password_ref = "wayland"`}</code>
             ]}
           />
           <p>
-            <em>VP9 4:4:4</em> is the video in another codec: where H.264's 4:2:0 keeps a colour sample for every four
-            pixels, it keeps one for every pixel, so coloured text stays crisp. Over wlshare's twelve benchmark samples
-            it sent about a quarter fewer bytes than the tiles in all, though more of some: 3.5 times as many for a
-            window drag. It is coded in software on the host, for about three times the tiles' share of its processor
-            on those samples, so it
-            is for a host with processor to spare. The browser's own decoder plays it: Chrome, Edge and Firefox do,
-            and Safari does not, where the picker greys it. It needs zDesk 0.0.529 and wlshare 0.0.136, or
-            later.
+            <em>VP9 4:4:4</em> is the video in another codec: where H.264's
+            4:2:0 keeps a colour sample for every four pixels, it keeps one for
+            every pixel, so coloured text stays crisp. Over wlshare's twelve
+            benchmark samples it sent about a quarter fewer bytes than the tiles
+            in all, though more of some: 3.5 times as many for a window drag. It
+            is coded in software on the host, for about three times the tiles'
+            share of its processor on those samples, so it is for a host with
+            processor to spare. The browser's own decoder plays it: Chrome, Edge
+            and Firefox do, and Safari does not, where the picker greys it. It
+            needs zDesk 0.0.529 and wlshare 0.0.136, or later.
           </p>
           <p>
-            Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and refined in place once still, what moves
-            sent as the change from what the page holds. The page decodes them itself, as it composes an RDP host's
-            pipeline, so they need no video decoder, and are greyed where the page cannot compose one.{" "}
-            <em>Settles to lossless</em> sends each region that moves lossless again once it stops.{" "}
-            <em>Fully lossless</em> sends every tile that changes losslessly, and a slower link gets fewer of them, never
-            coarser ones: what is still in RDP's planar codec, and what moves predicted from its neighbours, as JPEG-LS
-            predicts, before it is compressed. The page decodes them as it does Adaptive's tiles, and they are greyed
-            where those are.
+            Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and
+            refined in place once still, what moves sent as the change from what
+            the page holds. The page decodes them itself, as it composes an RDP
+            host's pipeline, so they need no video decoder, and are greyed where
+            the page cannot compose one. <em>Settles to lossless</em> sends each
+            region that moves lossless again once it stops.{" "}
+            <em>Fully lossless</em> sends every tile that changes losslessly,
+            and a slower link gets fewer of them, never coarser ones: what is
+            still in RDP's planar codec, and what moves predicted from its
+            neighbours, as JPEG-LS predicts, before it is compressed. The page
+            decodes them as it does Adaptive's tiles, and they are greyed where
+            those are.
           </p>
           <h3>
             Two outputs <Tag kind="beta">beta</Tag>
           </h3>
           <p>
-            A desktop with exactly two outputs, monitors or headless ones, is listed with <em>All Displays</em> and
-            starts on it: the first stays here, and <strong>Open Display 2 ↗</strong> under the menu's Display button
-            opens the second at <code>/display/2</code> in a new tab of the same browser, with its own pointer and keyboard, as on an <code>rdp</code> target with{" "}
-            <a href="#two-displays">two virtual displays</a>. <code>virtual_displays = 2</code> asks wlshare for two, as
-            it asks a Windows host or a Mac: on sway wlshare has the compositor make a second headless output, and a
-            session started with two and asked for one, the default, keeps one; on another compositor the outputs are
+            A desktop with exactly two outputs, monitors or headless ones, is
+            listed with <em>All Displays</em> and starts on it: the first stays
+            here, and <strong>Open Display 2 ↗</strong> under the menu's Display
+            button opens the second at <code>/display/2</code> in a new tab of
+            the same browser, with its own pointer and keyboard, as on an{" "}
+            <code>rdp</code> target with{" "}
+            <a href="#two-displays">two virtual displays</a>.{" "}
+            <code>virtual_displays = 2</code> asks wlshare for two, as it asks a
+            Windows host or a Mac: on sway wlshare has the compositor make a
+            second headless output, and a session started with two and asked for
+            one, the default, keeps one; on another compositor the outputs are
             what the compositor has.
           </p>
           <h3>Logging in and versions</h3>
           <p>
-            The example uses the account wlshare runs as, checked through PAM over RSA-AES. If wlshare instead uses its{" "}
-            <code>[password]</code> table, keep that password under <code>password_ref</code> and omit{" "}
-            <code>username</code>: RSA-AES then sends the password alone. Since wlshare offers no classic VNC authentication, <code>vnc_password_ref</code> does not apply to it.
+            The example uses the account wlshare runs as, checked through PAM
+            over RSA-AES. If wlshare instead uses its <code>[password]</code>{" "}
+            table, keep that password under <code>password_ref</code> and omit{" "}
+            <code>username</code>: RSA-AES then sends the password alone. Since
+            wlshare offers no classic VNC authentication,{" "}
+            <code>vnc_password_ref</code> does not apply to it.
           </p>
           <p>
-            The gateway and wlshare must speak the same version of wlshare's protocol; <code>wlshare --version</code>{" "}
-            names the one a wlshare speaks. A session against a wlshare of another version fails at connect, naming
-            both, and is fixed by upgrading whichever of the two is older. A wlshare release that changes nothing of the
-            protocol keeps its version.
+            The gateway and wlshare must speak the same version of wlshare's
+            protocol; <code>wlshare --version</code> names the one a wlshare
+            speaks. A session against a wlshare of another version fails at
+            connect, naming both, and is fixed by upgrading whichever of the two
+            is older. A wlshare release that changes nothing of the protocol
+            keeps its version.
           </p>
           <p>
-            See <a href={repo("docs/wlshare-density.md")}>density</a>, <a href={repo("docs/wlshare-outputs.md")}>outputs</a>
-            , <a href={repo("docs/wlshare-audio.md")}>audio</a>, <a href={repo("docs/wlshare-camera.md")}>camera</a> and{" "}
+            See <a href={repo("docs/wlshare-density.md")}>density</a>,{" "}
+            <a href={repo("docs/wlshare-outputs.md")}>outputs</a>,{" "}
+            <a href={repo("docs/wlshare-audio.md")}>audio</a>,{" "}
+            <a href={repo("docs/wlshare-camera.md")}>camera</a> and{" "}
             <a href={repo("docs/wlshare-microphone.md")}>microphone</a>.
           </p>
         </>
@@ -1111,13 +1508,19 @@ host = "192.0.2.13"
 vnc_password_ref = "workstation-vnc"`}</code>
           </pre>
           <p>
-            A plain target takes <code>vnc_password_ref</code> for classic VNC authentication, or <code>username</code>{" "}
-            and <code>password_ref</code> for RSA-AES. For a password-only RSA-AES server, use <code>password_ref</code>{" "}
-            without <code>username</code>. The gateway asks for ZRLE, which every current VNC server has, and reads
-            nothing else but Raw; the older standard encodings, Tight and the other vendor or lossy ones are not listed.
-            The target is shown at its server's own size, at 1x, and carries no sound, camera or microphone. Standard RFB
-            cannot say that its pixels are HiDPI; see{" "}
-            <a href={repo("docs/standard-rfb-hidpi.md")}>HiDPI over standard RFB</a>.
+            A plain target takes <code>vnc_password_ref</code> for classic VNC
+            authentication, or <code>username</code> and{" "}
+            <code>password_ref</code> for RSA-AES. For a password-only RSA-AES
+            server, use <code>password_ref</code> without <code>username</code>.
+            The gateway asks for ZRLE, which every current VNC server has, and
+            reads nothing else but Raw; the older standard encodings, Tight and
+            the other vendor or lossy ones are not listed. The target is shown
+            at its server's own size, at 1x, and carries no sound, camera or
+            microphone. Standard RFB cannot say that its pixels are HiDPI; see{" "}
+            <a href={repo("docs/standard-rfb-hidpi.md")}>
+              HiDPI over standard RFB
+            </a>
+            .
           </p>
         </>
       ),
@@ -1128,16 +1531,22 @@ vnc_password_ref = "workstation-vnc"`}</code>
       body: (
         <>
           <p>
-            <strong>Camera</strong> and <strong>Microphone</strong> are ticks at the picker on an <code>rdp</code> or{" "}
-            <code>wlshare</code> target, which offer the remote this browser's camera and microphone. Both are{" "}
-            <Tag kind="experimental">experimental</Tag>, off until ticked and remembered per target as every choice is. A
-            session started with the camera gives the remote a camera as it connects, and this browser's camera opens
-            only while an application on the remote uses it, so its light is off the rest of the time; the Info card's
-            Camera row says which. The microphone is the same: plugged in as the session connects, and this browser's
-            microphone open only while something on the remote records, as the Info card's Microphone row says. They are
-            for someone who needs one for a while, a call or a recording, and are sent as cheaply as that allows: H.264
-            from the browser passed untranscoded, and mono speech Opus at a low fixed bitrate. An Apple target and a
-            plain <code>vnc</code> target offer neither.
+            <strong>Camera</strong> and <strong>Microphone</strong> are ticks at
+            the picker on an <code>rdp</code> or <code>wlshare</code> target,
+            which offer the remote this browser's camera and microphone. Both
+            are <Tag kind="experimental">experimental</Tag>, off until ticked
+            and remembered per target as every choice is. A session started with
+            the camera gives the remote a camera as it connects, and this
+            browser's camera opens only while an application on the remote uses
+            it, so its light is off the rest of the time; the Info card's Camera
+            row says which. The microphone is the same: plugged in as the
+            session connects, and this browser's microphone open only while
+            something on the remote records, as the Info card's Microphone row
+            says. They are for someone who needs one for a while, a call or a
+            recording, and are sent as cheaply as that allows: H.264 from the
+            browser passed untranscoded, and mono speech Opus at a low fixed
+            bitrate. An Apple target and a plain <code>vnc</code> target offer
+            neither.
           </p>
           <Table
             head={["Target", "Camera", "Microphone"]}
@@ -1145,7 +1554,9 @@ vnc_password_ref = "workstation-vnc"`}</code>
               [
                 <code>rdp</code>,
                 <Mark value="yes">a Windows host that redirects cameras</Mark>,
-                <Mark value="yes">started once something on the host records</Mark>,
+                <Mark value="yes">
+                  started once something on the host records
+                </Mark>,
               ],
               [
                 <>
@@ -1165,14 +1576,20 @@ vnc_password_ref = "workstation-vnc"`}</code>
             ]}
           />
           <p>
-            On RDP the camera needs a Windows host that redirects cameras: a workstation, or a Windows Server carrying
-            the Remote Desktop Session Host role. A Windows host starts the microphone only once something on it records.
+            On RDP the camera needs a Windows host that redirects cameras: a
+            workstation, or a Windows Server carrying the Remote Desktop Session
+            Host role. A Windows host starts the microphone only once something
+            on it records.
           </p>
           <p>
-            On wlshare the camera is a PipeWire camera on the desktop, and a browser there reaches it only through{" "}
-            <code>xdg-desktop-portal</code> with <code>xdg-desktop-portal-gtk</code>, which wlshare's package recommends;
-            Chrome also needs <code>chrome://flags/#enable-webrtc-pipewire-camera</code> turned on. Without them a page
-            that asks for a camera finds none. The microphone needs neither: it is an ordinary PipeWire source.
+            On wlshare the camera is a PipeWire camera on the desktop, and a
+            browser there reaches it only through{" "}
+            <code>xdg-desktop-portal</code> with{" "}
+            <code>xdg-desktop-portal-gtk</code>, which wlshare's package
+            recommends; Chrome also needs{" "}
+            <code>chrome://flags/#enable-webrtc-pipewire-camera</code> turned
+            on. Without them a page that asks for a camera finds none. The
+            microphone needs neither: it is an ordinary PipeWire source.
           </p>
         </>
       ),
@@ -1183,8 +1600,9 @@ vnc_password_ref = "workstation-vnc"`}</code>
       body: (
         <>
           <p>
-            Native installs include a terminal control plane that runs several gateways on one machine, each with its own
-            config and browser origin:
+            Native installs include a terminal control plane that runs several
+            gateways on one machine, each with its own config and browser
+            origin:
           </p>
           <pre>
             <code>zdesk tui</code>
@@ -1196,7 +1614,8 @@ vnc_password_ref = "workstation-vnc"`}</code>
                 title: "Your browser",
                 body: (
                   <p>
-                    The landing page at <code>zdesk.localhost:52380</code>, each instance at{" "}
+                    The landing page at <code>zdesk.localhost:52380</code>, each
+                    instance at{" "}
                     <code>{"<instance>.zdesk.localhost:52380"}</code>
                   </p>
                 ),
@@ -1208,31 +1627,52 @@ vnc_password_ref = "workstation-vnc"`}</code>
                     <code>zdesk tui</code>
                   </>
                 ),
-                body: <p>Owns the port on loopback, logs a browser in with a PIN, and proxies each subdomain</p>,
+                body: (
+                  <p>
+                    Owns the port on loopback, logs a browser in with a PIN, and
+                    proxies each subdomain
+                  </p>
+                ),
               },
               {
                 icon: ICON.gateway,
                 title: "Instances",
-                body: <p>One gateway each, with its own config, started and stopped from the TUI</p>,
+                body: (
+                  <p>
+                    One gateway each, with its own config, started and stopped
+                    from the TUI
+                  </p>
+                ),
               },
             ]}
-            hops={["loopback only", "each its private Unix socket or named pipe"]}
+            hops={[
+              "loopback only",
+              "each its private Unix socket or named pipe",
+            ]}
           />
           <p>
-            It listens on loopback only, on port 52380 unless <code>--port</code> or <code>ZDESK_TUI_PORT</code> says
-            otherwise, and refuses to start on a port something else is serving. Open{" "}
-            <a href="http://zdesk.localhost:52380">http://zdesk.localhost:52380</a>; each running instance is at{" "}
-            <code>{"http://<instance>.zdesk.localhost:52380"}</code>. It answers only those names at its own port.{" "}
-            <code>localhost</code>, <code>127.0.0.1</code> and <code>[::1]</code> at that port are redirected to{" "}
-            <code>zdesk.localhost</code>. Any other host or port is refused, so a tunnel or port forward that arrives
-            under another name or port does not reach the TUI. One that arrives as <code>zdesk.localhost</code> at this
-            port, or rewrites the host to it, does.
+            It listens on loopback only, on port 52380 unless{" "}
+            <code>--port</code> or <code>ZDESK_TUI_PORT</code> says otherwise,
+            and refuses to start on a port something else is serving. Open{" "}
+            <a href="http://zdesk.localhost:52380">
+              http://zdesk.localhost:52380
+            </a>
+            ; each running instance is at{" "}
+            <code>{"http://<instance>.zdesk.localhost:52380"}</code>. It answers
+            only those names at its own port. <code>localhost</code>,{" "}
+            <code>127.0.0.1</code> and <code>[::1]</code> at that port are
+            redirected to <code>zdesk.localhost</code>. Any other host or port
+            is refused, so a tunnel or port forward that arrives under another
+            name or port does not reach the TUI. One that arrives as{" "}
+            <code>zdesk.localhost</code> at this port, or rewrites the host to
+            it, does.
           </p>
           <Still
             name="local-instance"
             caption={
               <>
-                An instance, <code>instance3</code>, open in Chrome at <code>instance3.zdesk.localhost:52380</code>.
+                An instance, <code>instance3</code>, open in Chrome at{" "}
+                <code>instance3.zdesk.localhost:52380</code>.
               </>
             }
           />
@@ -1245,79 +1685,109 @@ vnc_password_ref = "workstation-vnc"`}</code>
               [
                 ["e"],
                 <>
-                  configure it on the TUI's own screens: its targets and their passwords, and the rest of its config,
-                  each value checked as it is entered and each save shown line by line before it is written.{" "}
-                  <kbd>f</kbd> there edits <code>zdesk.toml</code> in <code>$VISUAL</code> or <code>$EDITOR</code>
-                  (<code>vi</code>, or Notepad on Windows). A config that does not parse is shown with its error, and
-                  Enter opens it there; the list marks it <code>invalid</code>. Changes apply when the instance is
+                  configure it on the TUI's own screens: its targets and their
+                  passwords, and the rest of its config, each value checked as
+                  it is entered and each save shown line by line before it is
+                  written. <kbd>f</kbd> there edits <code>zdesk.toml</code> in{" "}
+                  <code>$VISUAL</code> or <code>$EDITOR</code>(<code>vi</code>,
+                  or Notepad on Windows). A config that does not parse is shown
+                  with its error, and Enter opens it there; the list marks it{" "}
+                  <code>invalid</code>. Changes apply when the instance is
                   restarted
                 </>,
               ],
               [["s", "x", "r"], "start, stop, restart it"],
               [["a"], "start every stopped one"],
-              [["m"], "rename a stopped one; it moves to its new name's address"],
+              [
+                ["m"],
+                "rename a stopped one; it moves to its new name's address",
+              ],
               [
                 ["D"],
                 <>
-                  delete a stopped one with everything in its directory, its passwords included, once the word{" "}
-                  <code>delete</code> is typed
+                  delete a stopped one with everything in its directory, its
+                  passwords included, once the word <code>delete</code> is typed
                 </>,
               ],
               [["o"], "open a running one in the browser"],
               [["Enter"], "show its settings"],
-              [["R"], "rescan the instances directory and reload the TUI settings"],
+              [
+                ["R"],
+                "rescan the instances directory and reload the TUI settings",
+              ],
               [
                 ["K", "J"],
                 <>
-                  move it up or down the list, keeping the order in <code>tui.toml</code>
+                  move it up or down the list, keeping the order in{" "}
+                  <code>tui.toml</code>
                 </>,
               ],
               [["d"], "open the instances directory in the file manager"],
               [
                 ["E"],
                 <>
-                  edit the TUI settings, <code>tui.toml</code>, which apply when saved
+                  edit the TUI settings, <code>tui.toml</code>, which apply when
+                  saved
                 </>,
               ],
               [
                 ["L"],
                 "choose the language of the TUI and the pages it serves; a running instance takes it at its next start",
               ],
-              [["P"], "show a new login PIN for the next browser, its time started again"],
-              [["c"], "copy the current login PIN to the clipboard through the terminal (OSC 52, or a tmux buffer)"],
+              [
+                ["P"],
+                "show a new login PIN for the next browser, its time started again",
+              ],
+              [
+                ["c"],
+                "copy the current login PIN to the clipboard through the terminal (OSC 52, or a tmux buffer)",
+              ],
               [["?"], "list every key"],
               [["q", "Esc"], "stop every instance and quit"],
             ]}
           />
           <h3>Instances and their passwords</h3>
-          <p>Each immediate subdirectory of the instances root is one instance:</p>
+          <p>
+            Each immediate subdirectory of the instances root is one instance:
+          </p>
           <Table
             head={["Platform", "Instances root"]}
             rows={[
               [
                 "Linux",
                 <>
-                  <code>~/.local/share/zdesk/instances</code> (or <code>$XDG_DATA_HOME/zdesk/instances</code>)
+                  <code>~/.local/share/zdesk/instances</code> (or{" "}
+                  <code>$XDG_DATA_HOME/zdesk/instances</code>)
                 </>,
               ],
-              ["macOS", <code>~/Library/Application Support/zdesk/instances</code>],
+              [
+                "macOS",
+                <code>~/Library/Application Support/zdesk/instances</code>,
+              ],
               ["Windows", <code>%LOCALAPPDATA%\zdesk\instances</code>],
             ]}
           />
           <p>
-            <code>--instances-dir</code> chooses another. The root is private to your account, because the configs hold
-            credentials. An instance's config has the same <code>[branding]</code> and <code>[[targets]]</code> as a
-            gateway's and no <code>[server]</code> block: the TUI owns the port and proxies each subdomain to that
-            instance's private Unix socket or named pipe. One TUI uses a root at a time; a second one given the same root
-            refuses to start. Keep the root on a local disk, not on NFS or another network share: an instance keeps its
-            meter in SQLite and relies on file locks, and neither works reliably there.
+            <code>--instances-dir</code> chooses another. The root is private to
+            your account, because the configs hold credentials. An instance's
+            config has the same <code>[branding]</code> and{" "}
+            <code>[[targets]]</code> as a gateway's and no <code>[server]</code>{" "}
+            block: the TUI owns the port and proxies each subdomain to that
+            instance's private Unix socket or named pipe. One TUI uses a root at
+            a time; a second one given the same root refuses to start. Keep the
+            root on a local disk, not on NFS or another network share: an
+            instance keeps its meter in SQLite and relies on file locks, and
+            neither works reliably there.
           </p>
           <p>
-            The TUI's own settings are <code>tui.toml</code> in the instances root. Its <code>language</code> is the
-            TUI's and every page it serves (see <a href="#language">Language</a>): where it names none, as on the first
-            start, the TUI asks for one before its list, and <kbd>L</kbd> changes it. Its <code>order</code> lists
-            instances by name: the TUI and the landing page show those first, in that order, and the rest by name after
-            them. <kbd>K</kbd> and <kbd>J</kbd> write it as they move an instance, and <kbd>L</kbd> the language, so the
+            The TUI's own settings are <code>tui.toml</code> in the instances
+            root. Its <code>language</code> is the TUI's and every page it
+            serves (see <a href="#language">Language</a>): where it names none,
+            as on the first start, the TUI asks for one before its list, and{" "}
+            <kbd>L</kbd> changes it. Its <code>order</code> lists instances by
+            name: the TUI and the landing page show those first, in that order,
+            and the rest by name after them. <kbd>K</kbd> and <kbd>J</kbd> write
+            it as they move an instance, and <kbd>L</kbd> the language, so the
             file rarely needs editing by hand.
           </p>
           <pre>
@@ -1325,12 +1795,15 @@ vnc_password_ref = "workstation-vnc"`}</code>
 order = ["work", "home"]`}</code>
           </pre>
           <p>
-            A config that names encrypted passwords needs the master password to start (see{" "}
-            <a href="#target-passwords">Target passwords</a>). The TUI takes it from the keychain, generating one there
-            the first time, then hands each worker only the key to its own config. An instance config copied from
-            another account's keychain does not open under this one: remove its <code>[master]</code>, empty each
-            value under <code>[passwords]</code> (<code>name = ""</code>) so the names its targets refer to are still
-            there, and set each password again from its target's password ref row (<kbd>e</kbd>). The first one saved
+            A config that names encrypted passwords needs the master password to
+            start (see <a href="#target-passwords">Target passwords</a>). The
+            TUI takes it from the keychain, generating one there the first time,
+            then hands each worker only the key to its own config. An instance
+            config copied from another account's keychain does not open under
+            this one: remove its <code>[master]</code>, empty each value under{" "}
+            <code>[passwords]</code> (<code>name = ""</code>) so the names its
+            targets refer to are still there, and set each password again from
+            its target's password ref row (<kbd>e</kbd>). The first one saved
             writes a new <code>[master]</code>.
           </p>
           <h3>Logging in with a PIN</h3>
@@ -1341,15 +1814,21 @@ order = ["work", "home"]`}</code>
                 title: "A PIN is shown",
                 body: (
                   <p>
-                    Six digits, <code>123-456</code>, in the access panel above the instance list, with the clock time it
-                    expires, ten minutes on
+                    Six digits, <code>123-456</code>, in the access panel above
+                    the instance list, with the clock time it expires, ten
+                    minutes on
                   </p>
                 ),
               },
               {
                 icon: ICON.browser,
                 title: "One browser logs in",
-                body: <p>That login reaches the landing page and every instance, until the TUI quits</p>,
+                body: (
+                  <p>
+                    That login reaches the landing page and every instance,
+                    until the TUI quits
+                  </p>
+                ),
               },
               {
                 icon: ICON.key,
@@ -1358,51 +1837,80 @@ order = ["work", "home"]`}</code>
                     <kbd>P</kbd> for the next browser
                   </>
                 ),
-                body: <p>A used, expired or withdrawn PIN no longer works; a new one starts its time again</p>,
+                body: (
+                  <p>
+                    A used, expired or withdrawn PIN no longer works; a new one
+                    starts its time again
+                  </p>
+                ),
               },
             ]}
-            hops={["entered once, with or without its dash", "the panel shows the login in place of the PIN"]}
+            hops={[
+              "entered once, with or without its dash",
+              "the panel shows the login in place of the PIN",
+            ]}
           />
           <p>
-            A browser logs in with a PIN. The TUI's access panel, above the instance list, shows a six-digit PIN and the
-            clock time it expires, ten minutes after it is generated. The PIN is printed as <code>123-456</code> in a
-            colour of its own, one word for a double-click, and <kbd>c</kbd> sends it in that form to the clipboard
-            through the terminal (OSC 52), which reaches your own clipboard over SSH. Inside tmux it goes into a tmux
-            buffer, which tmux passes on to the terminal's clipboard under its default <code>set-clipboard</code>{" "}
-            setting. No terminal confirms the write, and Apple's Terminal.app drops it, so if a paste does not give the
-            PIN, select it instead. The PIN field takes the PIN with or without its dash. The PIN is entered once, on
-            whichever page the browser opened, the landing page or an instance, and the browser stays there. That one
-            login reaches the landing page and every instance. A PIN page left open in another tab offers to continue
-            instead once you switch back to it.
+            A browser logs in with a PIN. The TUI's access panel, above the
+            instance list, shows a six-digit PIN and the clock time it expires,
+            ten minutes after it is generated. The PIN is printed as{" "}
+            <code>123-456</code> in a colour of its own, one word for a
+            double-click, and <kbd>c</kbd> sends it in that form to the
+            clipboard through the terminal (OSC 52), which reaches your own
+            clipboard over SSH. Inside tmux it goes into a tmux buffer, which
+            tmux passes on to the terminal's clipboard under its default{" "}
+            <code>set-clipboard</code> setting. No terminal confirms the write,
+            and Apple's Terminal.app drops it, so if a paste does not give the
+            PIN, select it instead. The PIN field takes the PIN with or without
+            its dash. The PIN is entered once, on whichever page the browser
+            opened, the landing page or an instance, and the browser stays
+            there. That one login reaches the landing page and every instance. A
+            PIN page left open in another tab offers to continue instead once
+            you switch back to it.
           </p>
           <p>
-            The PIN is one-time: it admits one new browser. Once it has, the access panel shows that a browser logged in
-            and when, in place of the PIN, and the PIN no longer works. <kbd>P</kbd> shows a new PIN for the next browser
-            and starts its time again. After five wrong entries the PIN is withdrawn, and every entry is refused until{" "}
-            <kbd>P</kbd> shows a new one. The PIN form says which it was: used, expired or withdrawn. The PIN guards only
-            new logins. A browser that has logged in stays logged in when the PIN is used, expires or is replaced, and
-            when its instances restart. Only quitting the TUI logs it out.
+            The PIN is one-time: it admits one new browser. Once it has, the
+            access panel shows that a browser logged in and when, in place of
+            the PIN, and the PIN no longer works. <kbd>P</kbd> shows a new PIN
+            for the next browser and starts its time again. After five wrong
+            entries the PIN is withdrawn, and every entry is refused until{" "}
+            <kbd>P</kbd> shows a new one. The PIN form says which it was: used,
+            expired or withdrawn. The PIN guards only new logins. A browser that
+            has logged in stays logged in when the PIN is used, expires or is
+            replaced, and when its instances restart. Only quitting the TUI logs
+            it out.
           </p>
           <p className="warning">
-            The PIN keeps out anyone who cannot see the TUI's terminal, with one gap. A cookie ignores the port, so
-            another account on the machine that serves a page at <code>zdesk.localhost</code>, or a name under it, on
-            another port, and gets you to open a link to it, can take a logged-in browser's login.{" "}
+            The PIN keeps out anyone who cannot see the TUI's terminal, with one
+            gap. A cookie ignores the port, so another account on the machine
+            that serves a page at <code>zdesk.localhost</code>, or a name under
+            it, on another port, and gets you to open a link to it, can take a
+            logged-in browser's login.{" "}
             <strong>
-              Do not run <code>zdesk tui</code> on a machine shared with users who must not reach those desktops.
+              Do not run <code>zdesk tui</code> on a machine shared with users
+              who must not reach those desktops.
             </strong>
           </p>
           <p>
-            The private files and worker endpoints keep credentials from other local users. A browser never holds a
-            worker's token: the TUI presents it for a logged-in browser. A browser gets in to a gateway one of two ways:
-            this PIN, or a served gateway's username and password.
+            The private files and worker endpoints keep credentials from other
+            local users. A browser never holds a worker's token: the TUI
+            presents it for a logged-in browser. A browser gets in to a gateway
+            one of two ways: this PIN, or a served gateway's username and
+            password.
           </p>
           <p>
             See{" "}
-            <a href={repo("docs/architecture.md#local-multi-instance-control-plane")}>
+            <a
+              href={repo(
+                "docs/architecture.md#local-multi-instance-control-plane",
+              )}
+            >
               Local multi-instance control plane
             </a>
-            . For installing zDesk, see the <a href={`${pagePath("en", "home")}#quick-start`}>quick start</a> or{" "}
-            <a href={repo("docs/install.md")}>Installing zDesk</a> in the <a href={REPO}>repository</a>.
+            . For installing zDesk, see the{" "}
+            <a href={`${pagePath("en", "home")}#quick-start`}>quick start</a> or{" "}
+            <a href={repo("docs/install.md")}>Installing zDesk</a> in the{" "}
+            <a href={REPO}>repository</a>.
           </p>
         </>
       ),

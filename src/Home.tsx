@@ -3,7 +3,13 @@ import Flow from "./Flow";
 import InstallTabs from "./InstallTabs";
 import Shell from "./Shell";
 import GuideLink from "./GuideLink";
-import { HERO_VIDEO, content, pagePath, type FeatureIcon, type Locale } from "./content";
+import {
+  HERO_VIDEO,
+  content,
+  pagePath,
+  type FeatureIcon,
+  type Locale,
+} from "./content";
 
 // Strokes on a 24-unit grid, drawn in the accent colour.
 const ICONS: Record<FeatureIcon, React.ReactNode> = {
@@ -20,7 +26,9 @@ const ICONS: Record<FeatureIcon, React.ReactNode> = {
       <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
     </>
   ),
-  sharp: <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />,
+  sharp: (
+    <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+  ),
   play: (
     <>
       <circle cx="12" cy="12" r="10" />
@@ -50,7 +58,8 @@ export default function Home({ locale }: { locale: Locale }) {
   // starts. A mouse gets them on hover once the page loads, and a touch screen when it is tapped.
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    if (video.current && matchMedia("(hover: hover)").matches) video.current.controls = true;
+    if (video.current && matchMedia("(hover: hover)").matches)
+      video.current.controls = true;
   }, []);
   return (
     <Shell
@@ -69,7 +78,13 @@ export default function Home({ locale }: { locale: Locale }) {
         <div className="hero-inner">
           <div className="hero-text">
             <h1>
-              <img className="logo" src="/logo.svg" alt="" width="48" height="48" />
+              <img
+                className="logo"
+                src="/logo.svg"
+                alt=""
+                width="48"
+                height="48"
+              />
               zDesk
             </h1>
             <p className="tagline">{c.tagline}</p>
@@ -85,7 +100,11 @@ export default function Home({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <a className="external" href={c.source.href}>
-                  <svg className="github" viewBox="0 0 16 16" aria-hidden="true">
+                  <svg
+                    className="github"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                  >
                     <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
                   </svg>
                   {c.source.label}
@@ -96,7 +115,10 @@ export default function Home({ locale }: { locale: Locale }) {
               </li>
             </ul>
             <p className="rolling">{c.rolling}</p>
-            <GuideLink href={pagePath(locale, "zdesk-guide")} label={c.readGuide} />
+            <GuideLink
+              href={pagePath(locale, "zdesk-guide")}
+              label={c.readGuide}
+            />
           </div>
           <figure className="hero-video">
             <video
@@ -135,11 +157,18 @@ export default function Home({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <h2 className="section" id="how-it-works">{c.howHeading}</h2>
+        <h2 className="section" id="how-it-works">
+          {c.howHeading}
+        </h2>
         <p>{c.how}</p>
-        <Flow stages={c.flow.map((stage, i) => ({ ...stage, icon: FLOW_ICONS[i] }))} hops={c.hops} />
+        <Flow
+          stages={c.flow.map((stage, i) => ({ ...stage, icon: FLOW_ICONS[i] }))}
+          hops={c.hops}
+        />
 
-        <h2 className="section" id="quick-start">{c.quickStartHeading}</h2>
+        <h2 className="section" id="quick-start">
+          {c.quickStartHeading}
+        </h2>
         <p className="warning">{c.noCompat}</p>
         <p>{c.quickStart}</p>
         <InstallTabs notes={c.installNotes} serve={c.serve} tui={c.tui} />

@@ -26,7 +26,8 @@ function titleAndDescription(locale: Locale, page: Page): [string, string] {
 // Each page names itself as canonical and lists its every locale as an alternate.
 export function pageMeta(locale: Locale, page: Page) {
   const [own, description] = titleAndDescription(locale, page);
-  const title = page === "home" ? `${SITE_NAME} · ${own}` : `${own} · ${SITE_NAME}`;
+  const title =
+    page === "home" ? `${SITE_NAME} · ${own}` : `${own} · ${SITE_NAME}`;
   const self = `${SITE_URL}${pagePath(locale, page)}`;
   return [
     { title },
@@ -37,6 +38,11 @@ export function pageMeta(locale: Locale, page: Page) {
     { property: "og:description", content: description },
     { property: "og:url", content: self },
     { tagName: "link", rel: "canonical", href: self },
-    ...locales.map((l) => ({ tagName: "link", rel: "alternate", hrefLang: l.id, href: `${SITE_URL}${pagePath(l.id, page)}` })),
+    ...locales.map((l) => ({
+      tagName: "link",
+      rel: "alternate",
+      hrefLang: l.id,
+      href: `${SITE_URL}${pagePath(l.id, page)}`,
+    })),
   ];
 }

@@ -4,7 +4,10 @@ import { guideText } from "./guides/text";
 
 const GUIDES: Guide[] = ["zdesk", "wlshare"];
 // Each guide beside the logo of what it covers.
-const LOGOS: Record<Guide, string> = { zdesk: "/logo.svg", wlshare: "/wlshare-logo.svg" };
+const LOGOS: Record<Guide, string> = {
+  zdesk: "/logo.svg",
+  wlshare: "/wlshare-logo.svg",
+};
 
 // The guides' index: each guide with what it says, its sections linked.
 export default function Guides({ locale }: { locale: Locale }) {
@@ -25,7 +28,13 @@ export default function Guides({ locale }: { locale: Locale }) {
               <section className="guide-card" key={guide} id={guide}>
                 <h2>
                   <a href={href}>
-                    <img className="logo" src={LOGOS[guide]} alt="" width="40" height="40" />
+                    <img
+                      className="logo"
+                      src={LOGOS[guide]}
+                      alt=""
+                      width="40"
+                      height="40"
+                    />
                     {c.guides[guide].title}
                   </a>
                 </h2>

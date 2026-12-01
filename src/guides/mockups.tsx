@@ -107,13 +107,23 @@ const PICKERS = {
     meta: "RDP · 192.0.2.10:3389",
     rows: [
       { stated: w.size, label: w.windowSize },
-      { checkbox: { label: w.sound, checked: true, under: [{ label: "Opus" }, { label: "FLAC", checked: true }] } },
+      {
+        checkbox: {
+          label: w.sound,
+          checked: true,
+          under: [{ label: "Opus" }, { label: "FLAC", checked: true }],
+        },
+      },
       { checkbox: { label: w.camera } },
       { checkbox: { label: w.microphone } },
       { stated: w.passthrough, label: w.alwaysPassed },
       {
         heading: w.graphics,
-        radios: [{ label: w.highQuality, checked: true }, { label: w.fullScreen }, { label: w.region }],
+        radios: [
+          { label: w.highQuality, checked: true },
+          { label: w.fullScreen },
+          { label: w.region },
+        ],
       },
     ],
   }),
@@ -124,7 +134,13 @@ const PICKERS = {
     meta: "VNC · wlshare · 192.0.2.12:5900",
     rows: [
       { stated: w.size, label: w.windowSize },
-      { checkbox: { label: w.sound, checked: true, under: [{ label: "Opus", checked: true }, { label: "FLAC" }] } },
+      {
+        checkbox: {
+          label: w.sound,
+          checked: true,
+          under: [{ label: "Opus", checked: true }, { label: "FLAC" }],
+        },
+      },
       { checkbox: { label: w.camera } },
       { checkbox: { label: w.microphone } },
       {
@@ -133,7 +149,11 @@ const PICKERS = {
           {
             label: w.adaptive,
             checked: true,
-            under: [{ label: w.video, checked: true }, { label: w.vp9 }, { label: w.tiles }],
+            under: [
+              { label: w.video, checked: true },
+              { label: w.vp9 },
+              { label: w.tiles },
+            ],
           },
           { label: w.lossless },
         ],
@@ -149,18 +169,34 @@ const info = (
   </span>
 );
 
-function PickerChoice({ choice, role }: { choice: Choice; role: "radio" | "checkbox" }) {
+function PickerChoice({
+  choice,
+  role,
+}: {
+  choice: Choice;
+  role: "radio" | "checkbox";
+}) {
   return (
     <>
       <div className="pm-row">
-        <span className="pm-option" role={role} aria-checked={choice.checked ?? false} aria-readonly="true">
+        <span
+          className="pm-option"
+          role={role}
+          aria-checked={choice.checked ?? false}
+          aria-readonly="true"
+        >
           <span className={`pm-mark pm-${role}`} aria-hidden="true" />
           {choice.label}
         </span>
         {info}
       </div>
       {choice.checked && choice.under && (
-        <div className="pm-under" role="radiogroup" aria-label={choice.label} aria-readonly="true">
+        <div
+          className="pm-under"
+          role="radiogroup"
+          aria-label={choice.label}
+          aria-readonly="true"
+        >
           {choice.under.map((c) => (
             <PickerChoice key={c.label} choice={c} role="radio" />
           ))}
@@ -196,7 +232,13 @@ function Picker({ screen, words }: { screen: PickerScreen; words: Words }) {
                 </div>
               </div>
             ) : "heading" in row ? (
-              <div key={i} className="pm-group" role="radiogroup" aria-label={row.heading} aria-readonly="true">
+              <div
+                key={i}
+                className="pm-group"
+                role="radiogroup"
+                aria-label={row.heading}
+                aria-readonly="true"
+              >
                 <span className="pm-heading" aria-hidden="true">
                   {row.heading}
                 </span>
@@ -217,7 +259,17 @@ function Picker({ screen, words }: { screen: PickerScreen; words: Words }) {
 
 // A TigerVNC dialog on the desktop it opened over: its title bar, the question mark it asks with, and
 // its buttons, the default one marked by the Return key's arrow.
-function VncDialog({ title, banner, children, buttons }: { title: string; banner?: string; children: ReactNode; buttons: string[] }) {
+function VncDialog({
+  title,
+  banner,
+  children,
+  buttons,
+}: {
+  title: string;
+  banner?: string;
+  children: ReactNode;
+  buttons: string[];
+}) {
   return (
     <div className="mockup vnc-mock">
       <div className="vd-window">
@@ -244,7 +296,10 @@ function VncDialog({ title, banner, children, buttons }: { title: string; banner
         </div>
         <div className="vd-buttons">
           {buttons.map((b, i) => (
-            <span key={b} className={i === buttons.length - 1 ? "vd-default" : undefined}>
+            <span
+              key={b}
+              className={i === buttons.length - 1 ? "vd-default" : undefined}
+            >
               {b}
             </span>
           ))}
@@ -255,17 +310,28 @@ function VncDialog({ title, banner, children, buttons }: { title: string; banner
 }
 
 const SCREENS = {
-  "rdp-picker": (locale: Locale) => <Picker screen={PICKERS.rdp(WORDS[locale])} words={WORDS[locale]} />,
-  "wlshare-picker": (locale: Locale) => <Picker screen={PICKERS.wlshare(WORDS[locale])} words={WORDS[locale]} />,
+  "rdp-picker": (locale: Locale) => (
+    <Picker screen={PICKERS.rdp(WORDS[locale])} words={WORDS[locale]} />
+  ),
+  "wlshare-picker": (locale: Locale) => (
+    <Picker screen={PICKERS.wlshare(WORDS[locale])} words={WORDS[locale]} />
+  ),
   "tigervnc-fingerprint": () => (
     <VncDialog title="Server key fingerprint" buttons={["No", "Yes"]}>
       <p>The server has provided the following identifying information:</p>
       <p>Fingerprint: 50-1f-15-d4-42-69-8f-70</p>
-      <p>Please verify that the information is correct and press "Yes". Otherwise press "No"</p>
+      <p>
+        Please verify that the information is correct and press "Yes". Otherwise
+        press "No"
+      </p>
     </VncDialog>
   ),
   "tigervnc-login": () => (
-    <VncDialog title="VNC authentication" banner="This connection is secure" buttons={["Cancel", "OK"]}>
+    <VncDialog
+      title="VNC authentication"
+      banner="This connection is secure"
+      buttons={["Cancel", "OK"]}
+    >
       <span className="vd-label">Username:</span>
       <span className="vd-field">me</span>
       <span className="vd-label">Password:</span>
@@ -273,7 +339,12 @@ const SCREENS = {
         <span aria-hidden="true">•••••••••••••</span>
         <span className="mockup-hidden">13 characters, hidden</span>
       </span>
-      <span className="vd-check" role="checkbox" aria-checked="false" aria-readonly="true">
+      <span
+        className="vd-check"
+        role="checkbox"
+        aria-checked="false"
+        aria-readonly="true"
+      >
         <span className="vd-box" aria-hidden="true" />
         Keep password for reconnect
       </span>
@@ -283,7 +354,15 @@ const SCREENS = {
 
 export type MockupName = keyof typeof SCREENS;
 
-export function Mockup({ name, locale, caption }: { name: MockupName; locale: Locale; caption: ReactNode }) {
+export function Mockup({
+  name,
+  locale,
+  caption,
+}: {
+  name: MockupName;
+  locale: Locale;
+  caption: ReactNode;
+}) {
   return (
     <figure className="still">
       {SCREENS[name](locale)}
@@ -298,12 +377,20 @@ export function MockupPair({
   items,
 }: {
   locale: Locale;
-  items: [{ name: MockupName; caption: ReactNode }, { name: MockupName; caption: ReactNode }];
+  items: [
+    { name: MockupName; caption: ReactNode },
+    { name: MockupName; caption: ReactNode },
+  ];
 }) {
   return (
     <div className="still-pair">
       {items.map((item) => (
-        <Mockup key={item.name} name={item.name} locale={locale} caption={item.caption} />
+        <Mockup
+          key={item.name}
+          name={item.name}
+          locale={locale}
+          caption={item.caption}
+        />
       ))}
     </div>
   );

@@ -1,5 +1,11 @@
 // A hero's way into its guide, as a link under the buttons rather than one of them.
-export default function GuideLink({ href, label }: { href: string; label: string }) {
+export default function GuideLink({
+  href,
+  label,
+}: {
+  href: string;
+  label: string;
+}) {
   return (
     <p className="guide-link">
       <a href={href}>
