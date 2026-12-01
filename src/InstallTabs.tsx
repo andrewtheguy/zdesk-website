@@ -7,7 +7,7 @@ export default function InstallTabs({
   tui,
 }: {
   notes: Record<Platform, ReactNode>;
-  serve: { heading: ReactNode; intro: ReactNode; edit: ReactNode; secrets: ReactNode; example: ReactNode; steps: ReactNode };
+  serve: { heading: ReactNode; intro: ReactNode; edit: ReactNode; master: ReactNode; secrets: ReactNode; example: ReactNode; steps: ReactNode };
   tui: { heading: ReactNode; intro: ReactNode; desktop: ReactNode; steps: ReactNode };
 }) {
   const [selected, setSelected] = useState<Platform>(installs[0].id);
@@ -66,7 +66,11 @@ export default function InstallTabs({
               </pre>
               <p className="install-note">{serve.edit}</p>
               <pre>
-                <code>{"zdesk password master create\nzdesk password hash\nzdesk password encrypt"}</code>
+                <code>zdesk password master create</code>
+              </pre>
+              <p className="install-note">{serve.master}</p>
+              <pre>
+                <code>{"zdesk password hash\nzdesk password encrypt"}</code>
               </pre>
               <p className="install-note">{serve.secrets}</p>
               <pre>

@@ -51,13 +51,13 @@ const guide: GuideText = {
           <p>
             代理也可以把网关放在某个网站的路径下提供，例如 <code>https://example.com/zdesk/</code>，而不必给它单独的源：设置{" "}
             <code>[server].base_path = "/zdesk"</code>，并按完整路径段、区分大小写地原样转发该路径（在 Caddy 中用{" "}
-            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 配合 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。网关随后只在该路径下响应。
+            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 配合 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。网关随后只在该路径下响应，因此本指南给出的每个路径（如 <code>/display/2</code>）都在它之下：<code>/zdesk/display/2</code>。
           </p>
           <p>
             路径不是安全边界：同一个源上提供的其他任何内容都可以带着你的登录调用网关。只和你像信任网关一样信任的网站共用一个源，否则请给网关单独的源。
           </p>
           <p>
-            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。没有它时，客户端仍然可以启动，网关的图块、标准模式 Mac 的 Adaptive 画面、wlshare 的渐进式图块以及不含 H.264 的 RDP 管道在任何浏览器中都能工作。
+            <strong>WebCodecs</strong>，用于远程以视频形式发送的画面：<code>VideoDecoder</code> 用于 wlshare 的 H.264 或 VP9、高性能模式 Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。页面的合成器则需要 WebGL 2 和跨源隔离的页面（见 <a href="#windows">Windows</a>），它合成 <em>High quality</em> 或 <em>H.264 region</em> 下的 RDP 管道，以及 wlshare 的 <em>Tiles</em> 和 <em>Fully lossless</em>。两者都没有时，客户端仍然可以启动，网关的图块和标准模式 Mac 的 Adaptive 画面在任何浏览器中都能工作。浏览器的解码器拒绝 Mac 的 HEVC 时，如果网关提供可选的软件解码器，且浏览器支持 WebCodecs、WebAssembly SIMD、支持 Display P3 的 WebGL 2 和跨源隔离，页面可以自己解码它。
           </p>
           <Groups
             groups={[
@@ -67,11 +67,15 @@ const guide: GuideText = {
                     需要 <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare 的 H.264 或 VP9", "高性能模式 Mac 的 HEVC 或 H.264", "RDP 主机的 H.264"],
+                items: ["wlshare 的 H.264 或 VP9", "高性能模式 Mac 的 H.264，以及页面不自行解码时的 HEVC", "RDP 主机的 H.264"],
+              },
+              {
+                title: "需要 WebGL 2 和跨源隔离",
+                items: ["High quality 或 H.264 region 下的 RDP 管道", "wlshare 的 Tiles 和 Fully lossless"],
               },
               {
                 title: "在任何浏览器中都能工作",
-                items: ["网关的图块", "标准模式 Mac 的 Adaptive 画面", "wlshare 的渐进式图块", "不含 H.264 的 RDP 管道"],
+                items: ["网关的图块", "标准模式 Mac 的 Adaptive 画面"],
               },
               {
                 title: (
@@ -79,12 +83,12 @@ const guide: GuideText = {
                     需要 <code>AudioDecoder</code>
                   </>
                 ),
-                items: ["Opus", "Mac 的 AAC-ELD", "FLAC，Safari 的解码器无法解码"],
+                items: ["Opus", "Mac 的 AAC-ELD", "FLAC，Safari 的解码器截至 27.2 无法解码"],
               },
             ]}
           />
           <p>
-            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时，选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
+            页面会事先询问浏览器的解码器能否解码 Mac 的 HEVC 和 RDP 主机的 H.264：解码器拒绝时（HEVC 则是页面也无法自己解码时），选择器将其置灰并说明原因。它也会询问 wlshare 的 H.264，即 wlshare 编码所用的 High profile：解码器拒绝它时，<code>wlshare</code> 目标的 <em>Video</em> 和 <em>Settles to lossless</em> 会被置灰；页面能够合成时，仍可使用它的图块，由页面自己解码。它还会询问 wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em> 会被置灰，Safari 的解码器就是如此。Mac 的 H.264 不事先询问：它提供给所有具备 <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code> 时置灰，解码器不接受它时会在会话中通过解码器的错误说明。<code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 无法解码 FLAC，可以播放 Opus 和 Mac 的声音。
           </p>
 
           <h3>在桌面、手机或平板上</h3>
@@ -160,7 +164,7 @@ const guide: GuideText = {
                 <>
                   <code>vnc</code>，<code>wlshare</code>
                 </>,
-                <Mark value="yes">是</Mark>,
+                <Mark value="yes">仅无头输出</Mark>,
                 "关、Opus 或 FLAC",
                 "自适应：其视频，H.264 或 VP9（alpha），或其图块（alpha）；或无损：逐渐无损或完全无损（实验性），始终直通",
                 <Mark value="none" />,
@@ -201,21 +205,21 @@ const guide: GuideText = {
             尺寸（Size）
           </Part>
           <p>
-            桌面要么保持一个尺寸，即目标的 <code>size = "1920x1080"</code>，未设置时为 1440×900；要么跟随窗口：要求远程按窗口的尺寸和浏览器的像素密度渲染，而不是在客户端缩放。保持的尺寸同样跟随浏览器的密度。手机只提供保持尺寸的方式。普通 <code>vnc</code> 目标以及使用 Mac 物理显示器的 <code>ard</code> 按远程自身的尺寸显示，不接受 <code>size</code>。
+            桌面要么保持一个尺寸，即目标的 <code>size = "1920x1080"</code>，未设置时为 1440×900；要么跟随窗口：要求远程按窗口的尺寸和浏览器的像素密度渲染，而不是在客户端缩放。保持的尺寸同样跟随浏览器的密度。手机只提供保持尺寸的方式。普通 <code>vnc</code> 目标以及使用 Mac 物理显示器的 <code>ard</code> 按远程自身的尺寸显示，不接受 <code>size</code>。wlshare 上的显示器保持其自身的模式：只有无头输出会跟随窗口。
           </p>
 
           <Part id="sound" icon="sound">
             声音（Sound）
           </Part>
           <p>
-            Opus，或无损的 FLAC。不带声音启动的会话不向远程请求声音，因此主机会继续在原来的地方播放。会话中的 Mute 和 Unmute 只改变本浏览器是否收听。手机、平板和 Safari 以静音启动。没有 <code>AudioDecoder</code> 的浏览器会把 Sound 置灰；Safari 的 <code>AudioDecoder</code> 无法解码 FLAC，会把 FLAC 置灰，因此在那里勾选 Sound 即使用 Opus。在高性能模式 Mac 上，这类浏览器中菜单的 Audio 按钮显示 <em>Audio not supported</em>，无法解码 Mac 的 AAC-ELD 的浏览器中则显示 <em>AAC-ELD not supported</em>。
+            Opus，或无损的 FLAC。不带声音启动的会话不向远程请求声音，因此主机会继续在原来的地方播放。会话中的 Mute 和 Unmute 只改变本浏览器是否收听。手机、平板和 Safari 以静音启动。没有 <code>AudioDecoder</code> 的浏览器会把 Sound 置灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版无法解码 FLAC：页面会事先试解一段 FLAC 样本，解码失败时将 FLAC 置灰并说明原因，因此在那里勾选 Sound 即使用 Opus。在高性能模式 Mac 上，没有 <code>AudioDecoder</code> 的浏览器中菜单的 Audio 按钮显示 <em>Audio not supported</em>，无法解码 Mac 的 AAC-ELD 的浏览器中则显示 <em>AAC-ELD not supported</em>。
           </p>
 
           <Part id="passthrough" icon="picture">
             直通（Passthrough）
           </Part>
           <p>
-            把远程自己的流原样发送给浏览器，而不是由网关编码成图块。高性能模式 Mac 的画面始终直通，可以选择的是哪一路流：其 HEVC，浏览器无法接收时置灰；或其 H.264（beta），它提供给所有具备 <code>VideoDecoder</code> 的浏览器，页面中不需要 HEVC 解码器。在启用管道的 <code>rdp</code> 目标上，这不是一个选项：选择器会说明它始终直通，没有可勾选的框，无法合成管道的浏览器不能启动该目标。直通的 RDP 管道会跟随浏览器的链路：浏览器跟不上时，Windows 主机会绘制更少的帧，选择任一种 H.264 方式时还会更粗糙。Mac 直通的流则不会：Mac 按自己的速率发送，画面静止时很少，运动时很多。
+            把远程自己的流原样发送给浏览器，而不是由网关编码成图块。高性能模式 Mac 的画面始终直通，可以选择的是哪一路流：其 HEVC，浏览器无法接收时置灰；或其 H.264（beta），它提供给所有具备 <code>VideoDecoder</code> 的浏览器，页面中不需要 HEVC 解码器。在启用管道的 <code>rdp</code> 目标上，这不是一个选项：选择器会说明它始终直通，没有可勾选的框。无法合成管道的浏览器如果能解码主机的 H.264，就以 <em>H.264 full screen</em> 启动该目标，否则不能启动。直通的 RDP 管道会跟随浏览器的链路：浏览器跟不上时，Windows 主机会绘制更少的帧，选择任一种 H.264 方式时还会更粗糙。Mac 直通的流则不会：Mac 按自己的速率发送，画面静止时很少，运动时很多。
           </p>
           <p>
             在 <code>ard</code> 目标上，Picture 组为 <em>Apple's Adaptive (beta), passed through</em>（默认）或 <em>Gateway adaptive, settles to lossless</em>。
@@ -265,7 +269,7 @@ const guide: GuideText = {
             图形（Graphics）
           </Part>
           <p>
-            RDP 主机如何绘制其管道，三选一。在 <code>VideoDecoder</code> 无法解码主机 H.264 的浏览器中，两种 H.264 方式会被置灰。在手机或平板上，请选择 <em>H.264 full screen</em>。要让主机无损绘制，见<a href="#a-lossless-picture">无损画面</a>。
+            RDP 主机如何绘制其管道，三选一。在 <code>VideoDecoder</code> 无法解码主机 H.264 的浏览器中，两种 H.264 方式会被置灰；在页面无法合成的浏览器中，由页面合成的 <em>High quality</em> 和 <em>H.264 region</em> 会被置灰。在手机或平板上，请选择 <em>H.264 full screen</em>。要让主机无损绘制，见<a href="#a-lossless-picture">无损画面</a>。
           </p>
           <Compare
             items={[
@@ -366,11 +370,17 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>这两个表由命令输出供你粘贴，从不手动输入：</p>
+          <p>这两个表由命令输出供你粘贴，从不手动输入。新的主密码文件由这个命令写入：</p>
           <pre>
-            <code>{`zdesk password master create -c zdesk.toml   # 一次：写入主密码文件，输出 [master]
-zdesk password master show -c zdesk.toml     # 之后每个配置：输出该主密码下的 [master]
-zdesk password encrypt -c zdesk.toml         # 输出 [passwords] 的一个值
+            <code>{`zdesk password master create -c zdesk.toml   # 输出 [master]`}</code>
+          </pre>
+          <p>或者，已有主密码文件下的其他配置：</p>
+          <pre>
+            <code>{`zdesk password master show -c zdesk.toml     # 输出该主密码下的 [master]`}</code>
+          </pre>
+          <p>先把它粘贴到配置中，再输出各个密码：<code>encrypt</code> 和 <code>hash</code> 要读取它。</p>
+          <pre>
+            <code>{`zdesk password encrypt -c zdesk.toml         # 输出 [passwords] 的一个值
 zdesk password hash -c zdesk.toml            # 输出网页登录的 [server].site_passwd_hash`}</code>
           </pre>
           <pre>
@@ -392,7 +402,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
           </p>
           <h3>主密码</h3>
           <p>
-            <code>[passwords]</code> 中的每个值和网页登录的哈希都用 AES-256-GCM 加密，密钥由你的<strong>主密码</strong>和配置自己的 salt 派生。独立网关从 <code>[server].master_password_file</code> 指定的文件读取主密码：可以是容器的 secret、systemd 的 credential，或只有网关账户能读的文件。该文件只包含主密码；末尾的换行会被忽略。<code>password master create</code> 写入该文件，只有其用户能读取；文件已存在时拒绝替换，除非给出 <code>--force</code>，替换后用旧主密码加密的每个值都无法再打开；<code>password master show</code> 输出已有主密码下的 <code>[master]</code> 块。TUI 把自己的主密码保存在钥匙串中（macOS 钥匙串、Windows 凭据管理器，或 Linux 桌面的 Secret Service：GNOME Keyring、KWallet），在 TUI 启动时读取一次，没有时在那时生成，因此你从不需要输入。除 TUI 外没有任何东西读取钥匙串。
+            <code>[passwords]</code> 中的每个值和网页登录的哈希都用 AES-256-GCM 加密，密钥由你的<strong>主密码</strong>和配置自己的 salt 派生。独立网关从 <code>[server].master_password_file</code> 指定的文件读取主密码：可以是容器的 secret、systemd 的 credential，或只有网关账户能读的文件。该文件只包含主密码；末尾的换行会被忽略。<code>password master create</code> 写入该文件，只有其用户能读取；文件已存在时拒绝替换，除非给出 <code>--force</code>，替换后用旧主密码加密的每个值都无法再打开；<code>password master show</code> 为尚无 <code>[master]</code> 的配置输出已有主密码下的 <code>[master]</code> 块。TUI 把自己的主密码保存在钥匙串中（macOS 钥匙串、Windows 凭据管理器，或 Linux 桌面的 Secret Service：GNOME Keyring、KWallet），在 TUI 启动时读取一次，没有时在那时生成，因此你从不需要输入。除 TUI 外没有任何东西读取钥匙串。
           </p>
           <Table
             head={["启动方式", "主密码来源"]}
@@ -610,7 +620,7 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard-high-performance"</code>
             </strong>{" "}
-            是 Apple 查看器中的高性能模式。Mac 会停用其物理显示器，把所有窗口放到一个由会话决定尺寸的虚拟显示器上，最大 3840×2160 后备像素。画面和声音通过 Mac 的媒体流传输，即通过 SRTP 的 HEVC 和 AAC-ELD：
+            是 Apple 查看器中的高性能模式。Apple 只在搭载 Apple 芯片、运行 macOS Sonoma 14 或更高版本的 Mac 上提供该模式；真实的 Intel Mac 已过时，未经检验。Mac 会停用其物理显示器，把所有窗口放到一个由会话决定尺寸的虚拟显示器上，最大 3840×2160 后备像素。画面和声音通过 Mac 的媒体流传输，即通过 SRTP 的 HEVC 和 AAC-ELD：
           </p>
           <ul>
             <li>

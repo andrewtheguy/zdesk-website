@@ -344,20 +344,29 @@ Description=sway session
 BindsTo=graphical-session.target`}</code>
           </pre>
           <p>
-            合成器在 sway 配置的末尾把自己的环境交给用户管理器，并在套接字创建后启动该 target（labwc 在 <code>~/.config/labwc/autostart</code> 中运行同样的两行）：
+            合成器在 sway 配置的末尾把自己的环境交给用户管理器，并在套接字创建后启动该 target：
           </p>
           <pre>
             <code>{`exec systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP \\
     && systemctl --user start sway-session.target`}</code>
           </pre>
+          <p>
+            labwc 在套接字创建后用 <code>sh</code> 运行 <code>~/.config/labwc/autostart</code>，因此那里的两条命令不带 sway 的 <code>exec</code>：在 shell 脚本中，<code>exec</code> 会在 target 启动之前替换掉脚本。它的单元和 target 与 sway 的相同，只是把 sway 换成 labwc：运行 <code>/usr/bin/labwc</code> 的 <code>labwc-headless.service</code>，以及 <code>labwc-session.target</code>。
+          </p>
+          <pre>
+            <code>{`# ~/.config/labwc/autostart
+wlr-randr --output HEADLESS-1 --pos 0,0
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \\
+    && systemctl --user start labwc-session.target`}</code>
+          </pre>
           <pre>
             <code>{`loginctl enable-linger "$USER"
 systemctl --user daemon-reload
-systemctl --user enable --now sway-headless.service wlshare.service`}</code>
+systemctl --user enable --now sway-headless.service wlshare.service   # labwc 上为 labwc-headless.service`}</code>
           </pre>
           <p>
-            退出时如果只停止会话 target，wlshare 会对着已经消失的合成器不断重启，所以合成器的单元自己停止 <code>graphical-session.target</code>。在合成器的配置中把{" "}
-            <code>HEADLESS-1</code> 固定在原点，这样为第二个显示器创建的输出会落在它的右边。
+            退出时如果只停止会话 target，wlshare 会对着已经消失的合成器不断重启，所以合成器的单元自己停止 <code>graphical-session.target</code>。把 <code>HEADLESS-1</code>{" "}
+            固定在原点，让其他输出落在它的右边：在 sway 上，于其配置中写 <code>output HEADLESS-1 position 0 0</code>，wlshare 会让 sway 为第二个显示器创建输出；labwc 的配置不安排输出，因此在上面的 autostart 中用 <code>wlr-randr</code> 固定，第二个显示器则是其单元中 <code>WLR_HEADLESS_OUTPUTS=2</code> 请求的输出。
           </p>
           <Still
             name="wlshare-lxqt"

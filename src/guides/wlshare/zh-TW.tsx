@@ -378,22 +378,33 @@ Description=sway session
 BindsTo=graphical-session.target`}</code>
           </pre>
           <p>
-            合成器在其通訊端建立後，把環境交給使用者管理員並啟動 target，寫在 sway 設定的最後（labwc 則從{" "}
-            <code>~/.config/labwc/autostart</code> 執行同樣的兩行）：
+            合成器在其通訊端建立後，把環境交給使用者管理員並啟動 target，寫在 sway 設定的最後：
           </p>
           <pre>
             <code>{`exec systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP \\
     && systemctl --user start sway-session.target`}</code>
           </pre>
+          <p>
+            labwc 在通訊端建立後以 <code>sh</code> 執行 <code>~/.config/labwc/autostart</code>，因此那裡的兩個指令不加
+            sway 的 <code>exec</code>：在 shell 指令碼中，<code>exec</code> 會在 target 啟動之前取代掉指令碼。它的單元和 target
+            與 sway 的相同，只是把 sway 換成 labwc：執行 <code>/usr/bin/labwc</code> 的{" "}
+            <code>labwc-headless.service</code>，以及 <code>labwc-session.target</code>。
+          </p>
+          <pre>
+            <code>{`# ~/.config/labwc/autostart
+wlr-randr --output HEADLESS-1 --pos 0,0
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \\
+    && systemctl --user start labwc-session.target`}</code>
+          </pre>
           <pre>
             <code>{`loginctl enable-linger "$USER"
 systemctl --user daemon-reload
-systemctl --user enable --now sway-headless.service wlshare.service`}</code>
+systemctl --user enable --now sway-headless.service wlshare.service   # labwc 上改為 labwc-headless.service`}</code>
           </pre>
           <p>
             結束時若只停止工作階段 target，wlshare 會對著已經不存在的合成器不斷重新啟動，因此合成器的單元會自行停止{" "}
-            <code>graphical-session.target</code>。請在合成器的設定中把 <code>HEADLESS-1</code>{" "}
-            固定在原點，讓為第二個顯示器建立的輸出落在它的右側。
+            <code>graphical-session.target</code>。請把 <code>HEADLESS-1</code>{" "}
+            固定在原點，讓其他輸出落在它的右側：在 sway 上，於其設定中寫 <code>output HEADLESS-1 position 0 0</code>，wlshare 會讓 sway 為第二個顯示器建立輸出；labwc 的設定不安排輸出，因此在上面的 autostart 中用 <code>wlr-randr</code> 固定，第二個顯示器則是其單元中 <code>WLR_HEADLESS_OUTPUTS=2</code> 要求的輸出。
           </p>
           <Still
             name="wlshare-lxqt"

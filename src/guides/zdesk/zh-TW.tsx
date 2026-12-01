@@ -57,7 +57,7 @@ const guide: GuideText = {
           <p>
             代理伺服器也可以把閘道放在某個網站的路徑下提供，例如 <code>https://example.com/zdesk/</code>，而不必給它獨立的來源：設定{" "}
             <code>[server].base_path = "/zdesk"</code>，並以完整的路徑區段、區分大小寫地原封不動轉送該路徑（在 Caddy 中用{" "}
-            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 搭配 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。閘道之後只在該路徑下回應。
+            <code>@zdesk path_regexp ^/zdesk(/|$)</code> 搭配 <code>handle @zdesk</code>，而不是 <code>handle_path</code>）。閘道之後只在該路徑下回應，因此本指南提到的每個路徑（例如 <code>/display/2</code>）都在它之下：<code>/zdesk/display/2</code>。
           </p>
           <p>
             路徑不是安全邊界：同一個來源上提供的其他任何內容，都能帶著你的登入呼叫閘道。只和你像信任閘道一樣信任的網站共用來源，否則請給閘道獨立的來源。
@@ -65,8 +65,11 @@ const guide: GuideText = {
           <p>
             <strong>WebCodecs</strong>，用於遠端以視訊形式傳送的畫面：<code>VideoDecoder</code> 用於 wlshare 的
             H.264 或 VP9、高效能模式 Mac 的 HEVC 或 H.264，以及 RDP 主機的
-            H.264。沒有它時，用戶端仍然可以啟動，閘道的圖塊、標準模式 Mac 的 Adaptive 畫面、wlshare 的漸進式圖塊以及不含
-            H.264 的 RDP 管線在任何瀏覽器中都能運作。
+            H.264。頁面的合成器則需要 WebGL 2 和跨來源隔離的頁面（請見 <a href="#windows">Windows</a>），它合成{" "}
+            <em>High quality</em> 或 <em>H.264 region</em> 下的 RDP 管線，以及 wlshare 的 <em>Tiles</em> 和{" "}
+            <em>Fully lossless</em>。兩者都沒有時，用戶端仍然可以啟動，閘道的圖塊和標準模式 Mac 的 Adaptive
+            畫面在任何瀏覽器中都能運作。瀏覽器的解碼器拒絕 Mac 的 HEVC 時，如果閘道提供選用的軟體解碼器，且瀏覽器支援
+            WebCodecs、WebAssembly SIMD、支援 Display P3 的 WebGL 2 和跨來源隔離，頁面可以自行解碼。
           </p>
           <Groups
             groups={[
@@ -76,11 +79,15 @@ const guide: GuideText = {
                     需要 <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare 的 H.264 或 VP9", "高效能模式 Mac 的 HEVC 或 H.264", "RDP 主機的 H.264"],
+                items: ["wlshare 的 H.264 或 VP9", "高效能模式 Mac 的 H.264，以及頁面不自行解碼時的 HEVC", "RDP 主機的 H.264"],
+              },
+              {
+                title: "需要 WebGL 2 和跨來源隔離",
+                items: ["High quality 或 H.264 region 下的 RDP 管線", "wlshare 的 Tiles 和 Fully lossless"],
               },
               {
                 title: "在任何瀏覽器中都能運作",
-                items: ["閘道的圖塊", "標準模式 Mac 的 Adaptive 畫面", "wlshare 的漸進式圖塊", "不含 H.264 的 RDP 管線"],
+                items: ["閘道的圖塊", "標準模式 Mac 的 Adaptive 畫面"],
               },
               {
                 title: (
@@ -88,19 +95,19 @@ const guide: GuideText = {
                     需要 <code>AudioDecoder</code>
                   </>
                 ),
-                items: ["Opus", "Mac 的 AAC-ELD", "FLAC，Safari 的解碼器無法解碼"],
+                items: ["Opus", "Mac 的 AAC-ELD", "FLAC，Safari 的解碼器截至 27.2 無法解碼"],
               },
             ]}
           />
           <p>
             頁面會事先詢問瀏覽器的解碼器能否解碼 Mac 的 HEVC 和 RDP 主機的
-            H.264：解碼器拒絕時，選擇器會將其變灰並說明原因。它也會詢問 wlshare 的 H.264，即 wlshare
+            H.264：解碼器拒絕時（HEVC 則是頁面也無法自行解碼時），選擇器會將其變灰並說明原因。它也會詢問 wlshare 的 H.264，即 wlshare
             編碼所用的 High 設定檔（profile）：解碼器拒絕它時，<code>wlshare</code> 目標的 <em>Video</em> 和{" "}
-            <em>Settles to lossless</em> 會變灰，只剩下由頁面自行解碼的圖塊。它也會詢問 wlshare 的 VP9 4:4:4：解碼器拒絕它時，<em>VP9 4:4:4</em>{" "}
+            <em>Settles to lossless</em> 會變灰；頁面能夠合成時，只剩下由頁面自行解碼的圖塊。它也會詢問 wlshare 的 VP9 4:4:4：解碼器拒絕它時，<em>VP9 4:4:4</em>{" "}
             會變灰，Safari 的解碼器就是如此。Mac 的 H.264 不事先詢問：它提供給所有具備{" "}
             <code>VideoDecoder</code> 的瀏覽器，沒有時變灰；解碼器不接受它時，會在工作階段中以解碼器的錯誤說明。
             <code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和 FLAC；沒有它的瀏覽器（Safari 16.4 到
-            18）不播放聲音，較新的 Safari 的 <code>AudioDecoder</code> 無法解碼 FLAC，但可以播放 Opus 和 Mac 的聲音。
+            18）不播放聲音，較新的 Safari 的 <code>AudioDecoder</code> 截至 27.2 無法解碼 FLAC，但可以播放 Opus 和 Mac 的聲音。
           </p>
 
           <h3>在電腦、手機或平板上</h3>
@@ -190,7 +197,7 @@ const guide: GuideText = {
                 <>
                   <code>vnc</code>，<code>wlshare</code>
                 </>,
-                <Mark value="yes">是</Mark>,
+                <Mark value="yes">僅限無頭輸出</Mark>,
                 "關閉、Opus 或 FLAC",
                 "自適應：其視訊，H.264 或 VP9（alpha），或其圖塊（alpha）；或無損：逐步無損或完全無損（實驗性），一律直通",
                 <Mark value="none" />,
@@ -234,7 +241,7 @@ const guide: GuideText = {
             桌面要不是維持一個尺寸，即目標的 <code>size = "1920x1080"</code>，未設定時為
             1440×900；就是跟隨視窗：要求遠端依視窗的尺寸和瀏覽器的密度算繪，而不是在用戶端縮放。維持的尺寸同樣跟隨瀏覽器的密度。手機只提供維持尺寸的選項。一般{" "}
             <code>vnc</code> 目標以及使用 Mac 實體顯示器的 <code>ard</code> 依遠端自身的尺寸顯示，不接受{" "}
-            <code>size</code>。
+            <code>size</code>。wlshare 上的顯示器保持其本身的模式：只有無頭輸出會跟隨視窗。
           </p>
 
           <Part id="sound" icon="sound">
@@ -243,8 +250,8 @@ const guide: GuideText = {
           <p>
             Opus，或無損的 FLAC。不帶聲音啟動的工作階段不向遠端要求聲音，因此主機會繼續在原本的地方播放。工作階段中的 Mute
             和 Unmute 只改變這個瀏覽器是否收聽。手機、平板和 Safari 以靜音啟動。沒有 <code>AudioDecoder</code>{" "}
-            的瀏覽器會把 Sound 變灰；Safari 的 <code>AudioDecoder</code> 無法解碼 FLAC，會把 FLAC 變灰，因此在那裡勾選
-            Sound 就是使用 Opus。在高效能模式 Mac 上，這類瀏覽器中選單的 Audio 按鈕會顯示{" "}
+            的瀏覽器會把 Sound 變灰；Safari 的 <code>AudioDecoder</code> 截至 27.2 版無法解碼
+            FLAC：頁面會事先試著解碼一段 FLAC 樣本，解碼失敗時把 FLAC 變灰並說明原因，因此在那裡勾選 Sound 就是使用 Opus。在高效能模式 Mac 上，沒有 <code>AudioDecoder</code> 的瀏覽器中選單的 Audio 按鈕會顯示{" "}
             <em>Audio not supported</em>，無法解碼 Mac 的 AAC-ELD 的瀏覽器中則顯示 <em>AAC-ELD not supported</em>。
           </p>
 
@@ -255,7 +262,7 @@ const guide: GuideText = {
             把遠端自己的串流原封不動地傳給瀏覽器，而不是由閘道編碼成圖塊。高效能模式 Mac
             的畫面一律直通，可以選擇的是哪一路串流：其 HEVC，瀏覽器無法接收時會變灰；或其 H.264（beta），它提供給所有具備{" "}
             <code>VideoDecoder</code> 的瀏覽器，頁面中不需要 HEVC 解碼器。在啟用管線的 <code>rdp</code>{" "}
-            目標上，這不是一個選項：選擇器會說明它一律直通，沒有可勾選的方塊，無法合成管線的瀏覽器不能啟動該目標。直通的 RDP
+            目標上，這不是一個選項：選擇器會說明它一律直通，沒有可勾選的方塊。無法合成管線的瀏覽器若能解碼主機的 H.264，就以 <em>H.264 full screen</em> 啟動該目標，否則無法啟動。直通的 RDP
             管線會跟隨瀏覽器的連線：瀏覽器跟不上時，Windows 主機會繪製較少的影格，選擇任一種 H.264 方式時還會較粗糙。Mac
             直通的串流則不會：Mac 依自己的速率傳送，靜止畫面時很少，有移動時很多。
           </p>
@@ -320,7 +327,8 @@ const guide: GuideText = {
           </Part>
           <p>
             RDP 主機如何繪製其管線，三者擇一。在 <code>VideoDecoder</code> 無法解碼主機 H.264
-            的瀏覽器中，兩種 H.264 方式會變灰。在手機或平板上，請選擇 <em>H.264 full screen</em>。要讓主機無損繪製，請見
+            的瀏覽器中，兩種 H.264 方式會變灰；在頁面無法合成的瀏覽器中，由頁面合成的 <em>High quality</em> 和{" "}
+            <em>H.264 region</em> 會變灰。在手機或平板上，請選擇 <em>H.264 full screen</em>。要讓主機無損繪製，請見
             <a href="#a-lossless-picture">無損畫面</a>。
           </p>
           <Compare
@@ -428,11 +436,17 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>這兩個表格由指令輸出供你貼上，從不手動輸入：</p>
+          <p>這兩個表格由指令輸出供你貼上，從不手動輸入。新的主密碼檔案由這個指令寫入：</p>
           <pre>
-            <code>{`zdesk password master create -c zdesk.toml   # 一次：寫入主密碼檔案，輸出 [master]
-zdesk password master show -c zdesk.toml     # 之後每個設定：輸出該主密碼下的 [master]
-zdesk password encrypt -c zdesk.toml         # 輸出 [passwords] 的一個值
+            <code>{`zdesk password master create -c zdesk.toml   # 輸出 [master]`}</code>
+          </pre>
+          <p>或者，既有主密碼檔案下的其他設定：</p>
+          <pre>
+            <code>{`zdesk password master show -c zdesk.toml     # 輸出該主密碼下的 [master]`}</code>
+          </pre>
+          <p>先把它貼到設定中，再輸出各個密碼：<code>encrypt</code> 和 <code>hash</code> 會讀取它。</p>
+          <pre>
+            <code>{`zdesk password encrypt -c zdesk.toml         # 輸出 [passwords] 的一個值
 zdesk password hash -c zdesk.toml            # 輸出網頁登入的 [server].site_passwd_hash`}</code>
           </pre>
           <pre>
@@ -468,7 +482,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             secret、systemd 的 credential，或只有閘道帳號能讀取的檔案。該檔案只包含主密碼；結尾的換行會被忽略。
             <code>password master create</code> 寫入該檔案，只有其使用者能讀取；檔案已存在時拒絕取代，除非指定{" "}
             <code>--force</code>，取代後用舊主密碼加密的每個值都無法再開啟；<code>password master show</code>{" "}
-            輸出既有主密碼下的 <code>[master]</code> 區塊。TUI 把自己的主密碼儲存在鑰匙圈中（macOS 鑰匙圈、Windows
+            為尚無 <code>[master]</code> 的設定輸出既有主密碼下的 <code>[master]</code> 區塊。TUI 把自己的主密碼儲存在鑰匙圈中（macOS 鑰匙圈、Windows
             認證管理員，或 Linux 桌面的 Secret Service：GNOME Keyring、KWallet），在 TUI
             啟動時讀取一次，沒有時在那時產生，因此你從不需要輸入。除了 TUI 以外，沒有任何東西會讀取鑰匙圈。
           </p>
@@ -738,7 +752,8 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard-high-performance"</code>
             </strong>{" "}
-            是 Apple 檢視器中的高效能模式。Mac
+            是 Apple 檢視器中的高效能模式。Apple 只在搭載 Apple 晶片、執行 macOS Sonoma 14
+            或更新版本的 Mac 上提供此模式；真實的 Intel Mac 已經過時，未經檢驗。Mac
             會停用其實體顯示器，把所有視窗放到一個由工作階段決定尺寸的虛擬顯示器上，最大 3840×2160 後備像素。畫面和聲音透過
             Mac 的媒體串流傳輸，即透過 SRTP 的 HEVC 和 AAC-ELD：
           </p>

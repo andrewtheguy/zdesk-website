@@ -58,7 +58,8 @@ const guide: GuideText = {
             A proxy can serve the gateway under a path of a site, such as <code>https://example.com/zdesk/</code>,
             rather than on an origin of its own: set <code>[server].base_path = "/zdesk"</code> and pass the path
             through unchanged, matched as a whole segment and case-sensitively (in Caddy, <code>@zdesk path_regexp ^/zdesk(/|$)</code> with{" "}
-            <code>handle @zdesk</code>, not <code>handle_path</code>). The gateway then answers only under that path.
+            <code>handle @zdesk</code>, not <code>handle_path</code>). The gateway then answers only under that path, so every path this guide
+            gives, such as <code>/display/2</code>, is under it: <code>/zdesk/display/2</code>.
           </p>
           <p>
             A path is not a security boundary: anything else served on the same origin can call the gateway with your
@@ -67,9 +68,13 @@ const guide: GuideText = {
           </p>
           <p>
             <strong>WebCodecs</strong> for the pictures a remote sends as video: <code>VideoDecoder</code> for
-            wlshare's H.264 or VP9, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The client still starts
-            without it, and the gateway's tiles, a Standard Mac's Adaptive picture, wlshare's progressive tiles and an
-            RDP pipeline without H.264 work anywhere.
+            wlshare's H.264 or VP9, a High Performance Mac's HEVC or H.264 and an RDP host's H.264. The page's
+            compositor, which composes an RDP pipeline in <em>High quality</em> or <em>H.264 region</em> and wlshare's{" "}
+            <em>Tiles</em> and <em>Fully lossless</em>, needs WebGL 2 and a cross-origin isolated page instead (see{" "}
+            <a href="#windows">Windows</a>). The client still starts without either, and the gateway's tiles and a
+            Standard Mac's Adaptive picture work anywhere. Where the browser's decoder refuses a Mac's HEVC, the page can
+            decode it itself, if the gateway serves the optional software decoder and the browser has WebCodecs,
+            WebAssembly SIMD, WebGL 2 with Display P3 and a cross-origin isolated page.
           </p>
           <Groups
             groups={[
@@ -79,16 +84,19 @@ const guide: GuideText = {
                     Need <code>VideoDecoder</code>
                   </>
                 ),
-                items: ["wlshare's H.264 or VP9", "A High Performance Mac's HEVC or H.264", "An RDP host's H.264"],
+                items: [
+                  "wlshare's H.264 or VP9",
+                  "A High Performance Mac's H.264, and its HEVC unless the page decodes it",
+                  "An RDP host's H.264",
+                ],
+              },
+              {
+                title: "Need WebGL 2 and cross-origin isolation",
+                items: ["An RDP pipeline in High quality or H.264 region", "wlshare's Tiles and Fully lossless"],
               },
               {
                 title: "Work in any browser",
-                items: [
-                  "The gateway's tiles",
-                  "A Standard Mac's Adaptive picture",
-                  "wlshare's progressive tiles",
-                  "An RDP pipeline without H.264",
-                ],
+                items: ["The gateway's tiles", "A Standard Mac's Adaptive picture"],
               },
               {
                 title: (
@@ -96,21 +104,21 @@ const guide: GuideText = {
                     Need <code>AudioDecoder</code>
                   </>
                 ),
-                items: ["Opus", "A Mac's AAC-ELD", "FLAC, which Safari's decoder fails"],
+                items: ["Opus", "A Mac's AAC-ELD", "FLAC, which Safari's decoder fails as of 27.2"],
               },
             ]}
           />
           <p>
             The page asks the browser's decoder beforehand about the Mac's HEVC and the RDP host's H.264: the picker
-            greys them, with the reason, where the decoder refuses them. It asks about wlshare's H.264 too, at the High
+            greys them, with the reason, where the decoder refuses them and, for the HEVC, the page cannot decode it either. It asks about wlshare's H.264 too, at the High
             profile wlshare codes: where the decoder refuses it, a <code>wlshare</code> target's <em>Video</em> and{" "}
-            <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself. It asks about
+            <em>Settles to lossless</em> are greyed, leaving its tiles, which the page decodes itself where it can compose. It asks about
             wlshare's VP9 at 4:4:4 as well, and greys <em>VP9 4:4:4</em> where the decoder refuses it, as Safari's
             does. The Mac's
             H.264 is not asked about: it is offered to every browser with <code>VideoDecoder</code> and greyed without
             one, and a decoder that refuses it says so in the session, by its error. <code>AudioDecoder</code> plays
             Opus, a Mac's AAC-ELD and FLAC; a browser without it (Safari 16.4 to 18) plays no sound, and a later Safari,
-            whose <code>AudioDecoder</code> fails FLAC, plays Opus and the Mac's sound.
+            whose <code>AudioDecoder</code> fails FLAC as of 27.2, plays Opus and the Mac's sound.
           </p>
 
           <h3>On a desktop, a phone or a tablet</h3>
@@ -201,7 +209,7 @@ const guide: GuideText = {
                 <>
                   <code>vnc</code>, <code>wlshare</code>
                 </>,
-                <Mark value="yes">yes</Mark>,
+                <Mark value="yes">headless outputs only</Mark>,
                 "off, Opus or FLAC",
                 "adaptive, its video, in H.264 or VP9 (alpha), or its tiles (alpha), or lossless, settling or fully (experimental), always passed",
                 <Mark value="none" />,
@@ -246,7 +254,8 @@ const guide: GuideText = {
             none, or follows the window: the remote is asked to render at the window's size and the browser's density,
             rather than being scaled on the client. A kept size follows the browser's density too. A phone is offered
             the kept sizes only. A plain <code>vnc</code> target and <code>ard</code> on the Mac's physical displays are
-            shown at the remote's own size and take no <code>size</code>.
+            shown at the remote's own size and take no <code>size</code>. A monitor on wlshare keeps its own mode: only
+            a headless output follows the window.
           </p>
 
           <Part id="sound" icon="sound">
@@ -255,9 +264,10 @@ const guide: GuideText = {
           <p>
             Opus, or FLAC, which is lossless. A session started without sound asks the remote for none, so the host
             keeps playing where it did. In the session, Mute and Unmute change only whether this browser listens. A
-            phone, a tablet and Safari start muted. A browser without <code>AudioDecoder</code> greys Sound, and Safari,
-            whose <code>AudioDecoder</code> fails FLAC, greys FLAC, so ticking Sound there takes Opus. On a High
-            Performance Mac the menu's Audio button reads <em>Audio not supported</em> in such a browser, and{" "}
+            phone, a tablet and Safari start muted. A browser without <code>AudioDecoder</code> greys Sound. Safari's{" "}
+            <code>AudioDecoder</code> fails FLAC as of 27.2: the page decodes a sample of FLAC beforehand and greys
+            FLAC, with the reason, where that fails, so ticking Sound there takes Opus. On a High Performance Mac the
+            menu's Audio button reads <em>Audio not supported</em> in a browser without <code>AudioDecoder</code>, and{" "}
             <em>AAC-ELD not supported</em> in one that cannot decode the Mac's AAC-ELD.
           </p>
 
@@ -269,8 +279,9 @@ const guide: GuideText = {
             Performance Mac's picture is always passed, and which stream is the choice: its HEVC, greyed where the
             browser cannot take it, or its H.264 (beta), which is offered to every browser with a{" "}
             <code>VideoDecoder</code> and needs no HEVC decoder in the page. On an <code>rdp</code> target with the
-            pipeline on it is no choice: the picker says it is always passed, with no box to tick, and a browser that
-            cannot compose the pipeline cannot start the target. A passed RDP pipeline follows the browser's link: the
+            pipeline on it is no choice: the picker says it is always passed, with no box to tick. A browser that
+            cannot compose the pipeline starts the target under <em>H.264 full screen</em> where it decodes the host's
+            H.264, and otherwise cannot start it. A passed RDP pipeline follows the browser's link: the
             Windows host draws fewer frames for a browser that falls behind, and under either H.264 choice coarser ones too. A
             Mac's passed stream does not: the Mac sends at its own rate, little on a still screen and much with motion.
           </p>
@@ -338,7 +349,8 @@ const guide: GuideText = {
           </Part>
           <p>
             How an RDP host draws its pipeline, one of three. The two in H.264 are greyed in a browser whose{" "}
-            <code>VideoDecoder</code> cannot decode the host's H.264. On a phone or tablet, choose{" "}
+            <code>VideoDecoder</code> cannot decode the host's H.264, and <em>High quality</em> and <em>H.264 region</em>,
+            which the page composes, where it cannot compose. On a phone or tablet, choose{" "}
             <em>H.264 full screen</em>. See <a href="#a-lossless-picture">A lossless picture</a> for having the host draw
             losslessly.
           </p>
@@ -454,11 +466,17 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>The two tables are printed for you to paste, never typed:</p>
+          <p>The two tables are printed for you to paste, never typed. For a new master password file, which this command writes:</p>
           <pre>
-            <code>{`zdesk password master create -c zdesk.toml   # once: writes the master password file, prints [master]
-zdesk password master show -c zdesk.toml     # each further config: prints [master] under it
-zdesk password encrypt -c zdesk.toml         # prints one value for [passwords]
+            <code>{`zdesk password master create -c zdesk.toml   # prints [master]`}</code>
+          </pre>
+          <p>Or, for a further config under an existing master password file:</p>
+          <pre>
+            <code>{`zdesk password master show -c zdesk.toml     # prints [master] under it`}</code>
+          </pre>
+          <p>Paste it into the config before printing the passwords: <code>encrypt</code> and <code>hash</code> read it.</p>
+          <pre>
+            <code>{`zdesk password encrypt -c zdesk.toml         # prints one value for [passwords]
 zdesk password hash -c zdesk.toml            # prints the web login's [server].site_passwd_hash`}</code>
           </pre>
           <pre>
@@ -498,7 +516,8 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             gateway's account can read. The file holds the master password alone; a trailing newline is ignored.{" "}
             <code>password master create</code> writes it, readable by its user alone, and refuses to replace one that
             exists unless given <code>--force</code>, after which every value encrypted under the old one stops opening;{" "}
-            <code>password master show</code> prints a <code>[master]</code> block under the one already there. The TUI
+            <code>password master show</code> prints a <code>[master]</code> block under the existing master password, for a
+            config that has none yet. The TUI
             keeps its own in the keychain (the macOS Keychain, Windows Credential Manager, or a Linux desktop's Secret
             Service: GNOME Keyring, KWallet), read once when the TUI starts and generated then if there is none, so you
             never type it. Nothing but the TUI reads the keychain.
@@ -787,9 +806,10 @@ password_ref = "mac"`}</code>
             <strong>
               <code>subtype = "ard-high-performance"</code>
             </strong>{" "}
-            is High Performance mode as Apple's viewer has it. The Mac disables its physical displays and puts every
-            window on one virtual display, sized by the session, up to 3840×2160 backing pixels. Picture and sound come
-            over the Mac's media stream, HEVC and AAC-ELD over SRTP:
+            is High Performance mode as Apple's viewer has it. Apple offers it only on a Mac with Apple silicon and
+            macOS Sonoma 14 or later; a real Intel Mac, being obsolete, is not checked. The Mac disables its physical
+            displays and puts every window on one virtual display, sized by the session, up to 3840×2160 backing
+            pixels. Picture and sound come over the Mac's media stream, HEVC and AAC-ELD over SRTP:
           </p>
           <ul>
             <li>
