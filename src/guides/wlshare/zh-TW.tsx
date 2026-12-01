@@ -392,6 +392,7 @@ BindsTo=graphical-session.target`}</code>
           </p>
           <pre>
             <code>{`# ~/.config/labwc/autostart
+wlr-randr --output HEADLESS-1 --pos 0,0
 systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \\
     && systemctl --user start labwc-session.target`}</code>
           </pre>
@@ -402,8 +403,8 @@ systemctl --user enable --now sway-headless.service wlshare.service   # labwc �
           </pre>
           <p>
             結束時若只停止工作階段 target，wlshare 會對著已經不存在的合成器不斷重新啟動，因此合成器的單元會自行停止{" "}
-            <code>graphical-session.target</code>。請在合成器的設定中把 <code>HEADLESS-1</code>{" "}
-            固定在原點，讓為第二個顯示器建立的輸出落在它的右側。
+            <code>graphical-session.target</code>。請把 <code>HEADLESS-1</code>{" "}
+            固定在原點，讓其他輸出落在它的右側：在 sway 上，於其設定中寫 <code>output HEADLESS-1 position 0 0</code>，wlshare 會讓 sway 為第二個顯示器建立輸出；labwc 的設定不安排輸出，因此在上面的 autostart 中用 <code>wlr-randr</code> 固定，第二個顯示器則是其單元中 <code>WLR_HEADLESS_OUTPUTS=2</code> 要求的輸出。
           </p>
           <Still
             name="wlshare-lxqt"

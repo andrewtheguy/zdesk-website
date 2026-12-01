@@ -406,6 +406,7 @@ BindsTo=graphical-session.target`}</code>
           </p>
           <pre>
             <code>{`# ~/.config/labwc/autostart
+wlr-randr --output HEADLESS-1 --pos 0,0
 systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \\
     && systemctl --user start labwc-session.target`}</code>
           </pre>
@@ -417,8 +418,10 @@ systemctl --user enable --now sway-headless.service wlshare.service   # labwc-he
           <p>
             Stopping only the session target on the way out would leave wlshare restarting against a compositor that is
             gone, which is why the compositor's unit stops <code>graphical-session.target</code> itself. Pin{" "}
-            <code>HEADLESS-1</code> at the origin in the compositor's config, so an output made for a second display
-            lands to its right.
+            <code>HEADLESS-1</code> at the origin, so another output lands to its right: on sway with{" "}
+            <code>output HEADLESS-1 position 0 0</code> in its config, where wlshare has sway make the output for a
+            second display; on labwc, whose config places no outputs, with <code>wlr-randr</code> in the autostart
+            above, a second display being an output that <code>WLR_HEADLESS_OUTPUTS=2</code> in its unit asks for.
           </p>
           <Still
             name="wlshare-lxqt"
