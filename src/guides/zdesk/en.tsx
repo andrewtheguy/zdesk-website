@@ -125,7 +125,9 @@ const guide: GuideText = {
           <p>
             For desktop use, install the page as an app in Chrome or Edge. An app window hands the page the key chords a
             normal tab keeps for itself (⌘W, ⌘T, ⌘N and the like). In a tab, <strong>Menu → Immersive full screen</strong>{" "}
-            does the same and adds the keys no window is otherwise given, such as the Super key and Alt+Tab.
+            does the same and, where the browser grants it the Keyboard Lock, adds the keys no window is otherwise
+            given, such as the Super key and Alt+Tab. A browser without Keyboard Lock offers a plain{" "}
+            <strong>Full screen</strong> instead, and one that refuses the lock leaves those keys with the host.
           </p>
           <p>
             The desktop is shown at 100%, never scaled to fit: a larger desktop scrolls, and in a session started with
@@ -286,10 +288,13 @@ const guide: GuideText = {
             Size
           </Part>
           <p>
-            A desktop either keeps one size, the target's <code>size = "1920x1080"</code> or 1440×900 where it sets
-            none, or follows the window: the remote is asked to render at the window's size and the browser's density,
-            rather than being scaled on the client. A kept size follows the browser's density too. A phone is offered
-            the kept sizes only. A plain <code>vnc</code> target and <code>ard</code> on the Mac's physical displays are
+            A desktop either keeps one size or follows the window: the remote is asked to render at the window's size
+            and the browser's density, rather than being scaled on the client. A kept size follows the browser's
+            density too. Where a target that can be resized sets no size, a desktop browser is offered only{" "}
+            <em>This window's size</em> and a tablet only <em>This screen's size</em>; the target's{" "}
+            <code>size = "1920x1080"</code> puts that size beside it, chosen first. A phone is offered kept sizes only:
+            the target's <code>size</code> beside the 1440×900 default, or the default alone where it sets none. A
+            plain <code>vnc</code> target and <code>ard</code> on the Mac's physical displays are
             shown at the remote's own size and take no <code>size</code>. A monitor on wlshare keeps its own mode: only
             a headless output follows the window.
           </p>
@@ -319,7 +324,8 @@ const guide: GuideText = {
             cannot compose the pipeline starts the target under <em>H.264 full screen</em> where it decodes the host's
             H.264, and otherwise cannot start it. A passed RDP pipeline follows the browser's link: the
             Windows host draws fewer frames for a browser that falls behind, and under either H.264 choice coarser ones too. A
-            Mac's passed stream does not: the Mac sends at its own rate, little on a still screen and much with motion.
+            High Performance Mac's passed stream does not: the Mac sends at its own rate, little on a still screen and
+            much with motion. A Standard Mac's passed Adaptive picture does, its connection read as the page paints.
           </p>
           <p>
             On an <code>ard</code> target the Picture group is <em>Apple's Adaptive (beta), passed through</em>, the
@@ -856,7 +862,8 @@ password_ref = "mac"`}</code>
               or below it. The session follows — each tab keeps its own display and the pointer crosses the edge they
               now share — and the Mac may keep the arrangement for the next session; when it has not, it is on the
               right again. The session starts on the Display picker's <em>All Displays</em>, which keeps the first here
-              and opens the second at <code>/display/2</code> in a new tab of the same browser, as on an RDP target, and
+              and links to the second: <strong>Open Display 2 ↗</strong> under the menu's Display button opens it at{" "}
+              <code>/display/2</code> in a new tab of the same browser, as on an RDP target, and
               the picker shows either alone; on a session that follows the window that tab's window sizes the second
               display. The Mac sends a stream for each display, the second to UDP port 5902, and the gateway passes only
               the displays shown. As on RDP, a window dragged over the edge between the two tabs arrives on the other
@@ -1033,8 +1040,10 @@ password_ref = "wayland"`}</code>
           />
           <p>
             <em>VP9 4:4:4</em> is the video in another codec: where H.264's 4:2:0 keeps a colour sample for every four
-            pixels, it keeps one for every pixel, so coloured text stays crisp, and it sends fewer bytes than the
-            tiles. It is coded in software on the host, for about three times the tiles' share of its processor, so it
+            pixels, it keeps one for every pixel, so coloured text stays crisp. Over wlshare's twelve benchmark samples
+            it sent about a quarter fewer bytes than the tiles in all, though more of some: 3.5 times as many for a
+            window drag. It is coded in software on the host, for about three times the tiles' share of its processor
+            on those samples, so it
             is for a host with processor to spare. The browser's own decoder plays it: Chrome, Edge and Firefox do,
             and Safari does not, where the picker greys it. It needs zDesk 0.0.529 and wlshare 0.0.136, or
             later.
@@ -1054,8 +1063,8 @@ password_ref = "wayland"`}</code>
           </h3>
           <p>
             A desktop with exactly two outputs, monitors or headless ones, is listed with <em>All Displays</em> and
-            starts on it: the first stays here and the second opens at <code>/display/2</code> in a new tab of the same
-            browser, with its own pointer and keyboard, as on an <code>rdp</code> target with{" "}
+            starts on it: the first stays here, and <strong>Open Display 2 ↗</strong> under the menu's Display button
+            opens the second at <code>/display/2</code> in a new tab of the same browser, with its own pointer and keyboard, as on an <code>rdp</code> target with{" "}
             <a href="#two-displays">two virtual displays</a>. <code>virtual_displays = 2</code> asks wlshare for two, as
             it asks a Windows host or a Mac: on sway wlshare has the compositor make a second headless output, and a
             session started with two and asked for one, the default, keeps one; on another compositor the outputs are
@@ -1271,6 +1280,7 @@ vnc_password_ref = "workstation-vnc"`}</code>
                 "choose the language of the TUI and the pages it serves; a running instance takes it at its next start",
               ],
               [["P"], "show a new login PIN for the next browser, its time started again"],
+              [["c"], "copy the current login PIN to the clipboard through the terminal (OSC 52, or a tmux buffer)"],
               [["?"], "list every key"],
               [["q", "Esc"], "stop every instance and quit"],
             ]}

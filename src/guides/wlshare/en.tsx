@@ -36,8 +36,14 @@ const guide: GuideText = {
             head={["Protocol", "For"]}
             rows={[
               [<code>wlr-screencopy</code>, "the picture, version 2 or later; required"],
-              [<code>ext-image-copy-capture</code>, "the pointer's image, captured apart from the picture; required"],
+              [
+                <>
+                  <code>ext-image-copy-capture</code> and <code>ext-image-capture-source</code>'s output source
+                </>,
+                "the pointer's image, captured apart from the picture; both required",
+              ],
               [<code>xdg-output</code>, "where each output lies in the layout, which the pointer is aimed by; version 3, required"],
+              [<code>wl_output</code>, "each output's name, version 4; required: an output with no name cannot be shared"],
               [<code>wlr-output-management</code>, "resizing and rescaling a headless output for the client"],
               [
                 <>
@@ -164,8 +170,9 @@ journalctl --user -u wlshare -f`}</code>
           </p>
           <p>
             One client is on the desktop at a time. A connection that finishes the handshake, login included, takes
-            the desktop from whoever holds it, as Windows Remote Desktop does, and the client it was taken from is told
-            who took it. The RFB shared flag changes nothing. So a client that died leaves nothing behind: connecting
+            the desktop from whoever holds it, as Windows Remote Desktop does. The client it was taken from is
+            disconnected without being told who took it; the daemon log records <code>client N took the desktop</code>{" "}
+            against its connection number. The RFB shared flag changes nothing. So a client that died leaves nothing behind: connecting
             again takes the desktop back, with the keys and buttons the old one held released. The one exception is
             the holder's own second connection, which is shown another output (see{" "}
             <a href="#outputs">Outputs</a>).
@@ -612,9 +619,10 @@ layout = "swayvnc"`}</code>
       body: (
         <>
           <p>
-            To a client that asks, wlshare gives the density the framebuffer is drawn at, which standard RFB cannot, and
-            takes the client's density as the output's scale: a 2x browser gets a scale 2 output shown sharp at its
-            true size. A plain VNC client is sent the same pixels with no density, and shows them at 1x.
+            To a client that asks, wlshare gives the density the framebuffer is drawn at, which standard RFB cannot. On
+            a headless output, where the compositor offers wlr-output-management, it takes the client's density as the
+            output's scale: a 2x browser gets a scale 2 output shown sharp at its true size. A monitor keeps the scale
+            it is set to, so a 2x browser on a monitor at scale 1 gets a 1x desktop. A plain VNC client is sent the same pixels with no density, and shows them at 1x.
           </p>
           <StillPair
             items={[
