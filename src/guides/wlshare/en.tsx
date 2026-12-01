@@ -1017,18 +1017,18 @@ journalctl --user -b -u wlshare | grep h264
             wlshare then packs each picture before it sends it, exactly, sample
             for sample. As of 0.0.138 the video measured is about half of the
             bytes at 1920×1080 and a third at 3840×2160, about 360 and 990
-            Mbit/s at 30 frames a second, for about a millisecond of wlshare's
-            processor a 1920×1080 picture and a millisecond and a third of the
-            agent's. How far a picture packs depends on what it shows: the
-            further its samples are from what their neighbours predict, the less
-            it packs. A gigabit link carries about 940 Mbit/s of pictures: at 30
-            frames a second that is any 1920×1080 video, and a 3840×2160 one
-            that packs to 31% of its bytes or less, which the video measured is
-            a little over, so a video that fills a 3840×2160 screen wants a
-            faster link. A video whose packed bitrate is over what the link
-            carries has its frame rate fall. The agent needs nothing set. Leave
-            it off between a guest and its host, where a picture crosses sooner
-            than it packs.{" "}
+            Mbit/s at 30 frames a second, for one to two milliseconds of
+            wlshare's processor a 1920×1080 picture, depending on the processor,
+            and a little more of the agent's. How far a picture packs depends on
+            what it shows: the further its samples are from what their
+            neighbours predict, the less it packs. A gigabit link carries about
+            940 Mbit/s of pictures: at 30 frames a second that is any 1920×1080
+            video, and a 3840×2160 one that packs to 31% of its bytes or less,
+            which the video measured is a little over, so a video that fills a
+            3840×2160 screen wants a faster link. A video whose packed bitrate
+            is over what the link carries has its frame rate fall. The agent
+            needs nothing set. Leave it off between a guest and its host, where
+            a picture crosses sooner than it packs.{" "}
             <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>
               Compressing the pictures on a LAN
             </a>{" "}
