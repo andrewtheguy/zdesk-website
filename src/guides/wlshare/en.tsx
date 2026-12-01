@@ -1015,18 +1015,20 @@ journalctl --user -b -u wlshare | grep h264
             From 0.0.137 on, a gigabit LAN does as well, with{" "}
             <code>compress</code> on in the <code>[enc_agent]</code> table.
             wlshare then packs each picture before it sends it, exactly, sample
-            for sample: the video measured is about a quarter of the bytes,
-            about 190 Mbit/s at 1920×1080 and 590 at 3840×2160 at 30 frames a
-            second, for about a millisecond and a half of wlshare's processor a
-            1920×1080 picture and two of the agent's. How far a picture packs
-            depends on what it shows: the further its samples are from what
-            their neighbours predict, the less it packs. A gigabit link carries
-            about 940 Mbit/s of pictures; at 30 frames a second, plan on a
-            3840×2160 video packing to 30% of its bytes or less, about 900
-            Mbit/s. A video whose packed bitrate is over what the link carries
-            has its frame rate fall. The agent needs nothing set. Leave it off
-            between a guest and its host, where a picture crosses sooner than it
-            packs.{" "}
+            for sample. As of 0.0.138 the video measured is about half of the
+            bytes at 1920×1080 and under two fifths at 3840×2160, about 360 and
+            1120 Mbit/s at 30 frames a second, for one to two milliseconds of
+            wlshare's processor a 1920×1080 picture, depending on the processor,
+            and a little more of the agent's. How far a picture packs depends on
+            what it shows: the further its samples are from what their
+            neighbours predict, the less it packs. A gigabit link carries about
+            940 Mbit/s of pictures: at 30 frames a second that is any 1920×1080
+            video, and a 3840×2160 one that packs to 31% of its bytes or less,
+            which the video measured is over, so a video that fills a 3840×2160
+            screen wants a faster link. A video whose packed bitrate is over
+            what the link carries has its frame rate fall. The agent needs
+            nothing set. Leave it off between a guest and its host, where a
+            picture crosses sooner than it packs.{" "}
             <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>
               Compressing the pictures on a LAN
             </a>{" "}
