@@ -1,11 +1,10 @@
 import { DemoVideo } from "./Demo";
 import Shell from "./Shell";
 import GuideLink from "./GuideLink";
-import { content, demos, pagePath, type Locale } from "./content";
+import { content, demos, pagePath, WLSHARE_REPO, type Locale } from "./content";
 import ICONS from "./guides/icons";
 import { wlshareText } from "./wlshare/text";
 
-const SOURCE = "https://github.com/andrewtheguy/wlshare";
 const HERO = { name: "wlshare-sway", width: 3456, height: 2234 };
 // The demo recorded through wlshare, which the zDesk demo page shows too.
 const DEMO = demos.find((d) => d.id === "mac-to-linux")!;
@@ -42,7 +41,7 @@ export default function Wlshare({ locale }: { locale: Locale }) {
                 <a href="#demo">{c.seeInAction}</a>
               </li>
               <li>
-                <a className="external" href={SOURCE}>
+                <a className="external" href={WLSHARE_REPO}>
                   <svg
                     className="github"
                     viewBox="0 0 16 16"

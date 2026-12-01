@@ -47,6 +47,7 @@ export function localeForPath(pathname: string): Locale {
 }
 
 export const REPO = "https://github.com/andrewtheguy/zdesk";
+export const WLSHARE_REPO = "https://github.com/andrewtheguy/wlshare";
 const RELEASES = `${REPO}/releases`;
 // The quick start installs a version the reader picks, 0.0.x standing for it.
 const PINNED = `${RELEASES}/download/v0.0.x`;
