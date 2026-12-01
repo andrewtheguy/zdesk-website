@@ -465,14 +465,14 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>
-            The two tables are printed for you to paste, never typed, <code>[master]</code> first, since{" "}
-            <code>encrypt</code> and <code>hash</code> read it:
-          </p>
+          <p>The two tables are printed for you to paste, never typed. One of these prints <code>[master]</code>:</p>
           <pre>
-            <code>{`zdesk password master create -c zdesk.toml   # once: writes the master password file, prints [master]
-zdesk password master show -c zdesk.toml     # each further config: prints [master] under it
-zdesk password encrypt -c zdesk.toml         # prints one value for [passwords]
+            <code>{`zdesk password master create -c zdesk.toml   # the first config: writes the master password file, prints [master]
+zdesk password master show -c zdesk.toml     # or a further config under that master password: prints its [master]`}</code>
+          </pre>
+          <p>Paste it into the config before printing the passwords: <code>encrypt</code> and <code>hash</code> read it.</p>
+          <pre>
+            <code>{`zdesk password encrypt -c zdesk.toml         # prints one value for [passwords]
 zdesk password hash -c zdesk.toml            # prints the web login's [server].site_passwd_hash`}</code>
           </pre>
           <pre>

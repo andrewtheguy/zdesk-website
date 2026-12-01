@@ -436,14 +436,14 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>
-            這兩個表格由指令輸出供你貼上，從不手動輸入；請先貼上 <code>[master]</code>，因為 <code>encrypt</code> 和{" "}
-            <code>hash</code> 會讀取它：
-          </p>
+          <p>這兩個表格由指令輸出供你貼上，從不手動輸入。以下兩個指令之一會輸出 <code>[master]</code>：</p>
           <pre>
-            <code>{`zdesk password master create -c zdesk.toml   # 一次：寫入主密碼檔案，輸出 [master]
-zdesk password master show -c zdesk.toml     # 之後每個設定：輸出該主密碼下的 [master]
-zdesk password encrypt -c zdesk.toml         # 輸出 [passwords] 的一個值
+            <code>{`zdesk password master create -c zdesk.toml   # 第一個設定：寫入主密碼檔案，輸出 [master]
+zdesk password master show -c zdesk.toml     # 或同一主密碼下的其他設定：輸出其 [master]`}</code>
+          </pre>
+          <p>先把它貼到設定中，再輸出各個密碼：<code>encrypt</code> 和 <code>hash</code> 會讀取它。</p>
+          <pre>
+            <code>{`zdesk password encrypt -c zdesk.toml         # 輸出 [passwords] 的一個值
 zdesk password hash -c zdesk.toml            # 輸出網頁登入的 [server].site_passwd_hash`}</code>
           </pre>
           <pre>
