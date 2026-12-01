@@ -370,10 +370,13 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>这两个表由命令输出供你粘贴，从不手动输入。以下两个命令之一输出 <code>[master]</code>：</p>
+          <p>这两个表由命令输出供你粘贴，从不手动输入。新的主密码文件由这个命令写入：</p>
           <pre>
-            <code>{`zdesk password master create -c zdesk.toml   # 第一个配置：写入主密码文件，输出 [master]
-zdesk password master show -c zdesk.toml     # 或同一主密码下的其他配置：输出其 [master]`}</code>
+            <code>{`zdesk password master create -c zdesk.toml   # 输出 [master]`}</code>
+          </pre>
+          <p>或者，已有主密码文件下的其他配置：</p>
+          <pre>
+            <code>{`zdesk password master show -c zdesk.toml     # 输出该主密码下的 [master]`}</code>
           </pre>
           <p>先把它粘贴到配置中，再输出各个密码：<code>encrypt</code> 和 <code>hash</code> 要读取它。</p>
           <pre>

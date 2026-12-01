@@ -465,10 +465,13 @@ host = "192.0.2.10"
 username = "Administrator"
 password_ref = "workstation"`}</code>
           </pre>
-          <p>The two tables are printed for you to paste, never typed. One of these prints <code>[master]</code>:</p>
+          <p>The two tables are printed for you to paste, never typed. For a new master password file, which this command writes:</p>
           <pre>
-            <code>{`zdesk password master create -c zdesk.toml   # the first config: writes the master password file, prints [master]
-zdesk password master show -c zdesk.toml     # or a further config under that master password: prints its [master]`}</code>
+            <code>{`zdesk password master create -c zdesk.toml   # prints [master]`}</code>
+          </pre>
+          <p>Or, for a further config under an existing master password file:</p>
+          <pre>
+            <code>{`zdesk password master show -c zdesk.toml     # prints [master] under it`}</code>
           </pre>
           <p>Paste it into the config before printing the passwords: <code>encrypt</code> and <code>hash</code> read it.</p>
           <pre>
