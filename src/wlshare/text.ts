@@ -22,4 +22,8 @@ export interface WlshareText {
   sections: { id: string; title: ReactNode; body: ReactNode }[];
 }
 
-export const wlshareText: Record<Locale, WlshareText> = { en, "zh-CN": zhCN, "zh-TW": zhTW };
+export const wlshareText: Record<Locale, WlshareText> = {
+  en,
+  "zh-CN": zhCN,
+  "zh-TW": zhTW,
+};

@@ -4,16 +4,34 @@ import ICONS from "./icons";
 export type IconName = keyof typeof ICONS;
 
 // An inline status: beta, alpha, experimental, unofficial or QA only.
-export function Tag({ kind, children }: { kind: "beta" | "alpha" | "experimental" | "unofficial" | "qa"; children: ReactNode }) {
+export function Tag({
+  kind,
+  children,
+}: {
+  kind: "beta" | "alpha" | "experimental" | "unofficial" | "qa";
+  children: ReactNode;
+}) {
   return <span className={`tag tag-${kind}`}>{children}</span>;
 }
 
 // A yes, a no or a neither in a table cell.
-export function Mark({ value, children }: { value: "yes" | "no" | "none"; children?: ReactNode }) {
+export function Mark({
+  value,
+  children,
+}: {
+  value: "yes" | "no" | "none";
+  children?: ReactNode;
+}) {
   return (
     <span className={`mark mark-${value}`}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        {value === "yes" ? <path d="M5 12l5 5L20 7" /> : value === "no" ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M6 12h12" />}
+        {value === "yes" ? (
+          <path d="M5 12l5 5L20 7" />
+        ) : value === "no" ? (
+          <path d="M6 6l12 12M18 6L6 18" />
+        ) : (
+          <path d="M6 12h12" />
+        )}
       </svg>
       {children}
     </span>
@@ -21,7 +39,11 @@ export function Mark({ value, children }: { value: "yes" | "no" | "none"; childr
 }
 
 // Ways of reaching a gateway, each marked as taken or refused.
-export function Routes({ routes }: { routes: { ok: boolean; title: ReactNode; body: ReactNode }[] }) {
+export function Routes({
+  routes,
+}: {
+  routes: { ok: boolean; title: ReactNode; body: ReactNode }[];
+}) {
   return (
     <ul className="routes">
       {routes.map((r, i) => (
@@ -38,7 +60,11 @@ export function Routes({ routes }: { routes: { ok: boolean; title: ReactNode; bo
 }
 
 // Groups of short items side by side, each under its heading.
-export function Groups({ groups }: { groups: { title: ReactNode; items: ReactNode[] }[] }) {
+export function Groups({
+  groups,
+}: {
+  groups: { title: ReactNode; items: ReactNode[] }[];
+}) {
   return (
     <div className="groups">
       {groups.map((g, i) => (
@@ -56,7 +82,11 @@ export function Groups({ groups }: { groups: { title: ReactNode; items: ReactNod
 }
 
 // The picker's options as cards, each a link to its own part of the section.
-export function Options({ items }: { items: { id: string; icon: IconName; title: ReactNode; body: ReactNode }[] }) {
+export function Options({
+  items,
+}: {
+  items: { id: string; icon: IconName; title: ReactNode; body: ReactNode }[];
+}) {
   return (
     <ul className="options">
       {items.map((o) => (
@@ -75,7 +105,15 @@ export function Options({ items }: { items: { id: string; icon: IconName; title:
 }
 
 // A heading for one of a section's parts, with its icon.
-export function Part({ id, icon, children }: { id: string; icon: IconName; children: ReactNode }) {
+export function Part({
+  id,
+  icon,
+  children,
+}: {
+  id: string;
+  icon: IconName;
+  children: ReactNode;
+}) {
   return (
     <h3 className="part" id={id}>
       <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -87,7 +125,13 @@ export function Part({ id, icon, children }: { id: string; icon: IconName; child
 }
 
 // A table that scrolls sideways on its own when the screen is narrower than it.
-export function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
+export function Table({
+  head,
+  rows,
+}: {
+  head: ReactNode[];
+  rows: ReactNode[][];
+}) {
   return (
     <div className="table-scroll">
       <table>
@@ -124,7 +168,12 @@ export function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }
 export function Compare({
   items,
 }: {
-  items: { title: ReactNode; sub?: ReactNode; tag?: ReactNode; rows: [ReactNode, ReactNode][] }[];
+  items: {
+    title: ReactNode;
+    sub?: ReactNode;
+    tag?: ReactNode;
+    rows: [ReactNode, ReactNode][];
+  }[];
 }) {
   return (
     <div className="compare">
@@ -149,7 +198,11 @@ export function Compare({
 }
 
 // Short cards in a grid, each a title over a few lines.
-export function Cards({ items }: { items: { title: ReactNode; body: ReactNode }[] }) {
+export function Cards({
+  items,
+}: {
+  items: { title: ReactNode; body: ReactNode }[];
+}) {
   return (
     <div className="cards">
       {items.map((item, i) => (
@@ -163,7 +216,13 @@ export function Cards({ items }: { items: { title: ReactNode; body: ReactNode }[
 }
 
 // Keys and what each does.
-export function Keys({ rows, head }: { head: [ReactNode, ReactNode]; rows: [string[], ReactNode][] }) {
+export function Keys({
+  rows,
+  head,
+}: {
+  head: [ReactNode, ReactNode];
+  rows: [string[], ReactNode][];
+}) {
   return (
     <Table
       head={head}
@@ -181,17 +240,42 @@ export function Keys({ rows, head }: { head: [ReactNode, ReactNode]; rows: [stri
 
 // The session's page and the second display's tab side by side, with a window dragged over the
 // edge between them.
-export function TwoDisplays({ first, second, drag }: { first: ReactNode; second: ReactNode; drag: string }) {
+export function TwoDisplays({
+  first,
+  second,
+  drag,
+}: {
+  first: ReactNode;
+  second: ReactNode;
+  drag: string;
+}) {
   return (
     <figure className="diagram two-displays">
       <svg viewBox="0 0 640 230" role="img" aria-label={drag}>
         {[0, 330].map((x, i) => (
           <g key={x} transform={`translate(${x} 0)`}>
-            <rect className="frame" x="10" y="10" width="300" height="200" rx="10" />
-            <path className="bar" d="M10 20a10 10 0 0 1 10-10h280a10 10 0 0 1 10 10v16H10z" />
+            <rect
+              className="frame"
+              x="10"
+              y="10"
+              width="300"
+              height="200"
+              rx="10"
+            />
+            <path
+              className="bar"
+              d="M10 20a10 10 0 0 1 10-10h280a10 10 0 0 1 10 10v16H10z"
+            />
             <circle className="dot" cx="26" cy="23" r="4" />
             <circle className="dot" cx="40" cy="23" r="4" />
-            <rect className="url" x="60" y="17" width="200" height="12" rx="6" />
+            <rect
+              className="url"
+              x="60"
+              y="17"
+              width="200"
+              height="12"
+              rx="6"
+            />
             <text className="number" x="160" y="150" textAnchor="middle">
               {i + 1}
             </text>
@@ -233,7 +317,11 @@ function StillImage({ name, sizes }: { name: StillName; sizes: string }) {
   return (
     <img
       src={src}
-      srcSet={width > 1600 ? `/images/${name}-1600.webp 1600w, ${src} ${width}w` : undefined}
+      srcSet={
+        width > 1600
+          ? `/images/${name}-1600.webp 1600w, ${src} ${width}w`
+          : undefined
+      }
       sizes={width > 1600 ? sizes : undefined}
       alt=""
       width={width}
@@ -241,12 +329,23 @@ function StillImage({ name, sizes }: { name: StillName; sizes: string }) {
       loading="lazy"
       decoding="async"
       // Every frame is a 2x screen's, so it is shown no wider than half its pixels.
-      style={{ "--ratio": width / height, maxWidth: `min(100%, ${width / 2}px)` } as CSSProperties}
+      style={
+        {
+          "--ratio": width / height,
+          maxWidth: `min(100%, ${width / 2}px)`,
+        } as CSSProperties
+      }
     />
   );
 }
 
-export function Still({ name, caption }: { name: StillName; caption: ReactNode }) {
+export function Still({
+  name,
+  caption,
+}: {
+  name: StillName;
+  caption: ReactNode;
+}) {
   return (
     <figure className="still">
       <StillImage name={name} sizes="(max-width: 60rem) 100vw, 50rem" />
@@ -256,12 +355,22 @@ export function Still({ name, caption }: { name: StillName; caption: ReactNode }
 }
 
 // Two frames side by side, each with its caption; one above the other on a narrow screen.
-export function StillPair({ items }: { items: [{ name: StillName; caption: ReactNode }, { name: StillName; caption: ReactNode }] }) {
+export function StillPair({
+  items,
+}: {
+  items: [
+    { name: StillName; caption: ReactNode },
+    { name: StillName; caption: ReactNode },
+  ];
+}) {
   return (
     <div className="still-pair">
       {items.map((item) => (
         <figure className="still" key={item.name}>
-          <StillImage name={item.name} sizes="(max-width: 40rem) 100vw, 36rem" />
+          <StillImage
+            name={item.name}
+            sizes="(max-width: 40rem) 100vw, 36rem"
+          />
           <figcaption>{item.caption}</figcaption>
         </figure>
       ))}
@@ -277,7 +386,13 @@ const CLIPS = {
   "wlshare-two-outputs": [3456, 1116],
 } as const;
 
-export function Clip({ name, caption }: { name: keyof typeof CLIPS; caption: ReactNode }) {
+export function Clip({
+  name,
+  caption,
+}: {
+  name: keyof typeof CLIPS;
+  caption: ReactNode;
+}) {
   const [width, height] = CLIPS[name];
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -305,7 +420,12 @@ export function Clip({ name, caption }: { name: keyof typeof CLIPS; caption: Rea
         playsInline
         preload="metadata"
         aria-label={typeof caption === "string" ? caption : undefined}
-        style={{ "--ratio": width / height, maxWidth: `min(100%, ${width / 2}px)` } as CSSProperties}
+        style={
+          {
+            "--ratio": width / height,
+            maxWidth: `min(100%, ${width / 2}px)`,
+          } as CSSProperties
+        }
       />
       <figcaption>{caption}</figcaption>
     </figure>

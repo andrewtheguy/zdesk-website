@@ -19,7 +19,9 @@ const ICONS = {
       <path d="M8 21h8M12 17v4" />
     </>
   ),
-  key: <path d="M15.5 7.5l3 3M21 2l-9.6 9.6M15.5 7.5L19 4M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z" />,
+  key: (
+    <path d="M15.5 7.5l3 3M21 2l-9.6 9.6M15.5 7.5L19 4M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z" />
+  ),
   lock: (
     <>
       <rect x="4" y="11" width="16" height="10" rx="2" />
@@ -27,7 +29,9 @@ const ICONS = {
     </>
   ),
   size: <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />,
-  sound: <path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />,
+  sound: (
+    <path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+  ),
   picture: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="2" />

@@ -7,8 +7,21 @@ export default function InstallTabs({
   tui,
 }: {
   notes: Record<Platform, ReactNode>;
-  serve: { heading: ReactNode; intro: ReactNode; edit: ReactNode; master: ReactNode; secrets: ReactNode; example: ReactNode; steps: ReactNode };
-  tui: { heading: ReactNode; intro: ReactNode; desktop: ReactNode; steps: ReactNode };
+  serve: {
+    heading: ReactNode;
+    intro: ReactNode;
+    edit: ReactNode;
+    master: ReactNode;
+    secrets: ReactNode;
+    example: ReactNode;
+    steps: ReactNode;
+  };
+  tui: {
+    heading: ReactNode;
+    intro: ReactNode;
+    desktop: ReactNode;
+    steps: ReactNode;
+  };
 }) {
   const [selected, setSelected] = useState<Platform>(installs[0].id);
   const tabs = useRef<Partial<Record<Platform, HTMLButtonElement | null>>>({});
@@ -16,7 +29,12 @@ export default function InstallTabs({
   // Arrow keys, Home and End move between tabs, as the ARIA tabs pattern has it.
   const onKeyDown = (e: KeyboardEvent) => {
     const i = installs.findIndex((p) => p.id === selected);
-    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: installs.length - 1 }[e.key];
+    const next = {
+      ArrowRight: i + 1,
+      ArrowLeft: i - 1,
+      Home: 0,
+      End: installs.length - 1,
+    }[e.key];
     if (next === undefined) return;
     e.preventDefault();
     const id = installs[(next + installs.length) % installs.length].id;
@@ -84,7 +102,9 @@ export default function InstallTabs({
             </>
           )}
           <h3 className="install-mode">{tui.heading}</h3>
-          <p className="install-then">{p.configure ? tui.desktop : tui.intro}</p>
+          <p className="install-then">
+            {p.configure ? tui.desktop : tui.intro}
+          </p>
           <pre>
             <code>zdesk tui</code>
           </pre>

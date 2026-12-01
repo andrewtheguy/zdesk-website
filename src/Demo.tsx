@@ -1,14 +1,26 @@
 import { useEffect, type CSSProperties } from "react";
 import Shell from "./Shell";
-import { content, demos, locales, pagePath, type Demo as Recording, type Locale } from "./content";
+import {
+  content,
+  demos,
+  locales,
+  pagePath,
+  type Demo as Recording,
+  type Locale,
+} from "./content";
 
-const poster = (demo: Recording) => `/videos/${demo.video.replace(/\.mp4$/, ".jpg")}`;
+const poster = (demo: Recording) =>
+  `/videos/${demo.video.replace(/\.mp4$/, ".jpg")}`;
 const portrait = (demo: Recording) => demo.height > demo.width;
 
 function Length({ seconds }: { seconds: number }) {
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
-  return <time dateTime={`PT${m}M${s}S`}>{`${m}:${String(s).padStart(2, "0")}`}</time>;
+  return (
+    <time
+      dateTime={`PT${m}M${s}S`}
+    >{`${m}:${String(s).padStart(2, "0")}`}</time>
+  );
 }
 
 function Sound({ label }: { label: string }) {
@@ -27,7 +39,8 @@ function rows(list: Recording[]) {
   const out: Recording[][] = [];
   for (const demo of list) {
     const last = out[out.length - 1];
-    if (last && portrait(demo) && last.length === 1 && portrait(last[0])) last.push(demo);
+    if (last && portrait(demo) && last.length === 1 && portrait(last[0]))
+      last.push(demo);
     else out.push([demo]);
   }
   return out;
@@ -35,7 +48,15 @@ function rows(list: Recording[]) {
 
 // One recording with its title, length and caption, and its sound described in a caption track.
 // `heading` is its title's level: its own section on the demo page, under another elsewhere.
-export function DemoVideo({ demo, locale, heading = "h2" }: { demo: Recording; locale: Locale; heading?: "h2" | "h3" }) {
+export function DemoVideo({
+  demo,
+  locale,
+  heading = "h2",
+}: {
+  demo: Recording;
+  locale: Locale;
+  heading?: "h2" | "h3";
+}) {
   const c = content[locale];
   const text = c.demos[demo.id];
   const language = locales.find((l) => l.id === locale)!.label;
@@ -77,7 +98,9 @@ export default function Demo({ locale }: { locale: Locale }) {
   // One demo plays at a time: starting one pauses whichever was playing.
   useEffect(() => {
     const onPlay = (e: Event) => {
-      for (const video of document.querySelectorAll<HTMLVideoElement>(".demo video")) {
+      for (const video of document.querySelectorAll<HTMLVideoElement>(
+        ".demo video",
+      )) {
         if (video !== e.target && !video.paused) video.pause();
       }
     };
@@ -98,7 +121,14 @@ export default function Demo({ locale }: { locale: Locale }) {
             <li key={demo.id}>
               <a href={`#${demo.id}`}>
                 <span className="thumb">
-                  <img src={poster(demo)} alt="" width={demo.width} height={demo.height} loading="lazy" decoding="async" />
+                  <img
+                    src={poster(demo)}
+                    alt=""
+                    width={demo.width}
+                    height={demo.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <Length seconds={demo.seconds} />
                 </span>
                 <span className="card-title">{c.demos[demo.id].title}</span>
@@ -108,7 +138,10 @@ export default function Demo({ locale }: { locale: Locale }) {
           ))}
         </ul>
         {rows(demos).map((row) => (
-          <div className={row.length > 1 ? "demo-row pair" : "demo-row"} key={row[0].id}>
+          <div
+            className={row.length > 1 ? "demo-row pair" : "demo-row"}
+            key={row[0].id}
+          >
             {row.map((demo) => (
               <DemoVideo demo={demo} locale={locale} key={demo.id} />
             ))}
@@ -118,7 +151,10 @@ export default function Demo({ locale }: { locale: Locale }) {
           <p>{c.demoNext.text}</p>
           <ul className="links">
             <li>
-              <a className="primary" href={`${pagePath(locale, "home")}#quick-start`}>
+              <a
+                className="primary"
+                href={`${pagePath(locale, "home")}#quick-start`}
+              >
                 {c.getStarted}
               </a>
             </li>

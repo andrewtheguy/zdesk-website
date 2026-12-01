@@ -1,9 +1,20 @@
 import { useEffect, useState } from "react";
 import Shell from "./Shell";
-import { content, pagePath, type Guide as GuideName, type Locale } from "./content";
+import {
+  content,
+  pagePath,
+  type Guide as GuideName,
+  type Locale,
+} from "./content";
 import { guideText } from "./guides/text";
 
-export default function Guide({ locale, guide }: { locale: Locale; guide: GuideName }) {
+export default function Guide({
+  locale,
+  guide,
+}: {
+  locale: Locale;
+  guide: GuideName;
+}) {
   const c = content[locale];
   const g = guideText[guide][locale];
   // The contents mark the section being read: the last whose heading has passed the top third.
@@ -11,7 +22,9 @@ export default function Guide({ locale, guide }: { locale: Locale; guide: GuideN
   useEffect(() => {
     const sections = g.sections.map((s) => document.getElementById(s.id)!);
     const onScroll = () => {
-      const passed = sections.filter((s) => s.getBoundingClientRect().top < innerHeight / 3);
+      const passed = sections.filter(
+        (s) => s.getBoundingClientRect().top < innerHeight / 3,
+      );
       setCurrent(passed[passed.length - 1]?.id);
     };
     onScroll();
@@ -22,7 +35,10 @@ export default function Guide({ locale, guide }: { locale: Locale; guide: GuideN
     <ol>
       {g.sections.map((s) => (
         <li key={s.id}>
-          <a href={`#${s.id}`} aria-current={s.id === current ? "location" : undefined}>
+          <a
+            href={`#${s.id}`}
+            aria-current={s.id === current ? "location" : undefined}
+          >
             {s.title}
           </a>
         </li>

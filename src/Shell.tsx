@@ -1,10 +1,18 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { content, locales, pagePath, type Locale, type NavPage, type Page } from "./content";
+import {
+  content,
+  locales,
+  pagePath,
+  type Locale,
+  type NavPage,
+  type Page,
+} from "./content";
 
 const PAGES: NavPage[] = ["home", "demo", "guides", "wlshare"];
 
 // The top bar's link a page sits under: a guide under the guides.
-const navOf = (page: Page): NavPage => (page.endsWith("-guide") ? "guides" : (page as NavPage));
+const navOf = (page: Page): NavPage =>
+  page.endsWith("-guide") ? "guides" : (page as NavPage);
 
 // A menu is a disclosure of plain links, so it works before hydration; once hydrated, Escape or
 // a tap outside closes it.
@@ -32,13 +40,26 @@ function useDismiss() {
   return ref;
 }
 
-function PageLinks({ locale, page, className }: { locale: Locale; page: Page; className: string }) {
+function PageLinks({
+  locale,
+  page,
+  className,
+}: {
+  locale: Locale;
+  page: Page;
+  className: string;
+}) {
   const c = content[locale];
   return (
     <ul className={className}>
       {PAGES.map((p) => (
         <li key={p}>
-          <a href={pagePath(locale, p)} aria-current={p === page ? "page" : p === navOf(page) ? "true" : undefined}>
+          <a
+            href={pagePath(locale, p)}
+            aria-current={
+              p === page ? "page" : p === navOf(page) ? "true" : undefined
+            }
+          >
             {c.nav[p]}
           </a>
         </li>
@@ -67,7 +88,15 @@ function PageMenu({ locale, page }: { locale: Locale; page: Page }) {
 }
 
 // Each language named in itself.
-function LanguageMenu({ locale, page, label }: { locale: Locale; page: Page; label: (current: string) => string }) {
+function LanguageMenu({
+  locale,
+  page,
+  label,
+}: {
+  locale: Locale;
+  page: Page;
+  label: (current: string) => string;
+}) {
   const ref = useDismiss();
   const current = locales.find((l) => l.id === locale)!;
   return (
