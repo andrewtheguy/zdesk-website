@@ -14,6 +14,7 @@ to static pages, served by GitHub Pages.
 - `public/images/`: the stills, frames from the demo recordings' originals or captures of a session, each wider than 1600 pixels with a copy that wide beside it.
 - `public/videos/`: the home page's video and its poster, the guides' soundless loops, and the demo videos, each with a poster of the same name and, where it has sound, a caption file per locale.
 - `site.config.mjs`: the site's URL and routes, for prerendering and the sitemap.
+- `public/robots.txt`: lets every crawler, search engines and named AI crawlers alike, index the whole site. The build adds `sitemap.xml` and `llms.txt`, the site summarized for language models from each prerendered page's title and description. `src/meta.ts` gives every page its canonical URL, hreflang alternates (English as `x-default`) and schema.org JSON-LD.
 
 ```bash
 npm install
