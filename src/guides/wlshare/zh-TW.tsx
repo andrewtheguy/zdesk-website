@@ -35,8 +35,14 @@ const guide: GuideText = {
             head={["協定", "用途"]}
             rows={[
               [<code>wlr-screencopy</code>, "畫面，版本 2 或更新；必要"],
-              [<code>ext-image-copy-capture</code>, "指標的影像，與畫面分開擷取；必要"],
+              [
+                <>
+                  <code>ext-image-copy-capture</code> 及 <code>ext-image-capture-source</code> 的輸出來源
+                </>,
+                "指標的影像，與畫面分開擷取；兩者皆為必要",
+              ],
               [<code>xdg-output</code>, "每個輸出在版面配置中的位置，指標依此定位；版本 3，必要"],
+              [<code>wl_output</code>, "每個輸出的名稱，版本 4；必要：沒有名稱的輸出無法共享"],
               [<code>wlr-output-management</code>, "為用戶端調整無頭輸出的大小和縮放比例"],
               [
                 <>
@@ -157,7 +163,8 @@ journalctl --user -u wlshare -f`}</code>
           </p>
           <p>
             同一時間只有一個用戶端在桌面上。完成交握（包括登入）的連線會從目前持有桌面的一方接管桌面，就像 Windows
-            遠端桌面那樣，被接管的用戶端會得知是誰接管了它。RFB 的 shared
+            遠端桌面那樣。被接管的用戶端會被中斷連線，但不會得知是誰接管了它；常駐程式的記錄會在它的連線編號下記下{" "}
+            <code>client N took the desktop</code>。RFB 的 shared
             旗標不會改變任何事。因此中斷的用戶端不會留下任何東西：再次連線就能取回桌面，舊用戶端按住的按鍵和按鈕也會被放開。唯一的例外是持有者自己的第二個連線，它會顯示另一個輸出（請見
             <a href="#outputs">輸出</a>）。
           </p>
@@ -583,8 +590,10 @@ layout = "swayvnc"`}</code>
       body: (
         <>
           <p>
-            wlshare 會告訴有要求的用戶端影格緩衝區是以什麼密度繪製的，這是標準 RFB
-            做不到的，並把用戶端的密度當作輸出的縮放比例：2x 的瀏覽器會得到縮放比例 2 的輸出，以真實尺寸清晰顯示。一般 VNC
+            wlshare 會告訴有要求的用戶端影格緩衝區是以什麼密度繪製的，這是標準 RFB 做不到的。在合成器提供
+            wlr-output-management 時，它會把用戶端的密度當作無頭輸出的縮放比例：2x
+            的瀏覽器會得到縮放比例 2 的輸出，以真實尺寸清晰顯示。顯示器維持其設定的縮放比例，因此 2x
+            的瀏覽器連到縮放比例 1 的顯示器時，得到的是 1x 的桌面。一般 VNC
             用戶端收到同樣的像素，但沒有密度資訊，並以 1x 顯示。
           </p>
           <StillPair

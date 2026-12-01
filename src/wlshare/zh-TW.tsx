@@ -34,8 +34,9 @@ const text: WlshareText = {
       title: "以瀏覽器的密度清晰顯示",
       body: (
         <>
-          它告訴用戶端其像素是以什麼密度繪製的，這是標準 RFB
-          做不到的，並把瀏覽器的密度當作輸出的縮放比例：Retina 或 HiDPI 螢幕會清晰且以真實尺寸顯示桌面，無頭輸出則會跟隨視窗的大小。
+          它告訴用戶端其像素是以什麼密度繪製的，這是標準 RFB 做不到的。在提供 wlr-output-management
+          的合成器上，無頭輸出會把瀏覽器的密度當作縮放比例，並跟隨視窗的大小，因此 Retina 或 HiDPI
+          螢幕會清晰且以真實尺寸顯示桌面；顯示器則維持其設定的縮放比例。
         </>
       ),
     },
@@ -234,16 +235,22 @@ Components: main
 Signed-By: /etc/apt/keyrings/wlshare.gpg
 EOF
 sudo apt update && sudo apt install sway
-curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-trixie-amd64.deb
-sudo apt install ./wlshare-trixie-amd64.deb
-systemctl --user enable --now wlshare.service`}</code>
+curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-trixie-$(dpkg --print-architecture).deb
+sudo apt install ./wlshare-trixie-$(dpkg --print-architecture).deb`}</code>
           </pre>
           <p>在 Ubuntu 26.04（amd64 或 arm64）上：從 Ubuntu 本身安裝 sway 或 labwc，再安裝 wlshare 為它準備的套件：</p>
           <pre>
             <code>{`sudo apt update && sudo apt install sway
-curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-resolute-amd64.deb
-sudo apt install ./wlshare-resolute-amd64.deb
-systemctl --user enable --now wlshare.service`}</code>
+curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-resolute-$(dpkg --print-architecture).deb
+sudo apt install ./wlshare-resolute-$(dpkg --print-architecture).deb`}</code>
+          </pre>
+          <p>
+            安裝合成器並不會啟動工作階段，沒有工作階段時 wlshare 會在開始監聽前結束。請在執行中的 sway 或 labwc
+            工作階段裡，待工作階段把 <code>WAYLAND_DISPLAY</code> 交給使用者管理員後再啟動它。在全新或無頭的機器上，
+            <a href={`${guide}#headless`}>開機即啟動的無頭桌面</a>會建立工作階段，並隨之啟動 wlshare。
+          </p>
+          <pre>
+            <code>{`systemctl --user enable --now wlshare.service`}</code>
           </pre>
           <p>
             在另行設定之前，它監聽回送位址，不需要登入。<a href={guide}>wlshare 指南</a>

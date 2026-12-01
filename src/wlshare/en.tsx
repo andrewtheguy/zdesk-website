@@ -35,9 +35,10 @@ const text: WlshareText = {
       title: "Sharp at the browser's density",
       body: (
         <>
-          It tells the client the density its pixels are drawn at, which standard RFB cannot, and takes the
-          browser's as the output's scale: a Retina or HiDPI screen shows the desktop sharp and at its true size, and
-          a headless output follows the window's size.
+          It tells the client the density its pixels are drawn at, which standard RFB cannot. A headless output, on a
+          compositor with wlr-output-management, takes the browser's density as its scale and follows the window's
+          size, so a Retina or HiDPI screen shows the desktop sharp and at its true size; a monitor keeps the scale
+          it is set to.
         </>
       ),
     },
@@ -246,16 +247,24 @@ Components: main
 Signed-By: /etc/apt/keyrings/wlshare.gpg
 EOF
 sudo apt update && sudo apt install sway
-curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-trixie-amd64.deb
-sudo apt install ./wlshare-trixie-amd64.deb
-systemctl --user enable --now wlshare.service`}</code>
+curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-trixie-$(dpkg --print-architecture).deb
+sudo apt install ./wlshare-trixie-$(dpkg --print-architecture).deb`}</code>
           </pre>
           <p>On Ubuntu 26.04, amd64 or arm64: sway or labwc from Ubuntu itself, then wlshare's package for it:</p>
           <pre>
             <code>{`sudo apt update && sudo apt install sway
-curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-resolute-amd64.deb
-sudo apt install ./wlshare-resolute-amd64.deb
-systemctl --user enable --now wlshare.service`}</code>
+curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-resolute-$(dpkg --print-architecture).deb
+sudo apt install ./wlshare-resolute-$(dpkg --print-architecture).deb`}</code>
+          </pre>
+          <p>
+            Installing a compositor starts no session, and without one wlshare exits before it listens. Start it from
+            inside the running sway or labwc session, once the session has handed <code>WAYLAND_DISPLAY</code> to the
+            user manager. On a fresh or headless machine,{" "}
+            <a href={`${guide}#headless`}>a headless desktop, up at boot</a> sets up the session and starts wlshare
+            with it.
+          </p>
+          <pre>
+            <code>{`systemctl --user enable --now wlshare.service`}</code>
           </pre>
           <p>
             It listens on loopback with no login until told otherwise. The <a href={guide}>wlshare guide</a> covers
