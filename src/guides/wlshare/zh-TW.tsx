@@ -742,8 +742,12 @@ layout = "swayvnc"`}</code>
           <p>
             無論是整個桌面還是移動區域的 H.264，只要 VA-API
             找得到主機的硬體編碼器就由它編碼，否則由 libx264 編碼；
-            <code>hardware_h264 = false</code> 會略過硬體。VP9 一律由 libvpx
-            在處理器上編碼。驅動程式同時提供 Intel
+            <code>
+              video_encoder = "prefer-software"
+            </code> 會略過硬體；預設的 <code>"prefer-hardware"</code>{" "}
+            在沒有硬體編碼器時退回 libx264。VP9 由 libvpx
+            在處理器上編碼：本機的處理器，或者在 wlshare
+            設定了編碼代理程式時，代理程式的處理器。驅動程式同時提供 Intel
             的兩種編碼器時，啟動時的探測會先嘗試著色器編碼器，再嘗試低功耗編碼器，因為前者以較少的位元組送出更接近原貌的畫面；無論用哪一種，都會要求它的最高品質等級，並記錄它找到的結果：
           </p>
           <pre>
@@ -778,7 +782,9 @@ layout = "swayvnc"`}</code>
             <code>wlshare-enc-agent</code>
             。這是為非常快的有線連線而設計的，最主要的情況是虛擬機器借用其宿主機的編碼器：畫面只經過同一台機器內部的橋接器，不受任何網路卡速度的限制。另一種情況是區域網路上兩台有線連接的機器：Gigabit
             或更快的區域網路，wlshare 在傳送前壓縮畫面。它不適用於
-            Wi-Fi、跨據點的連線或網際網路。
+            Wi-Fi、跨據點的連線或網際網路。4:4:4 VP9
+            的工作階段也在那裡編碼，由代理程式處理器上的 libvpx
+            完成，傳送的畫面位元組數是 H.264 畫面的兩倍。
           </p>
           <Flow
             stages={[
@@ -807,13 +813,17 @@ layout = "swayvnc"`}</code>
           />
           <p>
             連線需要多快，取決於畫面中移動的內容。傳送的只有畫面中有變化的部分，因此靜止的桌面什麼也不傳送，輸入一個字母只有幾千位元組；而佔滿螢幕的視訊每個影格都是整個畫面。在
-            1920×1080 下每個影格是 3 MB，每秒 30 個影格時約 750
-            Mbit/s，3840×2160 則是它的四倍。選用之前請先知道：
+            1920×1080 下 H.264 每個影格是 3 MB，每秒 30 個影格時約 750
+            Mbit/s，3840×2160 則是它的四倍；4:4:4 VP9 都是它們的兩倍，分別為 1.5
+            Gbit/s 與 6
+            Gbit/s。實測的視訊樣本壓縮後約為一半或更少；取樣值與相鄰取樣值的預測相差很大的畫面（例如雜訊）壓縮不了，甚至會略多一些。各編碼的數字見{" "}
+            <a href="#encoding-agent-lan">兩台有線連接的機器</a>
+            。選用之前請先知道：
           </p>
           <ul>
             <li>
               <strong>沒有備援。</strong>設定了代理程式的 wlshare 沒有其他的
-              H.264 編碼器。代理程式不在時，需要 H.264
+              H.264 或 VP9 編碼器。代理程式不在時，需要其中任一者
               的工作階段會結束，下一個工作階段再嘗試代理程式。
             </li>
             <li>
@@ -858,7 +868,7 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             從 0.0.133 起，代理程式是 wlshare <a href={RELEASES}>發行版清單</a>
             中一個獨立的套件，支援的發行版和架構與 wlshare
             的套件相同；它為之編碼的 wlshare 也必須是 0.0.133
-            或更新的版本。它只相依於 libva，不帶 wlshare
+            或更新的版本。它只相依於 libva 與 libvpx，不帶 wlshare
             的其他任何東西，安裝它不會啟動任何服務：
           </p>
           <pre>
@@ -895,13 +905,18 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             的帳戶把金鑰存放在設定檔旁邊，並在 <code>config.toml</code>{" "}
             中指明代理程式。<code>address</code>{" "}
             是代理程式自己的位址，也就是它的 <code>LISTEN</code>；
-            <code>hardware_h264</code> 必須開啟，而它預設就是開啟的：
+            <code>enabled</code> 為必填：<code>true</code> 使用代理程式，
+            <code>false</code> 保留該表但不使用。<code>video_encoder</code>{" "}
+            維持預設值 <code>"prefer-hardware"</code>：若設為{" "}
+            <code>"prefer-software"</code> 又啟用了代理程式，wlshare
+            會拒絕啟動，因為代理程式是在它的 GPU 上編碼的。
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # 貼上，然後按 Ctrl-D`}</code>
           </pre>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"`}</code>
           </pre>
           <pre>
@@ -952,11 +967,16 @@ journalctl --user -b -u wlshare | grep h264
             連線大約能承載 940 Mbit/s 的畫面資料：每秒 30 個影格時，任何
             1920×1080 的視訊都在此之內，3840×2160 的視訊則要壓縮到原本的 31%
             或更少才行，實測的視訊樣本高於此，所以鋪滿 3840×2160
-            螢幕的視訊需要更快的連線。壓縮後的位元率超過連線所能承載的，影格率會下降。
+            螢幕的視訊需要更快的連線。以上是 H.264 的數字。4:4:4 VP9
+            傳送的取樣值是它的兩倍：實測的視訊樣本壓縮後在 1920×1080 時約 520
+            Mbit/s，Gigabit 連線可以承載；在 3840×2160 時約 1.6 Gbit/s，Gigabit
+            連線承載不了；1920×1080 的 VP9 視訊要壓縮到原本的 62%
+            或更少才容納得下。壓縮後的位元率超過連線所能承載的，影格率會下降。
           </p>
           <p>
             只有在確定連線能持續（而不只是瞬間）承載未壓縮的畫面時才關閉它：上述視訊在
             1920×1080 時為 750 Mbit/s，在 3840×2160 時為 3
+            Gbit/s（H.264），4:4:4 VP9 則是它的兩倍，分別為 1.5 Gbit/s 與 6
             Gbit/s。虛擬機器到其宿主機的橋接器就是這樣的連線，在那裡壓縮每個
             1920×1080 影格要占用宿主機的處理器約 3 毫秒（與 0.0.138
             未壓縮直接傳送相比），關閉壓縮後約 0.6
@@ -968,6 +988,7 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"
 compress = false`}</code>
           </pre>

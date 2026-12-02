@@ -792,11 +792,14 @@ layout = "swayvnc"`}</code>
           <p>
             The H.264, of the whole desktop or of a moving region, is the host's
             hardware encoder where VA-API finds one, and libx264 otherwise;{" "}
-            <code>hardware_h264 = false</code> skips the hardware. The VP9 is
-            always libvpx, on the processor. Where a driver has both of Intel's
-            encoders, the startup probe tries the shader one ahead of the
-            low-power one, since it sends fewer bytes for a closer picture; it
-            asks either for its highest quality level, and logs what it found:
+            <code>video_encoder = "prefer-software"</code> skips the hardware;
+            <code>"prefer-hardware"</code>, the default, falls back to libx264
+            where there is none. The VP9 is libvpx, on the processor: this
+            machine's, or the encoding agent's where wlshare is set to one.
+            Where a driver has both of Intel's encoders, the startup probe tries
+            the shader one ahead of the low-power one, since it sends fewer
+            bytes for a closer picture; it asks either for its highest quality
+            level, and logs what it found:
           </p>
           <pre>
             <code>{`journalctl --user -b -u wlshare | grep h264
@@ -840,7 +843,9 @@ layout = "swayvnc"`}</code>
             bridge inside the one machine, which no network card's speed holds
             back. Two wired machines on a LAN are the other case, gigabit or
             faster, wlshare packing the pictures on their way. It is not for
-            Wi-Fi, a link between sites or the internet.
+            Wi-Fi, a link between sites or the internet. A session in VP9 at
+            4:4:4 is coded there too, by libvpx on the agent's processor, its
+            pictures twice the bytes.
           </p>
           <Flow
             stages={[
@@ -871,15 +876,20 @@ layout = "swayvnc"`}</code>
             How fast the link has to be depends on what moves. Only what changed
             of a picture is sent, so a still desktop sends nothing and a typed
             letter a few kilobytes; a video filling the screen is the whole
-            picture every frame. At 1920×1080 that is 3 MB a frame, about 750
-            Mbit/s at 30 frames a second, and at 3840×2160 four times that.
-            Before choosing it:
+            picture every frame. At 1920×1080 that is 3 MB a frame in H.264,
+            about 750 Mbit/s at 30 frames a second, and at 3840×2160 four times
+            that; VP9 at 4:4:4 is twice each, 1.5 and 6 Gbit/s. Packed, the
+            video measured was about half of that or less; a picture whose
+            samples are far from what their neighbours predict, as noise is,
+            saves nothing and can be a little more.{" "}
+            <a href="#encoding-agent-lan">Two wired machines</a> has the figures
+            by codec. Before choosing it:
           </p>
           <ul>
             <li>
               <strong>No fallback.</strong> A wlshare set to an agent has no
-              other H.264 encoder. With the agent away, a session that needs
-              H.264 ends, and the next one tries the agent again.
+              other H.264 or VP9 encoder. With the agent away, a session that
+              needs either ends, and the next one tries the agent again.
             </li>
             <li>
               <strong>One wlshare an agent.</strong> An agent codes for one
@@ -924,8 +934,8 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             The agent is a package of its own on wlshare's{" "}
             <a href={RELEASES}>releases</a> from 0.0.133 on, for the same suites
             and architectures as wlshare's, and the wlshare it codes for is
-            0.0.133 or later too. It depends on libva alone and brings nothing
-            else of wlshare's, and installing it starts nothing:
+            0.0.133 or later too. It depends on libva and libvpx alone and
+            brings nothing else of wlshare's, and installing it starts nothing:
           </p>
           <pre>
             <code>{`curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-trixie-amd64.deb
@@ -963,14 +973,19 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             <strong>In the guest</strong>, as the account wlshare runs as, save
             the key beside the configuration and name the agent in{" "}
             <code>config.toml</code>. <code>address</code> is the agent's own,
-            what its <code>LISTEN</code> says, and <code>hardware_h264</code>{" "}
-            has to be on, which it is by default:
+            what its <code>LISTEN</code> says, and <code>enabled</code> is
+            required: <code>true</code> uses the agent, <code>false</code> keeps
+            the table unused. <code>video_encoder</code> stays at its default,{" "}
+            <code>"prefer-hardware"</code>: wlshare refuses to start with{" "}
+            <code>"prefer-software"</code> and the agent enabled, since the
+            agent codes on its GPU.
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # paste, then Ctrl-D`}</code>
           </pre>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"`}</code>
           </pre>
           <pre>
@@ -1031,24 +1046,30 @@ journalctl --user -b -u wlshare | grep h264
             link carries about 940 Mbit/s of pictures: at 30 frames a second
             that is any 1920×1080 video, and a 3840×2160 one that packs to 31%
             of its bytes or less, which the video measured is over, so a video
-            that fills a 3840×2160 screen wants a faster link. A video whose
-            packed bitrate is over what the link carries has its frame rate
-            fall.
+            that fills a 3840×2160 screen wants a faster link. Those are H.264's
+            figures. VP9 at 4:4:4 sends twice the samples: the video measured
+            packs to about 520 Mbit/s at 1920×1080, which gigabit carries, and
+            1.6 Gbit/s at 3840×2160, which it does not, and a 1920×1080 video in
+            it fits only where it packs to 62% of its bytes or less. A video
+            whose packed bitrate is over what the link carries has its frame
+            rate fall.
           </p>
           <p>
             Turn it off only where you are sure the link keeps up the pictures
             as they are, sustained and not only in bursts: 750 Mbit/s for that
-            video at 1920×1080 and 3 Gbit/s at 3840×2160. A guest's bridge to
-            the host it runs on is one, where packing costs about 3 ms of the
-            host's processor a 1920×1080 frame, against 0.0.138 sending them as
-            they are, and turned off 0.6 ms; sharing memory there, above, sends
-            no pictures at all, only the coded frames back. Where in doubt,
-            leave it on. The agent needs nothing set either way.{" "}
+            video at 1920×1080 and 3 Gbit/s at 3840×2160 in H.264, and twice
+            that in VP9 at 4:4:4, 1.5 and 6 Gbit/s. A guest's bridge to the host
+            it runs on is one, where packing costs about 3 ms of the host's
+            processor a 1920×1080 frame, against 0.0.138 sending them as they
+            are, and turned off 0.6 ms; sharing memory there, above, sends no
+            pictures at all, only the coded frames back. Where in doubt, leave
+            it on. The agent needs nothing set either way.{" "}
             <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"
 compress = false`}</code>
           </pre>

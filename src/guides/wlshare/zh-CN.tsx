@@ -730,8 +730,10 @@ layout = "swayvnc"`}</code>
           <p>
             H.264，无论是整个桌面的还是运动区域的，在 VA-API
             找到硬件编码器时由主机的硬件编码器编码，否则由 libx264 编码；
-            <code>hardware_h264 = false</code> 跳过硬件。VP9 始终由 libvpx
-            在处理器上编码。驱动同时提供 Intel
+            <code>video_encoder = "prefer-software"</code> 跳过硬件；默认的{" "}
+            <code>"prefer-hardware"</code> 在没有硬件编码器时回退到 libx264。VP9
+            由 libvpx 在处理器上编码：本机的处理器，或者在 wlshare
+            设置了编码代理时，代理的处理器。驱动同时提供 Intel
             的两种编码器时，启动时的探测会先尝试着色器编码器，再尝试低功耗编码器，因为前者用更少的字节送出更接近原样的画面；无论用哪一种，都要求它的最高质量级别，并把找到的结果写入日志：
           </p>
           <pre>
@@ -765,7 +767,9 @@ layout = "swayvnc"`}</code>
             H.264。它也可以改由另一台机器的硬件编码器来编码，那台机器运行编码代理{" "}
             <code>wlshare-enc-agent</code>
             。这适用于非常快的有线链路，首先是虚拟机借用它所在宿主机的编码器：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是局域网上两台有线连接的机器：千兆或更快的局域网，wlshare
-            在发送前压缩画面。它不适用于 Wi-Fi、跨站点的链路或互联网。
+            在发送前压缩画面。它不适用于 Wi-Fi、跨站点的链路或互联网。4:4:4 VP9
+            的会话也在那里编码，由代理的处理器上的 libvpx
+            完成，发送的画面字节数是 H.264 画面的两倍。
           </p>
           <Flow
             stages={[
@@ -791,13 +795,16 @@ layout = "swayvnc"`}</code>
           />
           <p>
             链路需要多快，取决于画面中运动的内容。发送的只是画面中变化的部分，所以静止的桌面什么也不发送，输入一个字母只有几千字节；而铺满屏幕的视频每一帧都是整幅画面。在
-            1920×1080 下每帧是 3 MB，每秒 30 帧时约 750 Mbit/s，3840×2160
-            则是它的四倍。选用之前要知道：
+            1920×1080 下 H.264 每帧是 3 MB，每秒 30 帧时约 750 Mbit/s，3840×2160
+            则是它的四倍；4:4:4 VP9 都是它们的两倍，分别为 1.5 Gbit/s 和 6
+            Gbit/s。实测的视频样本压缩后约为一半或更少；采样值与相邻采样值的预测相差很大的画面（例如噪点）压缩不了，甚至会略多一些。各编码的数字见{" "}
+            <a href="#encoding-agent-lan">两台有线连接的机器</a>
+            。选用之前要知道：
           </p>
           <ul>
             <li>
-              <strong>没有后备。</strong>设置了代理的 wlshare 没有别的 H.264
-              编码器。代理不在时，需要 H.264
+              <strong>没有后备。</strong>设置了代理的 wlshare 没有别的 H.264 或
+              VP9 编码器。代理不在时，需要其中任何一种
               的会话会结束，下一个会话再去尝试代理。
             </li>
             <li>
@@ -841,7 +848,7 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             从 0.0.133 起，代理是 wlshare <a href={RELEASES}>发布页面</a>
             上一个独立的软件包，支持的发行版和架构与 wlshare
             的软件包相同；它为之编码的 wlshare 也要是 0.0.133
-            或更新的版本。它只依赖 libva，不带 wlshare
+            或更新的版本。它只依赖 libva 和 libvpx，不带 wlshare
             的其他任何东西，安装它不会启动任何服务：
           </p>
           <pre>
@@ -877,14 +884,18 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             <strong>在虚拟机里</strong>，以运行 wlshare
             的账户把密钥保存在配置文件旁边，并在 <code>config.toml</code>{" "}
             中指明代理。<code>address</code> 是代理自己的地址，也就是它的{" "}
-            <code>LISTEN</code>；<code>hardware_h264</code>{" "}
-            必须开启，它默认就是开启的：
+            <code>LISTEN</code>；<code>enabled</code> 是必填项：
+            <code>true</code> 使用代理，<code>false</code> 保留该表但不使用。
+            <code>video_encoder</code> 保持默认值 <code>"prefer-hardware"</code>
+            ：如果设为 <code>"prefer-software"</code> 同时启用了代理，wlshare
+            会拒绝启动，因为代理是在它的 GPU 上编码的。
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # 粘贴，然后按 Ctrl-D`}</code>
           </pre>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"`}</code>
           </pre>
           <pre>
@@ -935,11 +946,16 @@ journalctl --user -b -u wlshare | grep h264
             940 Mbit/s 的画面数据：每秒 30 帧时，任何 1920×1080
             的视频都在此之内，3840×2160 的视频则要压缩到原来的 31%
             或更少才行，实测的视频样本高于此，所以铺满 3840×2160
-            屏幕的视频需要更快的链路。压缩后的码率超过链路所能承载的，帧率会下降。
+            屏幕的视频需要更快的链路。以上是 H.264 的数字。4:4:4 VP9
+            发送的采样值是它的两倍：实测的视频样本压缩后在 1920×1080 时约 520
+            Mbit/s，千兆链路可以承载；在 3840×2160 时约 1.6
+            Gbit/s，千兆链路承载不了；1920×1080 的 VP9 视频要压缩到原来的 62%
+            或更少才放得下。压缩后的码率超过链路所能承载的，帧率会下降。
           </p>
           <p>
             只有在确定链路能持续（而不只是瞬间）承载不压缩的画面时才关掉它：上述视频在
             1920×1080 时为 750 Mbit/s，在 3840×2160 时为 3
+            Gbit/s（H.264），4:4:4 VP9 则是它的两倍，分别为 1.5 Gbit/s 和 6
             Gbit/s。虚拟机到它所在宿主机的网桥就是这样的链路，在那里压缩每帧
             1920×1080 的画面要占用宿主机的处理器约 3 毫秒（与 0.0.138
             不压缩直接发送相比），关闭压缩后约 0.6
@@ -949,6 +965,7 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"
 compress = false`}</code>
           </pre>
