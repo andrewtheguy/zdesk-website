@@ -838,9 +838,9 @@ layout = "swayvnc"`}</code>
             a wired link that is very fast, and above all for a virtual machine
             borrowing the encoder of the host it runs on: the pictures cross a
             bridge inside the one machine, which no network card's speed holds
-            back. Two wired machines on a LAN are the other case: a LAN faster
-            than gigabit, or a gigabit one with wlshare compressing the
-            pictures. It is not for Wi-Fi, a link between sites or the internet.
+            back. Two wired machines on a LAN are the other case, gigabit or
+            faster, wlshare packing the pictures on their way. It is not for
+            Wi-Fi, a link between sites or the internet.
           </p>
           <Flow
             stages={[
@@ -850,7 +850,7 @@ layout = "swayvnc"`}</code>
                 body: (
                   <p>
                     wlshare, with no GPU: sends the agent what changed of each
-                    picture, uncompressed
+                    picture, packed
                   </p>
                 ),
               },
@@ -999,7 +999,10 @@ journalctl --user -b -u wlshare | grep h264
             <code>[enc_agent]</code> table names its memory in the guest, and
             the agent's <code>SHARED_MEMORY</code> the file behind it on the
             host. The guest boots without Secure Boot, and the file's
-            permissions are what keep anyone else out of the pictures.{" "}
+            permissions are what keep anyone else out of the pictures. From
+            0.0.139 on, a stream the memory has no room for is refused and its
+            session ends, where it used to be sent over the network: 64 MiB
+            holds twenty 1920×1080 pictures or five 3840×2160 ones.{" "}
             <a href={wl("docs/enc-agent.md#shared-memory-with-the-guest")}>
               Shared memory with the guest
             </a>{" "}
@@ -1009,35 +1012,41 @@ journalctl --user -b -u wlshare | grep h264
           <p>
             The same steps, with the two machines' LAN addresses for{" "}
             <code>LISTEN</code>, <code>ALLOW</code> and <code>address</code>, on
-            a wired LAN faster than gigabit: 2.5 Gbit/s or more.
+            a wired LAN, gigabit or faster.
           </p>
           <p>
-            From 0.0.137 on, a gigabit LAN does as well, with{" "}
-            <code>compress</code> on in the <code>[enc_agent]</code> table.
-            wlshare then packs each picture before it sends it, exactly, sample
-            for sample. As of 0.0.138 the video measured is about half of the
-            bytes at 1920×1080 and under two fifths at 3840×2160, about 360 and
-            1120 Mbit/s at 30 frames a second, for one to two milliseconds of
-            wlshare's processor a 1920×1080 picture, depending on the processor,
-            and a little more of the agent's. How far a picture packs depends on
-            what it shows: the further its samples are from what their
-            neighbours predict, the less it packs. A gigabit link carries about
-            940 Mbit/s of pictures: at 30 frames a second that is any 1920×1080
-            video, and a 3840×2160 one that packs to 31% of its bytes or less,
-            which the video measured is over, so a video that fills a 3840×2160
-            screen wants a faster link. A video whose packed bitrate is over
-            what the link carries has its frame rate fall. The agent needs
-            nothing set. Leave it off between a guest and its host, where a
-            picture crosses sooner than it packs.{" "}
-            <a href={wl("docs/enc-agent.md#compressing-the-pictures-on-a-lan")}>
-              Compressing the pictures on a LAN
-            </a>{" "}
+            wlshare packs each picture before it sends it, exactly, sample for
+            sample, so a gigabit LAN does as well. From 0.0.139 on{" "}
+            <code>compress</code> is on unless it is set off, where 0.0.137 and
+            0.0.138 had it off unless it was set on. The video measured is about
+            half of the bytes at 1920×1080 and under two fifths at 3840×2160,
+            about 360 and 1120 Mbit/s at 30 frames a second, for one to two
+            milliseconds of wlshare's processor a 1920×1080 picture, depending
+            on the processor, and a little more of the agent's. How far a
+            picture packs depends on what it shows: the further its samples are
+            from what their neighbours predict, the less it packs. A gigabit
+            link carries about 940 Mbit/s of pictures: at 30 frames a second
+            that is any 1920×1080 video, and a 3840×2160 one that packs to 31%
+            of its bytes or less, which the video measured is over, so a video
+            that fills a 3840×2160 screen wants a faster link. A video whose
+            packed bitrate is over what the link carries has its frame rate
+            fall.
+          </p>
+          <p>
+            Turn it off only where you are sure the link keeps up the pictures
+            as they are, sustained and not only in bursts: 750 Mbit/s for that
+            video at 1920×1080 and 3 Gbit/s at 3840×2160. A guest's bridge to
+            the host it runs on is one, where packing costs about 3 ms of the
+            host's processor a 1920×1080 frame; sharing memory there, above,
+            sends nothing at all. Where in doubt, leave it on. The agent needs
+            nothing set either way.{" "}
+            <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
           <pre>
             <code>{`[enc_agent]
 address = "192.168.1.20:5990"
-compress = true`}</code>
+compress = false`}</code>
           </pre>
           <h3 id="encoding-agent-trouble">When it does not work</h3>
           <Table
