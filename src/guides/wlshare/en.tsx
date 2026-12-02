@@ -793,7 +793,8 @@ layout = "swayvnc"`}</code>
             The H.264, of the whole desktop or of a moving region, is the host's
             hardware encoder where VA-API finds one, and libx264 otherwise;{" "}
             <code>hardware_h264 = false</code> skips the hardware. The VP9 is
-            always libvpx, on the processor. Where a driver has both of Intel's
+            libvpx, on the processor: this machine's, or the encoding agent's
+            where wlshare is set to one. Where a driver has both of Intel's
             encoders, the startup probe tries the shader one ahead of the
             low-power one, since it sends fewer bytes for a closer picture; it
             asks either for its highest quality level, and logs what it found:
@@ -840,7 +841,9 @@ layout = "swayvnc"`}</code>
             bridge inside the one machine, which no network card's speed holds
             back. Two wired machines on a LAN are the other case, gigabit or
             faster, wlshare packing the pictures on their way. It is not for
-            Wi-Fi, a link between sites or the internet.
+            Wi-Fi, a link between sites or the internet. A session in VP9 at
+            4:4:4 is coded there too, by libvpx on the agent's processor, its
+            pictures twice the bytes.
           </p>
           <Flow
             stages={[
@@ -878,8 +881,8 @@ layout = "swayvnc"`}</code>
           <ul>
             <li>
               <strong>No fallback.</strong> A wlshare set to an agent has no
-              other H.264 encoder. With the agent away, a session that needs
-              H.264 ends, and the next one tries the agent again.
+              other H.264 or VP9 encoder. With the agent away, a session that
+              needs either ends, and the next one tries the agent again.
             </li>
             <li>
               <strong>One wlshare an agent.</strong> An agent codes for one
@@ -924,8 +927,8 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             The agent is a package of its own on wlshare's{" "}
             <a href={RELEASES}>releases</a> from 0.0.133 on, for the same suites
             and architectures as wlshare's, and the wlshare it codes for is
-            0.0.133 or later too. It depends on libva alone and brings nothing
-            else of wlshare's, and installing it starts nothing:
+            0.0.133 or later too. It depends on libva and libvpx alone and
+            brings nothing else of wlshare's, and installing it starts nothing:
           </p>
           <pre>
             <code>{`curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-trixie-amd64.deb

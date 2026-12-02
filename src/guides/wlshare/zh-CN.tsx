@@ -730,8 +730,9 @@ layout = "swayvnc"`}</code>
           <p>
             H.264，无论是整个桌面的还是运动区域的，在 VA-API
             找到硬件编码器时由主机的硬件编码器编码，否则由 libx264 编码；
-            <code>hardware_h264 = false</code> 跳过硬件。VP9 始终由 libvpx
-            在处理器上编码。驱动同时提供 Intel
+            <code>hardware_h264 = false</code> 跳过硬件。VP9 由 libvpx
+            在处理器上编码：本机的处理器，或者在 wlshare
+            设置了编码代理时，代理的处理器。驱动同时提供 Intel
             的两种编码器时，启动时的探测会先尝试着色器编码器，再尝试低功耗编码器，因为前者用更少的字节送出更接近原样的画面；无论用哪一种，都要求它的最高质量级别，并把找到的结果写入日志：
           </p>
           <pre>
@@ -765,7 +766,9 @@ layout = "swayvnc"`}</code>
             H.264。它也可以改由另一台机器的硬件编码器来编码，那台机器运行编码代理{" "}
             <code>wlshare-enc-agent</code>
             。这适用于非常快的有线链路，首先是虚拟机借用它所在宿主机的编码器：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是局域网上两台有线连接的机器：千兆或更快的局域网，wlshare
-            在发送前压缩画面。它不适用于 Wi-Fi、跨站点的链路或互联网。
+            在发送前压缩画面。它不适用于 Wi-Fi、跨站点的链路或互联网。4:4:4 VP9
+            的会话也在那里编码，由代理的处理器上的 libvpx
+            完成，发送的画面字节数是 H.264 画面的两倍。
           </p>
           <Flow
             stages={[
@@ -796,8 +799,8 @@ layout = "swayvnc"`}</code>
           </p>
           <ul>
             <li>
-              <strong>没有后备。</strong>设置了代理的 wlshare 没有别的 H.264
-              编码器。代理不在时，需要 H.264
+              <strong>没有后备。</strong>设置了代理的 wlshare 没有别的 H.264 或
+              VP9 编码器。代理不在时，需要其中任何一种
               的会话会结束，下一个会话再去尝试代理。
             </li>
             <li>
@@ -841,7 +844,7 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             从 0.0.133 起，代理是 wlshare <a href={RELEASES}>发布页面</a>
             上一个独立的软件包，支持的发行版和架构与 wlshare
             的软件包相同；它为之编码的 wlshare 也要是 0.0.133
-            或更新的版本。它只依赖 libva，不带 wlshare
+            或更新的版本。它只依赖 libva 和 libvpx，不带 wlshare
             的其他任何东西，安装它不会启动任何服务：
           </p>
           <pre>

@@ -742,8 +742,9 @@ layout = "swayvnc"`}</code>
           <p>
             無論是整個桌面還是移動區域的 H.264，只要 VA-API
             找得到主機的硬體編碼器就由它編碼，否則由 libx264 編碼；
-            <code>hardware_h264 = false</code> 會略過硬體。VP9 一律由 libvpx
-            在處理器上編碼。驅動程式同時提供 Intel
+            <code>hardware_h264 = false</code> 會略過硬體。VP9 由 libvpx
+            在處理器上編碼：本機的處理器，或者在 wlshare
+            設定了編碼代理程式時，代理程式的處理器。驅動程式同時提供 Intel
             的兩種編碼器時，啟動時的探測會先嘗試著色器編碼器，再嘗試低功耗編碼器，因為前者以較少的位元組送出更接近原貌的畫面；無論用哪一種，都會要求它的最高品質等級，並記錄它找到的結果：
           </p>
           <pre>
@@ -778,7 +779,9 @@ layout = "swayvnc"`}</code>
             <code>wlshare-enc-agent</code>
             。這是為非常快的有線連線而設計的，最主要的情況是虛擬機器借用其宿主機的編碼器：畫面只經過同一台機器內部的橋接器，不受任何網路卡速度的限制。另一種情況是區域網路上兩台有線連接的機器：Gigabit
             或更快的區域網路，wlshare 在傳送前壓縮畫面。它不適用於
-            Wi-Fi、跨據點的連線或網際網路。
+            Wi-Fi、跨據點的連線或網際網路。4:4:4 VP9
+            的工作階段也在那裡編碼，由代理程式處理器上的 libvpx
+            完成，傳送的畫面位元組數是 H.264 畫面的兩倍。
           </p>
           <Flow
             stages={[
@@ -813,7 +816,7 @@ layout = "swayvnc"`}</code>
           <ul>
             <li>
               <strong>沒有備援。</strong>設定了代理程式的 wlshare 沒有其他的
-              H.264 編碼器。代理程式不在時，需要 H.264
+              H.264 或 VP9 編碼器。代理程式不在時，需要其中任一者
               的工作階段會結束，下一個工作階段再嘗試代理程式。
             </li>
             <li>
@@ -858,7 +861,7 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             從 0.0.133 起，代理程式是 wlshare <a href={RELEASES}>發行版清單</a>
             中一個獨立的套件，支援的發行版和架構與 wlshare
             的套件相同；它為之編碼的 wlshare 也必須是 0.0.133
-            或更新的版本。它只相依於 libva，不帶 wlshare
+            或更新的版本。它只相依於 libva 與 libvpx，不帶 wlshare
             的其他任何東西，安裝它不會啟動任何服務：
           </p>
           <pre>
