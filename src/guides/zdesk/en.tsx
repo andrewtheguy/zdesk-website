@@ -1459,13 +1459,14 @@ password_ref = "wayland"`}</code>
             stream of its own, which the page decodes with a decoder each and
             puts back together on the GPU. It is coded as the video is, by the
             host's hardware H.264 encoder where it has one and libx264
-            otherwise, so coloured text stays crisp without VP9's share of the
-            processor, and a change with no colour in it, black text on white,
-            is one stream's alone. A host that codes its video on an encoding
-            agent codes this on its own processor, by libx264, for now. Its
-            bytes and processor are not measured yet. It is greyed where the
-            video is, and where the browser has no WebGL 2. It needs zDesk
-            0.0.536 and wlshare 0.0.142, or later.
+            otherwise, and a change with no colour in it, black text on white,
+            is one stream's alone. By either encoder it takes about two and a
+            half times the video's processor for about a tenth fewer bytes and a
+            finer picture, and shows a whole 2880x1800 screen in motion at fewer
+            frames a second than the video. A host that codes its video on an
+            encoding agent codes this on its own processor, by libx264, for now.
+            It is greyed where the video is, and where the browser has no WebGL
+            2. It needs zDesk 0.0.536 and wlshare 0.0.142, or later.
           </p>
           <p>
             Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and
