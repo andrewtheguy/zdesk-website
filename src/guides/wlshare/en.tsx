@@ -1000,9 +1000,11 @@ journalctl --user -b -u wlshare | grep h264
             the agent's <code>SHARED_MEMORY</code> the file behind it on the
             host. The guest boots without Secure Boot, and the file's
             permissions are what keep anyone else out of the pictures. From
-            0.0.139 on, a stream the memory has no room for is refused and its
-            session ends, where it used to be sent over the network: 64 MiB
-            holds twenty 1920×1080 pictures or five 3840×2160 ones.{" "}
+            0.0.139 on, a stream the memory has no room for is refused, where it
+            used to be sent over the network: the desktop's video stream then
+            ends its session, and a tiles session's H.264 region is sent as
+            still tiles instead. 64 MiB holds twenty 1920×1080 pictures or five
+            3840×2160 ones.{" "}
             <a href={wl("docs/enc-agent.md#shared-memory-with-the-guest")}>
               Shared memory with the guest
             </a>{" "}
@@ -1037,9 +1039,10 @@ journalctl --user -b -u wlshare | grep h264
             as they are, sustained and not only in bursts: 750 Mbit/s for that
             video at 1920×1080 and 3 Gbit/s at 3840×2160. A guest's bridge to
             the host it runs on is one, where packing costs about 3 ms of the
-            host's processor a 1920×1080 frame; sharing memory there, above,
-            sends nothing at all. Where in doubt, leave it on. The agent needs
-            nothing set either way.{" "}
+            host's processor a 1920×1080 frame, against 0.0.138 sending them as
+            they are; sharing memory there, above, sends no pictures at all,
+            only the coded frames back. Where in doubt, leave it on. The agent
+            needs nothing set either way.{" "}
             <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
