@@ -1041,19 +1041,24 @@ journalctl --user -b -u wlshare | grep h264
             link carries about 940 Mbit/s of pictures: at 30 frames a second
             that is any 1920×1080 video, and a 3840×2160 one that packs to 31%
             of its bytes or less, which the video measured is over, so a video
-            that fills a 3840×2160 screen wants a faster link. A video whose
-            packed bitrate is over what the link carries has its frame rate
-            fall.
+            that fills a 3840×2160 screen wants a faster link. Those are H.264's
+            figures. VP9 at 4:4:4 sends twice the samples: the video measured
+            packs to about 520 Mbit/s at 1920×1080, which gigabit carries, and
+            1.6 Gbit/s at 3840×2160, which it does not, and a 1920×1080 video in
+            it fits only where it packs to 62% of its bytes or less. A video
+            whose packed bitrate is over what the link carries has its frame
+            rate fall.
           </p>
           <p>
             Turn it off only where you are sure the link keeps up the pictures
             as they are, sustained and not only in bursts: 750 Mbit/s for that
-            video at 1920×1080 and 3 Gbit/s at 3840×2160. A guest's bridge to
-            the host it runs on is one, where packing costs about 3 ms of the
-            host's processor a 1920×1080 frame, against 0.0.138 sending them as
-            they are, and turned off 0.6 ms; sharing memory there, above, sends
-            no pictures at all, only the coded frames back. Where in doubt,
-            leave it on. The agent needs nothing set either way.{" "}
+            video at 1920×1080 and 3 Gbit/s at 3840×2160 in H.264, and twice
+            that in VP9 at 4:4:4, 1.5 and 6 Gbit/s. A guest's bridge to the host
+            it runs on is one, where packing costs about 3 ms of the host's
+            processor a 1920×1080 frame, against 0.0.138 sending them as they
+            are, and turned off 0.6 ms; sharing memory there, above, sends no
+            pictures at all, only the coded frames back. Where in doubt, leave
+            it on. The agent needs nothing set either way.{" "}
             <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
