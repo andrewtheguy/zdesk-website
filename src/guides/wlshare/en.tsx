@@ -785,9 +785,10 @@ layout = "swayvnc"`}</code>
             group (see{" "}
             <a href={`${zdeskGuide}#wlshare`}>wlshare in the zDesk guide</a>):
             its H.264 of the whole desktop, fitted to the link; that video as
-            VP9 at 4:4:4; RemoteFX Progressive tiles; lossless WebP tiles with a
-            video stream for each region that moves; or lossless tiles, still or
-            moving, what moves coded by a median predictor.
+            VP9 at 4:4:4, or as H.264 at 4:4:4 in three planes; RemoteFX
+            Progressive tiles; lossless WebP tiles with a video stream for each
+            region that moves; or lossless tiles, still or moving, what moves
+            coded by a median predictor.
           </p>
           <p>
             The H.264, of the whole desktop or of a moving region, is the host's
@@ -795,11 +796,12 @@ layout = "swayvnc"`}</code>
             <code>video_encoder = "prefer-software"</code> skips the hardware;
             <code>"prefer-hardware"</code>, the default, falls back to libx264
             where there is none. The VP9 is always libvpx, on this machine's
-            processor, with an encoding agent or without. Where a driver has
-            both of Intel's encoders, the startup probe tries the shader one
-            ahead of the low-power one, since it sends fewer bytes for a closer
-            picture; it asks either for its highest quality level, and logs what
-            it found:
+            processor, with an encoding agent or without. H.264 at 4:4:4 is
+            three streams, one for each of the picture's planes, each coded as
+            the video is, on this machine. Where a driver has both of Intel's
+            encoders, the startup probe tries the shader one ahead of the
+            low-power one, since it sends fewer bytes for a closer picture; it
+            asks either for its highest quality level, and logs what it found:
           </p>
           <pre>
             <code>{`journalctl --user -b -u wlshare | grep h264
@@ -845,7 +847,7 @@ layout = "swayvnc"`}</code>
             faster, wlshare packing the pictures on their way. It is not for
             Wi-Fi, a link between sites or the internet. The agent codes by its
             GPU alone: a session in VP9 at 4:4:4 is coded by libvpx on wlshare's
-            own processor.
+            own processor, and one in H.264 at 4:4:4 by libx264 there, for now.
           </p>
           <Flow
             stages={[
