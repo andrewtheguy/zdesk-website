@@ -876,9 +876,12 @@ layout = "swayvnc"`}</code>
             How fast the link has to be depends on what moves. Only what changed
             of a picture is sent, so a still desktop sends nothing and a typed
             letter a few kilobytes; a video filling the screen is the whole
-            picture every frame. At 1920×1080 that is 3 MB a frame, about 750
-            Mbit/s at 30 frames a second, and at 3840×2160 four times that.
-            Before choosing it:
+            picture every frame. At 1920×1080 that is 3 MB a frame in H.264,
+            about 750 Mbit/s at 30 frames a second, and at 3840×2160 four times
+            that; VP9 at 4:4:4 is twice each, 1.5 and 6 Gbit/s. Packing takes
+            that to about half or less:{" "}
+            <a href="#encoding-agent-lan">Two wired machines</a> has the figures
+            by codec. Before choosing it:
           </p>
           <ul>
             <li>
