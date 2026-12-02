@@ -878,8 +878,10 @@ layout = "swayvnc"`}</code>
             letter a few kilobytes; a video filling the screen is the whole
             picture every frame. At 1920×1080 that is 3 MB a frame in H.264,
             about 750 Mbit/s at 30 frames a second, and at 3840×2160 four times
-            that; VP9 at 4:4:4 is twice each, 1.5 and 6 Gbit/s. Packing takes
-            that to about half or less:{" "}
+            that; VP9 at 4:4:4 is twice each, 1.5 and 6 Gbit/s. Packed, the
+            video measured was about half of that or less; a picture whose
+            samples are far from what their neighbours predict, as noise is,
+            saves nothing and can be a little more.{" "}
             <a href="#encoding-agent-lan">Two wired machines</a> has the figures
             by codec. Before choosing it:
           </p>
