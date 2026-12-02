@@ -730,8 +730,9 @@ layout = "swayvnc"`}</code>
           <p>
             H.264，无论是整个桌面的还是运动区域的，在 VA-API
             找到硬件编码器时由主机的硬件编码器编码，否则由 libx264 编码；
-            <code>hardware_h264 = false</code> 跳过硬件。VP9 由 libvpx
-            在处理器上编码：本机的处理器，或者在 wlshare
+            <code>video_encoder = "prefer-software"</code> 跳过硬件；默认的{" "}
+            <code>"prefer-hardware"</code> 在没有硬件编码器时回退到 libx264。VP9
+            由 libvpx 在处理器上编码：本机的处理器，或者在 wlshare
             设置了编码代理时，代理的处理器。驱动同时提供 Intel
             的两种编码器时，启动时的探测会先尝试着色器编码器，再尝试低功耗编码器，因为前者用更少的字节送出更接近原样的画面；无论用哪一种，都要求它的最高质量级别，并把找到的结果写入日志：
           </p>
@@ -880,14 +881,18 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             <strong>在虚拟机里</strong>，以运行 wlshare
             的账户把密钥保存在配置文件旁边，并在 <code>config.toml</code>{" "}
             中指明代理。<code>address</code> 是代理自己的地址，也就是它的{" "}
-            <code>LISTEN</code>；<code>hardware_h264</code>{" "}
-            必须开启，它默认就是开启的：
+            <code>LISTEN</code>；<code>enabled</code> 是必填项：
+            <code>true</code> 使用代理，<code>false</code> 保留该表但不使用。
+            <code>video_encoder</code> 保持默认值 <code>"prefer-hardware"</code>
+            ：如果设为 <code>"prefer-software"</code> 同时启用了代理，wlshare
+            会拒绝启动，因为代理是在它的 GPU 上编码的。
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # 粘贴，然后按 Ctrl-D`}</code>
           </pre>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"`}</code>
           </pre>
           <pre>
@@ -952,6 +957,7 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"
 compress = false`}</code>
           </pre>

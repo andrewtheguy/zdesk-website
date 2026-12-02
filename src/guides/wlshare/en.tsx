@@ -792,12 +792,14 @@ layout = "swayvnc"`}</code>
           <p>
             The H.264, of the whole desktop or of a moving region, is the host's
             hardware encoder where VA-API finds one, and libx264 otherwise;{" "}
-            <code>hardware_h264 = false</code> skips the hardware. The VP9 is
-            libvpx, on the processor: this machine's, or the encoding agent's
-            where wlshare is set to one. Where a driver has both of Intel's
-            encoders, the startup probe tries the shader one ahead of the
-            low-power one, since it sends fewer bytes for a closer picture; it
-            asks either for its highest quality level, and logs what it found:
+            <code>video_encoder = "prefer-software"</code> skips the hardware;
+            <code>"prefer-hardware"</code>, the default, falls back to libx264
+            where there is none. The VP9 is libvpx, on the processor: this
+            machine's, or the encoding agent's where wlshare is set to one.
+            Where a driver has both of Intel's encoders, the startup probe tries
+            the shader one ahead of the low-power one, since it sends fewer
+            bytes for a closer picture; it asks either for its highest quality
+            level, and logs what it found:
           </p>
           <pre>
             <code>{`journalctl --user -b -u wlshare | grep h264
@@ -966,14 +968,19 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             <strong>In the guest</strong>, as the account wlshare runs as, save
             the key beside the configuration and name the agent in{" "}
             <code>config.toml</code>. <code>address</code> is the agent's own,
-            what its <code>LISTEN</code> says, and <code>hardware_h264</code>{" "}
-            has to be on, which it is by default:
+            what its <code>LISTEN</code> says, and <code>enabled</code> is
+            required: <code>true</code> uses the agent, <code>false</code> keeps
+            the table unused. <code>video_encoder</code> stays at its default,{" "}
+            <code>"prefer-hardware"</code>: wlshare refuses to start with{" "}
+            <code>"prefer-software"</code> and the agent enabled, since the
+            agent codes on its GPU.
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # paste, then Ctrl-D`}</code>
           </pre>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"`}</code>
           </pre>
           <pre>
@@ -1052,6 +1059,7 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"
 compress = false`}</code>
           </pre>

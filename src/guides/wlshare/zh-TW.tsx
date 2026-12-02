@@ -742,7 +742,10 @@ layout = "swayvnc"`}</code>
           <p>
             無論是整個桌面還是移動區域的 H.264，只要 VA-API
             找得到主機的硬體編碼器就由它編碼，否則由 libx264 編碼；
-            <code>hardware_h264 = false</code> 會略過硬體。VP9 由 libvpx
+            <code>
+              video_encoder = "prefer-software"
+            </code> 會略過硬體；預設的 <code>"prefer-hardware"</code>{" "}
+            在沒有硬體編碼器時退回 libx264。VP9 由 libvpx
             在處理器上編碼：本機的處理器，或者在 wlshare
             設定了編碼代理程式時，代理程式的處理器。驅動程式同時提供 Intel
             的兩種編碼器時，啟動時的探測會先嘗試著色器編碼器，再嘗試低功耗編碼器，因為前者以較少的位元組送出更接近原貌的畫面；無論用哪一種，都會要求它的最高品質等級，並記錄它找到的結果：
@@ -898,13 +901,18 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             的帳戶把金鑰存放在設定檔旁邊，並在 <code>config.toml</code>{" "}
             中指明代理程式。<code>address</code>{" "}
             是代理程式自己的位址，也就是它的 <code>LISTEN</code>；
-            <code>hardware_h264</code> 必須開啟，而它預設就是開啟的：
+            <code>enabled</code> 為必填：<code>true</code> 使用代理程式，
+            <code>false</code> 保留該表但不使用。<code>video_encoder</code>{" "}
+            維持預設值 <code>"prefer-hardware"</code>：若設為{" "}
+            <code>"prefer-software"</code> 又啟用了代理程式，wlshare
+            會拒絕啟動，因為代理程式是在它的 GPU 上編碼的。
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # 貼上，然後按 Ctrl-D`}</code>
           </pre>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"`}</code>
           </pre>
           <pre>
@@ -971,6 +979,7 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <pre>
             <code>{`[enc_agent]
+enabled = true
 address = "192.168.1.20:5990"
 compress = false`}</code>
           </pre>
