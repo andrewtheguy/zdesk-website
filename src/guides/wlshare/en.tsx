@@ -1040,9 +1040,9 @@ journalctl --user -b -u wlshare | grep h264
             video at 1920×1080 and 3 Gbit/s at 3840×2160. A guest's bridge to
             the host it runs on is one, where packing costs about 3 ms of the
             host's processor a 1920×1080 frame, against 0.0.138 sending them as
-            they are; sharing memory there, above, sends no pictures at all,
-            only the coded frames back. Where in doubt, leave it on. The agent
-            needs nothing set either way.{" "}
+            they are, and turned off 0.6 ms; sharing memory there, above, sends
+            no pictures at all, only the coded frames back. Where in doubt,
+            leave it on. The agent needs nothing set either way.{" "}
             <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
