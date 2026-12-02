@@ -94,7 +94,8 @@ const guide: GuideText = {
             Mac 的 HEVC 或 H.264，以及 RDP 主机的 H.264。页面的合成器则需要
             WebGL 2 和跨源隔离的页面（见 <a href="#windows">Windows</a>
             ），它合成 <em>高质量</em> 或 <em>H.264 区域</em> 下的 RDP
-            管道，以及 wlshare 的 <em>图块</em> 和 <em>完全无损</em>
+            管道，以及 wlshare 的 <em>图块</em>、<em>完全无损</em> 和{" "}
+            <em>H.264 4:4:4</em>
             。两者都没有时，客户端仍然可以启动，网关的图块和标准模式 Mac 的
             Adaptive 画面在任何浏览器中都能工作。浏览器的解码器拒绝 Mac 的 HEVC
             时，如果网关提供可选的软件解码器，且浏览器支持
@@ -110,7 +111,7 @@ const guide: GuideText = {
                   </>
                 ),
                 items: [
-                  "wlshare 的 H.264 或 VP9",
+                  "wlshare 的 H.264（包括分成三个平面的）或 VP9",
                   "高性能模式 Mac 的 H.264，以及页面不自行解码时的 HEVC",
                   "RDP 主机的 H.264",
                 ],
@@ -149,9 +150,10 @@ const guide: GuideText = {
             和 <em>逐渐无损</em>{" "}
             会被置灰；页面能够合成时，仍可使用它的图块，由页面自己解码。它还会询问
             wlshare 的 VP9 4:4:4：解码器拒绝它时，<em>VP9 4:4:4</em>{" "}
-            会被置灰，Safari 的解码器就是如此。Mac 的 H.264
-            不事先询问：它提供给所有具备 <code>VideoDecoder</code>{" "}
-            的浏览器，没有 <code>VideoDecoder</code>{" "}
+            会被置灰，Safari 的解码器就是如此。<em>H.264 4:4:4</em> 就是三路
+            wlshare 的 H.264，因此在视频被置灰的地方它也被置灰，页面没有 WebGL 2
+            来拼合它的平面时同样如此。Mac 的 H.264 不事先询问：它提供给所有具备{" "}
+            <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code>{" "}
             时置灰，解码器不接受它时会在会话中通过解码器的错误说明。
             <code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和
             FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari
@@ -339,7 +341,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="yes">仅无头输出</Mark>,
                 "关、Opus 或 FLAC",
-                "自适应：其视频，H.264 或 VP9（alpha），或其图块（alpha）；或无损：逐渐无损或完全无损（实验性），始终直通",
+                "自适应：其视频，H.264、VP9（alpha）或 H.264 4:4:4（alpha），或其图块（alpha）；或无损：逐渐无损或完全无损（实验性），始终直通",
                 <Mark value="none" />,
               ],
               [
@@ -459,7 +461,9 @@ const guide: GuideText = {
             自己的，并且都直通，标签对此不再注明。“画面”组先选类别，再选该类别下的画面：
             <em>自适应</em> 按链路调整，从不无损，包括 <em>视频</em>（默认），即
             wlshare 对整个桌面编码的 H.264，<em>VP9 4:4:4（alpha）</em>，即改用
-            VP9 编码、每个像素都有一个色度采样的这路视频，以及{" "}
+            VP9 编码、每个像素都有一个色度采样的这路视频，
+            <em>H.264 4:4:4（alpha）</em>，即仍用 H.264
+            编码、每个像素都有一个色度采样的这路视频，以及{" "}
             <em>图块（alpha）</em>，即像 Windows 主机在没有 H.264
             时那样绘制、按链路调整的图块；<em>无损（需要高带宽）</em>{" "}
             不建议在手机或平板上使用，包括 <em>逐渐无损</em>，即 wlshare
@@ -1196,6 +1200,23 @@ password_ref = "wayland"`}</code>
                 ],
               },
               {
+                title: "H.264 4:4:4",
+                tag: <Tag kind="alpha">alpha</Tag>,
+                sub: "属于自适应：仍用 H.264 编码的视频，每个像素都有一个色度采样，分成三路流，画面的每个平面各一路。",
+                rows: [
+                  [
+                    "较慢的链路上",
+                    "画面先变粗糙，然后帧变少；桌面静止后再变精细",
+                  ],
+                  [
+                    "主机处理器",
+                    "与视频一样，主机有硬件编码器时由它编码，否则用 libx264",
+                  ],
+                  ["文字", "比视频清晰"],
+                  ["无损", <Mark value="no">从不</Mark>],
+                ],
+              },
+              {
                 title: "图块",
                 tag: <Tag kind="alpha">alpha</Tag>,
                 sub: "属于自适应，适用于带宽并非一直充裕的链路：每个图块都是 RemoteFX Progressive，就像 Windows 主机通过 RDP 在没有 H.264 时绘制的那样。",
@@ -1244,6 +1265,18 @@ password_ref = "wayland"`}</code>
             倍。它在主机上由软件编码，在这些样本上占用的处理器约为图块的三倍，因此适合处理器有余量的主机。它由浏览器自己的解码器播放：Chrome、Edge
             和 Firefox 可以，Safari 不行，选择器会在 Safari 中将它置灰。它需要
             zDesk 0.0.529 和 wlshare 0.0.136，或更新的版本。
+          </p>
+          <p>
+            <em>H.264 4:4:4</em>{" "}
+            同样每个像素保留一个色度采样，用的是视频本身的编码：画面的三个平面各是一路
+            H.264 流，页面用各自的解码器解码，再在 GPU
+            上拼合。它的编码方式与视频相同：主机有硬件 H.264
+            编码器时由它编码，否则用 libx264，因此彩色文字保持清晰，又不像 VP9
+            那样占用处理器；不带颜色的变化，例如白底黑字，只需其中一路流。视频由编码代理编码的主机，目前在自己的处理器上用
+            libx264
+            编码它。它的字节数和处理器占用尚未测量。在视频被置灰的地方，以及浏览器没有
+            WebGL 2 时，它会被置灰。它需要 zDesk 0.0.536 和 wlshare
+            0.0.142，或更新的版本。
           </p>
           <p>
             自适应的 <em>图块</em> 是 RemoteFX
