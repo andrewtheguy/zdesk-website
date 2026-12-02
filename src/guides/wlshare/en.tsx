@@ -1002,9 +1002,10 @@ journalctl --user -b -u wlshare | grep h264
             permissions are what keep anyone else out of the pictures. From
             0.0.139 on, a stream the memory has no room for is refused, where it
             used to be sent over the network: the desktop's video stream then
-            ends its session, and a tiles session's H.264 region is sent as
-            still tiles instead. 64 MiB holds twenty 1920×1080 pictures or five
-            3840×2160 ones.{" "}
+            ends its session, and so does a tiles session's H.264 region for
+            motion it found, while a region for a change that comes all at once
+            is sent as still tiles instead. 64 MiB holds twenty 1920×1080
+            pictures or five 3840×2160 ones.{" "}
             <a href={wl("docs/enc-agent.md#shared-memory-with-the-guest")}>
               Shared memory with the guest
             </a>{" "}
