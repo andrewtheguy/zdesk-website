@@ -527,7 +527,10 @@ const guide: GuideText = {
                 sub: "整個桌面使用 H.264，位元速率依瀏覽器的連線控制，由瀏覽器自己的解碼器以視訊播放，頁面中不合成任何內容。",
                 rows: [
                   ["在慢速連線上", "慢速連線較粗糙，快速連線較精細"],
-                  ["文字", "比另外兩種更柔和：主機以 4:2:0 的 H.264 繪製"],
+                  [
+                    "文字",
+                    "4:2:0 時比另外兩種更柔和；主機在 GPU 上編碼 H.264 時為 4:4:4（見 H.264 全色度）",
+                  ],
                   ["記憶體", "三者中最少：建議在手機或平板上使用"],
                   ["解碼器出錯", "從下一個關鍵影格自行恢復"],
                 ],
@@ -899,6 +902,79 @@ password_ref = "workstation"`}</code>
             High quality 啟動。測量資料請見{" "}
             <a href={repo("docs/rdp-client.md#lossless-by-the-hosts-policy")}>
               Lossless, by the host's policy
+            </a>
+            。
+          </p>
+          <h3 id="full-chroma">H.264 全色度</h3>
+          <p>
+            H.264
+            會把畫面的色彩細節減半，每四個像素只保留一個色度取樣（4:2:0），除非
+            Windows 主機在 GPU
+            上編碼：這時它會在每個畫面旁邊傳送其餘的色度，由頁面把兩者還原為
+            4:4:4，讓彩色文字和細的彩色線條保持清晰。除非原則另有規定，主機都以軟體編碼
+            H.264，而沒有自己 GPU 的虛擬機器無法使用硬體編碼。要讓有 GPU
+            的主機使用它：
+          </p>
+          <ol className="steps">
+            <li>
+              <p>
+                在本機群組原則編輯器中與上文相同的位置，啟用{" "}
+                <em>設定遠端桌面連線的 H.264/AVC 硬體編碼</em>（
+                <em>
+                  Configure H.264/AVC hardware encoding for Remote Desktop
+                  Connections
+                </em>
+                ）。也可以在提高權限的命令提示字元中執行：
+              </p>
+              <pre>
+                <code>{`reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" /v AVCHardwareEncodePreferred /t REG_DWORD /d 1 /f`}</code>
+              </pre>
+              <p>
+                <em>H.264 全螢幕</em> 只需要這一項。
+              </p>
+            </li>
+            <li>
+              <p>
+                如果也要用於 <em>H.264 區域</em>，請在同一位置啟用{" "}
+                <em>遠端桌面連線優先使用 H.264/AVC 444 圖形模式</em>（
+                <em>
+                  Prioritize H.264/AVC 444 graphics mode for Remote Desktop
+                  Connections
+                </em>
+                ），或執行：
+              </p>
+              <pre>
+                <code>{`reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" /v AVC444ModePreferred /t REG_DWORD /d 1 /f`}</code>
+              </pre>
+              <p>
+                沒有它，依區域的工作階段完全不繪製 H.264；有了它，會以 H.264
+                繪製整個桌面，包括靜止的部分。
+              </p>
+            </li>
+            <li>
+              <p>
+                重新啟動遠端桌面服務（這會結束已連線的工作階段）：在提高權限的
+                PowerShell 中執行{" "}
+                <code>Restart-Service TermService -Force</code>
+                ，或重新啟動主機。
+              </p>
+            </li>
+            <li>
+              <p>
+                檢查方法：啟動一個工作階段，在事件檢視器中開啟「應用程式及服務記錄檔
+                &gt; Microsoft &gt; Windows &gt; RemoteDesktopServices-RdpCoreTS
+                &gt; Operational」：事件 170 會列出正在使用的硬體編碼器。
+              </p>
+            </li>
+          </ol>
+          <p>
+            這兩項設定都屬於主機，作用於它的每個遠端桌面用戶端。已在搭載 Intel
+            UHD Graphics 630 的 Windows 11
+            上測試。頁面會把每個畫面從瀏覽器的視訊解碼器中複製出來再還原，
+            只有這類主機的工作階段才需要付出這個代價；無法還原的瀏覽器以 4:2:0
+            顯示。見{" "}
+            <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
+              4:4:4 and the host's policy
             </a>
             。
           </p>
