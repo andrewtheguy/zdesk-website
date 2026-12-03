@@ -1037,12 +1037,12 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <h3 id="encoding-agent-mac">A Mac and its Linux guest</h3>
           <p>
-            From 0.0.146 on, a Mac with Apple silicon runs the agent too, for
-            wlshare in a Linux guest on it (UTM, Parallels, VMware Fusion):
-            H.264 by the Mac's hardware encoder, through VideoToolbox, where{" "}
-            <code>video_encoder</code> prefers the hardware, and by libx264
-            where it prefers software. It takes the pictures over the bridge
-            alone, shared memory being Linux's, so the guest's{" "}
+            From 0.0.146 on, a Mac with Apple silicon and macOS 15 or later runs
+            the agent too, for wlshare in a Linux guest on it (UTM, Parallels,
+            VMware Fusion): H.264 by the Mac's hardware encoder, through
+            VideoToolbox, where <code>video_encoder</code> prefers the hardware,
+            and by libx264 where it prefers software. It takes the pictures over
+            the bridge alone, shared memory being Linux's, so the guest's{" "}
             <code>[enc_agent]</code> table has no <code>shared_memory</code>.
             The release's <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
             holds the agent and a launchd agent that starts it at login; it

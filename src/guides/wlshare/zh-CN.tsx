@@ -934,8 +934,9 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <h3 id="encoding-agent-mac">Mac 与其上的 Linux 虚拟机</h3>
           <p>
-            从 0.0.146 起，搭载 Apple 芯片的 Mac 也能运行代理，为其上 Linux
-            虚拟机（UTM、Parallels、VMware Fusion）里的 wlshare 编码：
+            从 0.0.146 起，搭载 Apple 芯片、macOS 15 或更新版本的 Mac
+            也能运行代理，为其上 Linux 虚拟机（UTM、Parallels、VMware
+            Fusion）里的 wlshare 编码：
             <code>video_encoder</code> 偏好硬件时，H.264 由 Mac 的硬件编码器通过
             VideoToolbox 编码，偏好软件时由 libx264
             编码。它只经网桥接收画面，因为共享内存是 Linux 才有的，所以虚拟机的{" "}

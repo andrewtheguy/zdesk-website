@@ -952,8 +952,9 @@ journalctl --user -b -u wlshare | grep h264
           </p>
           <h3 id="encoding-agent-mac">Mac 與其上的 Linux 虛擬機器</h3>
           <p>
-            從 0.0.146 起，搭載 Apple 晶片的 Mac 也能執行代理程式，為其上 Linux
-            虛擬機器（UTM、Parallels、VMware Fusion）裡的 wlshare 編碼：
+            從 0.0.146 起，搭載 Apple 晶片、macOS 15 或更新版本的 Mac
+            也能執行代理程式，為其上 Linux 虛擬機器（UTM、Parallels、VMware
+            Fusion）裡的 wlshare 編碼：
             <code>video_encoder</code> 偏好硬體時，H.264 由 Mac 的硬體編碼器透過
             VideoToolbox 編碼，偏好軟體時由 libx264
             編碼。它只透過橋接器接收畫面，因為共享記憶體是 Linux
