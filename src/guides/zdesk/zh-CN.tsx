@@ -151,8 +151,10 @@ const guide: GuideText = {
             会被置灰；页面能够合成时，仍可使用它的图块，由页面自己解码。
             <em>视频 4:4:4</em> 就是三路 wlshare 的
             H.264，因此在视频被置灰的地方它也被置灰，页面没有 WebGL 2
-            来拼合它的平面时同样如此。Mac 的 H.264 不事先询问：它提供给所有具备{" "}
-            <code>VideoDecoder</code> 的浏览器，没有 <code>VideoDecoder</code>{" "}
+            来拼合它的平面时同样如此；wlshare 改在 Mac 上把它编码为 HEVC
+            时，只有浏览器能解码这种 HEVC 才会这样请求它。Mac 的 H.264
+            不事先询问：它提供给所有具备 <code>VideoDecoder</code>{" "}
+            的浏览器，没有 <code>VideoDecoder</code>{" "}
             时置灰，解码器不接受它时会在会话中通过解码器的错误说明。
             <code>AudioDecoder</code> 播放 Opus、Mac 的 AAC-ELD 和
             FLAC；没有它的浏览器（Safari 16.4 到 18）不播放声音，而更新的 Safari
@@ -1260,7 +1262,7 @@ password_ref = "wayland"`}</code>
               {
                 title: "视频 4:4:4",
                 tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "属于自适应：每个像素都有一个色度采样的视频，编码为三路 H.264 流，画面的每个平面各一路。",
+                sub: "属于自适应：每个像素都有一个色度采样的视频，编码为三路 H.264 流，画面的每个平面各一路，或由 Mac 上的编码代理编码为一路 HEVC 流。",
                 rows: [
                   [
                     "较慢的链路上",
@@ -1325,6 +1327,18 @@ password_ref = "wayland"`}</code>
             屏幕都在动时，它的帧率低于视频。视频由编码代理编码的主机，三个平面也由代理编码，在虚拟机与其宿主机之间的链路上帧率与视频相同。在视频被置灰的地方，以及浏览器没有
             WebGL 2 时，它会被置灰。它需要 zDesk 0.0.538 和 wlshare
             0.0.145，或更新的版本。
+          </p>
+          <p>
+            该代理运行在搭载 Apple 芯片的 Mac 上时，它改用 Mac 的硬件把{" "}
+            <em>视频 4:4:4</em> 编码为 HEVC：整个画面一路流，采用页面自带 HEVC
+            解码器所接受的形式，发给能解码 4:4:4 HEVC
+            的浏览器，由浏览器自带的解码器或网关的软件解码器解码。桌面电脑上的
+            Chrome、Edge 和 Firefox 都可以；Safari，以及 iPhone 或 iPad
+            上的所有浏览器，收到的是三个平面，因为其解码器交回的 4:4:4 HEVC
+            每四个像素共用一个颜色。设为 <code>prefer-software</code>{" "}
+            的主机，或超过约 3560
+            万像素的桌面，收到的也是三个平面。每一帧都标明自己是哪一种，因此页面能跟上代理的更换。它属于尽力而为，三个平面才是要在任何地方都能用的画面；它需要
+            zDesk 0.0.540 和 wlshare 0.0.147，或更新的版本。
           </p>
           <p>
             自适应的 <em>图块</em> 是 RemoteFX

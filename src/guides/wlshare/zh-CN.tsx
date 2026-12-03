@@ -723,8 +723,8 @@ layout = "swayvnc"`}</code>
             自己的某种画面，zDesk 把它们作为选择器的“画面”组提供（见
             <a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>
             ）：按链路调整的整个桌面的 H.264；4:4:4 的这路视频，编码为三个平面的
-            H.264；RemoteFX Progressive 图块；每个运动区域各有一路视频流的无损
-            WebP
+            H.264，或由 Mac 上的编码代理编码为 HEVC；RemoteFX Progressive
+            图块；每个运动区域各有一路视频流的无损 WebP
             图块；或者无论静止还是运动都无损的图块，运动的部分用中值预测器编码。
           </p>
           <p>
@@ -944,7 +944,15 @@ journalctl --user -b -u wlshare | grep h264
             不接受。它只经网桥接收画面，因为共享内存是 Linux
             才有的，所以虚拟机的 <code>[enc_agent]</code> 表中不写{" "}
             <code>shared_memory</code>
-            。发布中的 <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
+            。从 0.0.147 起，它还用这一硬件把 4:4:4 的视频编码为
+            HEVC：整个画面一路流，取代三个平面的 H.264，发给能解码 4:4:4 HEVC
+            的浏览器，即桌面电脑上的 Chrome、Edge 或
+            Firefox，由浏览器自带的解码器或网关的软件解码器解码。Safari
+            收到的是三个平面，因为它显示 4:4:4 的 HEVC
+            时每四个像素共用一个颜色； 设为 <code>"prefer-software"</code>
+            时，或桌面超过约 3560 万像素（HEVC 的 6.2
+            级）时，所有浏览器收到的也都是三个平面。它属于尽力而为：三个平面才是在任何地方都能用的画面。发布中的{" "}
+            <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
             包含代理，以及一个在登录时启动它的 launchd 代理；它链接来自 Homebrew
             的 libx264。在 UTM 的共享网络下，Mac 在网桥上是{" "}
             <code>192.168.64.1</code>，虚拟机是其后的某个地址：
