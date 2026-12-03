@@ -981,7 +981,8 @@ curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-macos-arm64.tar.gz
 tar xzf wlshare-enc-agent-macos-arm64.tar.gz
 sudo install -m 755 wlshare-enc-agent-macos-arm64/wlshare-enc-agent /usr/local/bin/
 wlshare-enc-agent --listen 192.168.64.1:5990 --allow 192.168.64.2/32
-# hardware H.264: VideoToolbox, in low-latency mode
+# hardware H.264: VideoToolbox
+# hardware HEVC at 4:4:4: VideoToolbox
 cat ~/.config/wlshare/enc_agent.key`}</code>
           </pre>
           <p>
