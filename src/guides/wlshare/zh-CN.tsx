@@ -939,8 +939,11 @@ journalctl --user -b -u wlshare | grep h264
             Fusion）里的 wlshare 编码：
             <code>video_encoder</code> 偏好硬件时，H.264 由 Mac 的硬件编码器通过
             VideoToolbox 编码，偏好软件时由 libx264
-            编码。它只经网桥接收画面，因为共享内存是 Linux 才有的，所以虚拟机的{" "}
-            <code>[enc_agent]</code> 表中不写 <code>shared_memory</code>
+            编码。无损图块中运动区域的视频流则无论如何都由 libx264
+            编码：区域的大小随运动而变，其中有些形状 VideoToolbox
+            不接受。它只经网桥接收画面，因为共享内存是 Linux
+            才有的，所以虚拟机的 <code>[enc_agent]</code> 表中不写{" "}
+            <code>shared_memory</code>
             。发布中的 <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
             包含代理，以及一个在登录时启动它的 launchd 代理；它链接来自 Homebrew
             的 libx264。在 UTM 的共享网络下，Mac 在网桥上是{" "}

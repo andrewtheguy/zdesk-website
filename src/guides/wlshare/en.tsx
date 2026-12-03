@@ -1041,12 +1041,15 @@ journalctl --user -b -u wlshare | grep h264
             the agent too, for wlshare in a Linux guest on it (UTM, Parallels,
             VMware Fusion): H.264 by the Mac's hardware encoder, through
             VideoToolbox, where <code>video_encoder</code> prefers the hardware,
-            and by libx264 where it prefers software. It takes the pictures over
-            the bridge alone, shared memory being Linux's, so the guest's{" "}
-            <code>[enc_agent]</code> table has no <code>shared_memory</code>.
-            The release's <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
-            holds the agent and a launchd agent that starts it at login; it
-            links libx264 from Homebrew. Under UTM's shared network the Mac is{" "}
+            and by libx264 where it prefers software. A moving region's stream
+            in the lossless tiles is libx264's either way: its size follows what
+            moves, and VideoToolbox refuses some of the shapes it can be. It
+            takes the pictures over the bridge alone, shared memory being
+            Linux's, so the guest's <code>[enc_agent]</code> table has no{" "}
+            <code>shared_memory</code>. The release's{" "}
+            <code>wlshare-enc-agent-macos-arm64.tar.gz</code> holds the agent
+            and a launchd agent that starts it at login; it links libx264 from
+            Homebrew. Under UTM's shared network the Mac is{" "}
             <code>192.168.64.1</code> on the bridge and the guest an address
             after it:
           </p>
