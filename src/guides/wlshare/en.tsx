@@ -798,10 +798,11 @@ layout = "swayvnc"`}</code>
             where there is none. The VP9 is always libvpx, on this machine's
             processor, with an encoding agent or without. H.264 at 4:4:4 is
             three streams, one for each of the picture's planes, each coded as
-            the video is, on this machine. Where a driver has both of Intel's
-            encoders, the startup probe tries the shader one ahead of the
-            low-power one, since it sends fewer bytes for a closer picture; it
-            asks either for its highest quality level, and logs what it found:
+            the video is, by the encoder the video has. Where a driver has both
+            of Intel's encoders, the startup probe tries the shader one ahead of
+            the low-power one, since it sends fewer bytes for a closer picture;
+            it asks either for its highest quality level, and logs what it
+            found:
           </p>
           <pre>
             <code>{`journalctl --user -b -u wlshare | grep h264
@@ -847,7 +848,8 @@ layout = "swayvnc"`}</code>
             faster, wlshare packing the pictures on their way. It is not for
             Wi-Fi, a link between sites or the internet. The agent codes by its
             GPU alone: a session in VP9 at 4:4:4 is coded by libvpx on wlshare's
-            own processor, and one in H.264 at 4:4:4 by libx264 there, for now.
+            own processor, and one in H.264 at 4:4:4 by the agent, a stream for
+            each plane, from wlshare 0.0.143.
           </p>
           <Flow
             stages={[

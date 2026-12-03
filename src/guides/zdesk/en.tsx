@@ -1463,10 +1463,11 @@ password_ref = "wayland"`}</code>
             is one stream's alone. By either encoder it takes about two and a
             half times the video's processor for about a tenth fewer bytes and a
             finer picture, and shows a whole 2880x1800 screen in motion at fewer
-            frames a second than the video. A host that codes its video on an
-            encoding agent codes this on its own processor, by libx264, for now.
-            It is greyed where the video is, and where the browser has no WebGL
-            2. It needs zDesk 0.0.536 and wlshare 0.0.142, or later.
+            frames a second than the video. On a host that codes its video on an
+            encoding agent, the agent codes the three planes too, from wlshare
+            0.0.143, at the video's frame rate over a virtual machine's link to
+            its host. It is greyed where the video is, and where the browser has
+            no WebGL 2. It needs zDesk 0.0.536 and wlshare 0.0.142, or later.
           </p>
           <p>
             Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and
