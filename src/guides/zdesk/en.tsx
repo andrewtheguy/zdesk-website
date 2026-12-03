@@ -100,11 +100,11 @@ const guide: GuideText = {
           </p>
           <p>
             <strong>WebCodecs</strong> for the pictures a remote sends as video:{" "}
-            <code>VideoDecoder</code> for wlshare's H.264 or VP9, a High
-            Performance Mac's HEVC or H.264 and an RDP host's H.264. The page's
-            compositor, which composes an RDP pipeline in <em>High quality</em>{" "}
-            or <em>H.264 region</em> and wlshare's <em>Tiles</em>,{" "}
-            <em>Fully lossless</em> and <em>H.264 4:4:4</em>, needs WebGL 2 and
+            <code>VideoDecoder</code> for wlshare's H.264, a High Performance
+            Mac's HEVC or H.264 and an RDP host's H.264. The page's compositor,
+            which composes an RDP pipeline in <em>High quality</em> or{" "}
+            <em>H.264 region</em> and wlshare's <em>Tiles</em>,{" "}
+            <em>Fully lossless</em> and <em>Video 4:4:4</em>, needs WebGL 2 and
             a cross-origin isolated page instead (see{" "}
             <a href="#windows">Windows</a>). The client still starts without
             either, and the gateway's tiles and a Standard Mac's Adaptive
@@ -122,7 +122,7 @@ const guide: GuideText = {
                   </>
                 ),
                 items: [
-                  "wlshare's H.264, in three planes too, or VP9",
+                  "wlshare's H.264, at 4:4:4 too",
                   "A High Performance Mac's H.264, and its HEVC unless the page decodes it",
                   "An RDP host's H.264",
                 ],
@@ -163,10 +163,8 @@ const guide: GuideText = {
             profile wlshare codes: where the decoder refuses it, a{" "}
             <code>wlshare</code> target's <em>Video</em> and{" "}
             <em>Settles to lossless</em> are greyed, leaving its tiles, which
-            the page decodes itself where it can compose. It asks about
-            wlshare's VP9 at 4:4:4 as well, and greys <em>VP9 4:4:4</em> where
-            the decoder refuses it, as Safari's does. <em>H.264 4:4:4</em> is
-            wlshare's H.264 three times over, so it is greyed where the video
+            the page decodes itself where it can compose. <em>Video 4:4:4</em>{" "}
+            is wlshare's H.264 three times over, so it is greyed where the video
             is, and where the page has no WebGL 2 to put its planes together on.
             The Mac's H.264 is not asked about: it is offered to every browser
             with <code>VideoDecoder</code> and greyed without one, and a decoder
@@ -376,7 +374,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="yes">headless outputs only</Mark>,
                 "off, Opus or FLAC",
-                "adaptive, its video, in H.264, VP9 (alpha) or H.264 at 4:4:4 (alpha), or its tiles (alpha), or lossless, settling or fully (experimental), always passed",
+                "adaptive, its video, at 4:2:0 or at 4:4:4 (alpha), or its tiles (alpha), or lossless, settling or fully (experimental), always passed",
                 <Mark value="none" />,
               ],
               [
@@ -517,10 +515,9 @@ const guide: GuideText = {
             chosen kind first, and then a picture under the kind:{" "}
             <em>Adaptive</em>, fitted to the link and never lossless, is{" "}
             <em>Video</em>, the default, wlshare's H.264 of the whole desktop,{" "}
-            <em>VP9 4:4:4 (alpha)</em>, that video in VP9 with a colour sample
-            for every pixel, <em>H.264 4:4:4 (alpha)</em>, that video in H.264
-            with a colour sample for every pixel, or <em>Tiles (alpha)</em>, its
-            tiles fitted to the link as a Windows host draws without H.264;{" "}
+            <em>Video 4:4:4 (alpha)</em>, that video with a colour sample for
+            every pixel, or <em>Tiles (alpha)</em>, its tiles fitted to the link
+            as a Windows host draws without H.264;{" "}
             <em>Lossless (requires high bandwidth)</em>, not recommended on a
             phone or tablet, is <em>Settles to lossless</em>, wlshare's own
             tiles, lossless once still, for which Wi-Fi or better is
@@ -1356,29 +1353,9 @@ password_ref = "wayland"`}</code>
                 ],
               },
               {
-                title: "VP9 4:4:4",
+                title: "Video 4:4:4",
                 tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "Adaptive: the video in VP9 with a colour sample for every pixel, coded by libvpx on the host's processor, or its encoding agent's.",
-                rows: [
-                  [
-                    "On a slower link",
-                    "A coarser picture first, then fewer frames; finer again once the desktop stops",
-                  ],
-                  [
-                    "Host's processor",
-                    "About three times the tiles', coded in software",
-                  ],
-                  [
-                    "Text",
-                    "Crisper than the video, and finer than the tiles while the desktop moves",
-                  ],
-                  ["Lossless", <Mark value="no">never</Mark>],
-                ],
-              },
-              {
-                title: "H.264 4:4:4",
-                tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "Adaptive: the video in H.264 with a colour sample for every pixel, as three streams, one for each of the picture's planes.",
+                sub: "Adaptive: the video with a colour sample for every pixel, coded as three H.264 streams, one for each of the picture's planes.",
                 rows: [
                   [
                     "On a slower link",
@@ -1442,34 +1419,22 @@ password_ref = "wayland"`}</code>
             ]}
           />
           <p>
-            <em>VP9 4:4:4</em> is the video in another codec: where H.264's
-            4:2:0 keeps a colour sample for every four pixels, it keeps one for
-            every pixel, so coloured text stays crisp. Over wlshare's twelve
-            benchmark samples it sent about a quarter fewer bytes than the tiles
-            in all, though more of some: 3.5 times as many for a window drag. It
-            is coded in software on the host, for about three times the tiles'
-            share of its processor on those samples, so it is for a host with
-            processor to spare, or, from wlshare 0.0.144, one that delegates its
-            encoding to an encoding agent, which codes it instead. The browser's
-            own decoder plays it: Chrome, Edge and Firefox do, and Safari does
-            not, where the picker greys it. It needs zDesk 0.0.529 and wlshare
-            0.0.136, or later.
-          </p>
-          <p>
-            <em>H.264 4:4:4</em> keeps a colour sample for every pixel too, in
-            the video's own codec: the picture's three planes, each an H.264
-            stream of its own, which the page decodes with a decoder each and
-            puts back together on the GPU. It is coded as the video is, by the
-            host's hardware H.264 encoder where it has one and libx264
-            otherwise, and a change with no colour in it, black text on white,
-            is one stream's alone. By either encoder it takes about two and a
-            half times the video's processor for about a tenth fewer bytes and a
-            finer picture, and shows a whole 2880x1800 screen in motion at fewer
-            frames a second than the video. On a host that codes its video on an
-            encoding agent, the agent codes the three planes too, from wlshare
-            0.0.143, at the video's frame rate over a virtual machine's link to
-            its host. It is greyed where the video is, and where the browser has
-            no WebGL 2. It needs zDesk 0.0.536 and wlshare 0.0.142, or later.
+            <em>Video 4:4:4</em> is the video with a colour sample for every
+            pixel, where H.264's 4:2:0 keeps one for every four, so coloured
+            text stays crisp. It is coded in the video's own codec: the
+            picture's three planes, each an H.264 stream of its own, which the
+            page decodes with a decoder each and puts back together on the GPU.
+            It is coded as the video is, by the host's hardware H.264 encoder
+            where it has one and libx264 otherwise, and a change with no colour
+            in it, black text on white, is one stream's alone. By either encoder
+            it takes about two and a half times the video's processor for about
+            a tenth fewer bytes and a finer picture, and shows a whole 2880x1800
+            screen in motion at fewer frames a second than the video. On a host
+            that codes its video on an encoding agent, the agent codes the three
+            planes too, at the video's frame rate over a virtual machine's link
+            to its host. It is greyed where the video is, and where the browser
+            has no WebGL 2. It needs zDesk 0.0.538 and wlshare 0.0.145, or
+            later.
           </p>
           <p>
             Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and
