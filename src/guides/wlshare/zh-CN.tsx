@@ -932,6 +932,35 @@ journalctl --user -b -u wlshare | grep h264
             </a>
             （英文）。
           </p>
+          <h3 id="encoding-agent-mac">Mac 与其上的 Linux 虚拟机</h3>
+          <p>
+            从 0.0.146 起，搭载 Apple 芯片的 Mac 也能运行代理，为其上 Linux
+            虚拟机（UTM、Parallels、VMware Fusion）里的 wlshare 编码：
+            <code>video_encoder</code> 偏好硬件时，H.264 由 Mac 的硬件编码器通过
+            VideoToolbox 编码，偏好软件时由 libx264
+            编码。它只经网桥接收画面，因为共享内存是 Linux 才有的，所以虚拟机的{" "}
+            <code>[enc_agent]</code> 表中不写 <code>shared_memory</code>
+            。发布中的 <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
+            包含代理，以及一个在登录时启动它的 launchd 代理；它链接来自 Homebrew
+            的 libx264。在 UTM 的共享网络下，Mac 在网桥上是{" "}
+            <code>192.168.64.1</code>，虚拟机是其后的某个地址：
+          </p>
+          <pre>
+            <code>{`brew install x264
+curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-macos-arm64.tar.gz
+tar xzf wlshare-enc-agent-macos-arm64.tar.gz
+sudo install -m 755 wlshare-enc-agent-macos-arm64/wlshare-enc-agent /usr/local/bin/
+wlshare-enc-agent --listen 192.168.64.1:5990 --allow 192.168.64.2/32
+# hardware H.264: VideoToolbox, in low-latency mode
+cat ~/.config/wlshare/enc_agent.key`}</code>
+          </pre>
+          <p>
+            用浏览器下载的副本会先被隔离：用{" "}
+            <code>xattr -d com.apple.quarantine wlshare-enc-agent</code>{" "}
+            解除。虚拟机一端的设置同上，<code>address</code> 写 Mac
+            的地址。launchd 代理及其余内容见{" "}
+            <a href={wl("docs/enc-agent.md#on-a-mac")}>On a Mac</a>（英文）。
+          </p>
           <h3 id="encoding-agent-lan">两台有线连接的机器</h3>
           <p>
             步骤相同，<code>LISTEN</code>、<code>ALLOW</code> 和{" "}

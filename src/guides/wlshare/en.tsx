@@ -1035,6 +1035,37 @@ journalctl --user -b -u wlshare | grep h264
             </a>{" "}
             has the steps, Proxmox's included.
           </p>
+          <h3 id="encoding-agent-mac">A Mac and its Linux guest</h3>
+          <p>
+            From 0.0.146 on, a Mac with Apple silicon runs the agent too, for
+            wlshare in a Linux guest on it (UTM, Parallels, VMware Fusion):
+            H.264 by the Mac's hardware encoder, through VideoToolbox, where{" "}
+            <code>video_encoder</code> prefers the hardware, and by libx264
+            where it prefers software. It takes the pictures over the bridge
+            alone, shared memory being Linux's, so the guest's{" "}
+            <code>[enc_agent]</code> table has no <code>shared_memory</code>.
+            The release's <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
+            holds the agent and a launchd agent that starts it at login; it
+            links libx264 from Homebrew. Under UTM's shared network the Mac is{" "}
+            <code>192.168.64.1</code> on the bridge and the guest an address
+            after it:
+          </p>
+          <pre>
+            <code>{`brew install x264
+curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-macos-arm64.tar.gz
+tar xzf wlshare-enc-agent-macos-arm64.tar.gz
+sudo install -m 755 wlshare-enc-agent-macos-arm64/wlshare-enc-agent /usr/local/bin/
+wlshare-enc-agent --listen 192.168.64.1:5990 --allow 192.168.64.2/32
+# hardware H.264: VideoToolbox, in low-latency mode
+cat ~/.config/wlshare/enc_agent.key`}</code>
+          </pre>
+          <p>
+            A copy downloaded in a browser is quarantined first: clear it with{" "}
+            <code>xattr -d com.apple.quarantine wlshare-enc-agent</code>. The
+            guest's side is as above, its <code>address</code> the Mac's.{" "}
+            <a href={wl("docs/enc-agent.md#on-a-mac")}>On a Mac</a> has the
+            launchd agent and the rest.
+          </p>
           <h3 id="encoding-agent-lan">Two wired machines</h3>
           <p>
             The same steps, with the two machines' LAN addresses for{" "}
