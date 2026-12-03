@@ -950,6 +950,39 @@ journalctl --user -b -u wlshare | grep h264
             </a>
             。
           </p>
+          <h3 id="encoding-agent-mac">Mac 與其上的 Linux 虛擬機器</h3>
+          <p>
+            從 0.0.146 起，搭載 Apple 晶片、macOS 15 或更新版本的 Mac
+            也能執行代理程式，為其上 Linux 虛擬機器（UTM、Parallels、VMware
+            Fusion）裡的 wlshare 編碼：
+            <code>video_encoder</code> 偏好硬體時，H.264 由 Mac 的硬體編碼器透過
+            VideoToolbox 編碼，偏好軟體時由 libx264
+            編碼。無損圖塊中移動區域的視訊串流則無論如何都由 libx264
+            編碼：區域的大小隨移動而改變，其中有些形狀 VideoToolbox
+            不接受。它只透過橋接器接收畫面，因為共享記憶體是 Linux
+            才有的，所以虛擬機器的 <code>[enc_agent]</code> 表中不寫{" "}
+            <code>shared_memory</code>。發行版本中的{" "}
+            <code>wlshare-enc-agent-macos-arm64.tar.gz</code>{" "}
+            包含代理程式，以及一個在登入時啟動它的 launchd 代理程式；它連結來自
+            Homebrew 的 libx264。在 UTM 的共享網路下，Mac 在橋接器上是{" "}
+            <code>192.168.64.1</code>，虛擬機器是其後的某個位址：
+          </p>
+          <pre>
+            <code>{`brew install x264
+curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-macos-arm64.tar.gz
+tar xzf wlshare-enc-agent-macos-arm64.tar.gz
+sudo install -m 755 wlshare-enc-agent-macos-arm64/wlshare-enc-agent /usr/local/bin/
+wlshare-enc-agent --listen 192.168.64.1:5990 --allow 192.168.64.2/32
+# hardware H.264: VideoToolbox, in low-latency mode
+cat ~/.config/wlshare/enc_agent.key`}</code>
+          </pre>
+          <p>
+            以瀏覽器下載的副本會先被隔離：以{" "}
+            <code>xattr -d com.apple.quarantine wlshare-enc-agent</code>{" "}
+            解除。虛擬機器一端的設定同上，<code>address</code> 填 Mac
+            的位址。launchd 代理程式及其餘內容見{" "}
+            <a href={wl("docs/enc-agent.md#on-a-mac")}>On a Mac</a>（英文）。
+          </p>
           <h3 id="encoding-agent-lan">兩台有線連接的機器</h3>
           <p>
             步驟相同，<code>LISTEN</code>、<code>ALLOW</code> 和{" "}
