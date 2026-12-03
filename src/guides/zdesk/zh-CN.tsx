@@ -522,7 +522,10 @@ const guide: GuideText = {
                 sub: "整个桌面使用 H.264，码率按浏览器的链路控制，由浏览器自己的解码器作为视频播放，页面中不合成任何内容。",
                 rows: [
                   ["慢速链路上", "慢速链路上更粗糙，快速链路上更精细"],
-                  ["文字", "比另外两种更柔和：主机以 4:2:0 的 H.264 绘制"],
+                  [
+                    "文字",
+                    "4:2:0 时比另外两种更柔和；主机在 GPU 上编码 H.264 时为 4:4:4（见 H.264 全色度）",
+                  ],
                   ["内存", "三者中最少：推荐在手机或平板上使用"],
                   ["解码器出错", "从下一个关键帧自行恢复"],
                 ],
@@ -888,6 +891,79 @@ password_ref = "workstation"`}</code>
             quality 启动。测量数据见{" "}
             <a href={repo("docs/rdp-client.md#lossless-by-the-hosts-policy")}>
               Lossless, by the host's policy
+            </a>
+            。
+          </p>
+          <h3 id="full-chroma">H.264 全色度</h3>
+          <p>
+            H.264
+            会把画面的色彩细节减半，每四个像素只保留一个色度采样（4:2:0），除非
+            Windows 主机在 GPU
+            上编码：这时它会在每个画面旁边发送其余的色度，由页面把两者还原为
+            4:4:4，让彩色文字和细的彩色线条保持清晰。除非策略另有规定，主机都以软件编码
+            H.264，而没有自己 GPU 的虚拟机无法使用硬件编码。要让带 GPU
+            的主机使用它：
+          </p>
+          <ol className="steps">
+            <li>
+              <p>
+                在本地组策略编辑器中与上文相同的位置，启用{" "}
+                <em>为远程桌面连接配置 H.264/AVC 硬件编码</em>（
+                <em>
+                  Configure H.264/AVC hardware encoding for Remote Desktop
+                  Connections
+                </em>
+                ）。也可以在提升权限的命令提示符中运行：
+              </p>
+              <pre>
+                <code>{`reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" /v AVCHardwareEncodePreferred /t REG_DWORD /d 1 /f`}</code>
+              </pre>
+              <p>
+                <em>H.264 全屏</em> 只需要这一项。
+              </p>
+            </li>
+            <li>
+              <p>
+                如果也要用于 <em>H.264 区域</em>，请在同一位置启用{" "}
+                <em>为远程桌面连接优先使用 H.264/AVC 444 图形模式</em>（
+                <em>
+                  Prioritize H.264/AVC 444 graphics mode for Remote Desktop
+                  Connections
+                </em>
+                ），或运行：
+              </p>
+              <pre>
+                <code>{`reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" /v AVC444ModePreferred /t REG_DWORD /d 1 /f`}</code>
+              </pre>
+              <p>
+                没有它，按区域的会话完全不绘制 H.264；有了它，会以 H.264
+                绘制整个桌面，包括静止的部分。
+              </p>
+            </li>
+            <li>
+              <p>
+                重启远程桌面服务（这会结束已连接的会话）：在提升权限的
+                PowerShell 中运行{" "}
+                <code>Restart-Service TermService -Force</code>
+                ，或重启主机。
+              </p>
+            </li>
+            <li>
+              <p>
+                检查方法：启动一个会话，在事件查看器中打开“应用程序和服务日志
+                &gt; Microsoft &gt; Windows &gt; RemoteDesktopServices-RdpCoreTS
+                &gt; Operational”：事件 170 会列出正在使用的硬件编码器。
+              </p>
+            </li>
+          </ol>
+          <p>
+            这两项设置都属于主机，作用于它的每个远程桌面客户端。已在带 Intel UHD
+            Graphics 630 的 Windows 11
+            上测试。页面会把每个画面从浏览器的视频解码器中复制出来再还原，
+            只有这类主机的会话才需要付出这个代价；无法还原的浏览器以 4:2:0
+            显示。见{" "}
+            <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
+              4:4:4 and the host's policy
             </a>
             。
           </p>

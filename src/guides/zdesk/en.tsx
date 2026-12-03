@@ -589,7 +589,7 @@ const guide: GuideText = {
                   ],
                   [
                     "Text",
-                    "Softer than the other two: the host draws it in H.264 at 4:2:0",
+                    "At 4:2:0, softer than the other two; at 4:4:4 from a host that encodes H.264 on its GPU (see Full chroma in H.264)",
                   ],
                   [
                     "Memory",
@@ -1013,6 +1013,78 @@ password_ref = "workstation"`}</code>
               Lossless, by the host's policy
             </a>{" "}
             for what was measured.
+          </p>
+          <h3 id="full-chroma">Full chroma in H.264</h3>
+          <p>
+            H.264 halves a picture's colour detail, keeping one chroma sample
+            for every four pixels (4:2:0), unless a Windows host encodes it on
+            its GPU: then it sends the rest of the chroma beside each picture,
+            and the page puts the two back together at 4:4:4, which keeps
+            coloured text and thin coloured lines sharp. A host encodes H.264 in
+            software unless its policy says otherwise, and a virtual machine
+            without a GPU of its own cannot. To have a host with a GPU use it:
+          </p>
+          <ol className="steps">
+            <li>
+              <p>
+                In the Local Group Policy Editor, at the same place as above,
+                enable{" "}
+                <em>
+                  Configure H.264/AVC hardware encoding for Remote Desktop
+                  Connections
+                </em>
+                . Or from an elevated prompt:
+              </p>
+              <pre>
+                <code>{`reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" /v AVCHardwareEncodePreferred /t REG_DWORD /d 1 /f`}</code>
+              </pre>
+              <p>
+                That is all <em>H.264 full screen</em> needs.
+              </p>
+            </li>
+            <li>
+              <p>
+                For <em>H.264 region</em> as well, enable{" "}
+                <em>
+                  Prioritize H.264/AVC 444 graphics mode for Remote Desktop
+                  Connections
+                </em>{" "}
+                in the same place, or:
+              </p>
+              <pre>
+                <code>{`reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" /v AVC444ModePreferred /t REG_DWORD /d 1 /f`}</code>
+              </pre>
+              <p>
+                Without it a session by region draws no H.264 at all; with it,
+                it draws the whole desktop in H.264, the still parts too.
+              </p>
+            </li>
+            <li>
+              <p>
+                Restart the Remote Desktop service, which ends the sessions
+                connected, with <code>Restart-Service TermService -Force</code>{" "}
+                in an elevated PowerShell, or restart the host.
+              </p>
+            </li>
+            <li>
+              <p>
+                To check, start a session and open Event Viewer at Applications
+                and Services Logs &gt; Microsoft &gt; Windows &gt;
+                RemoteDesktopServices-RdpCoreTS &gt; Operational: event 170
+                names the hardware encoder in use.
+              </p>
+            </li>
+          </ol>
+          <p>
+            Both settings are the host's, for every Remote Desktop client of it.
+            Tested on Windows 11 with Intel UHD Graphics 630. The page copies
+            each picture out of the browser's video decoder to put the two
+            together, a cost only such a host's sessions pay, and a browser that
+            cannot shows them at 4:2:0. See{" "}
+            <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
+              4:4:4 and the host's policy
+            </a>
+            .
           </p>
           <p>
             Another RDP server, an older Windows or xrdp say, may happen to work
