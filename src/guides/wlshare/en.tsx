@@ -1023,7 +1023,9 @@ journalctl --user -b -u wlshare | grep h264
             ends its session, and so does a tiles session's H.264 region for
             motion it found, while a region for a change that comes all at once
             is sent as still tiles instead. 64 MiB holds twenty 1920×1080
-            pictures or five 3840×2160 ones.{" "}
+            pictures or five 3840×2160 ones. From 0.0.143 a session in H.264 at
+            4:4:4 has three of them for its video, one a plane, so two 3840×2160
+            displays in it want 128 MiB.{" "}
             <a href={wl("docs/enc-agent.md#shared-memory-with-the-guest")}>
               Shared memory with the guest
             </a>{" "}
