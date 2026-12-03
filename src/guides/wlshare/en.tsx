@@ -784,24 +784,25 @@ layout = "swayvnc"`}</code>
             wlshare's own pictures, which zDesk offers as its picker's Picture
             group (see{" "}
             <a href={`${zdeskGuide}#wlshare`}>wlshare in the zDesk guide</a>):
-            its H.264 of the whole desktop, fitted to the link; that video as
-            VP9 at 4:4:4, or as H.264 at 4:4:4 in three planes; RemoteFX
-            Progressive tiles; lossless WebP tiles with a video stream for each
-            region that moves; or lossless tiles, still or moving, what moves
-            coded by a median predictor.
+            its H.264 of the whole desktop, fitted to the link; that video at
+            4:4:4, coded as H.264 in three planes; RemoteFX Progressive tiles;
+            lossless WebP tiles with a video stream for each region that moves;
+            or lossless tiles, still or moving, what moves coded by a median
+            predictor.
           </p>
           <p>
             The H.264, of the whole desktop or of a moving region, is the host's
             hardware encoder where VA-API finds one, and libx264 otherwise;{" "}
             <code>video_encoder = "prefer-software"</code> skips the hardware;
             <code>"prefer-hardware"</code>, the default, falls back to libx264
-            where there is none. The VP9 is always libvpx, on this machine's
-            processor, with an encoding agent or without. H.264 at 4:4:4 is
-            three streams, one for each of the picture's planes, each coded as
-            the video is, on this machine. Where a driver has both of Intel's
-            encoders, the startup probe tries the shader one ahead of the
-            low-power one, since it sends fewer bytes for a closer picture; it
-            asks either for its highest quality level, and logs what it found:
+            where there is none. With an encoding agent enabled, all of it is
+            coded on the agent instead, chosen the same way, and with none
+            nothing is. The video at 4:4:4 is three streams, one for each of the
+            picture's planes, each coded as the video is, by the encoder the
+            video has. Where a driver has both of Intel's encoders, the startup
+            probe tries the shader one ahead of the low-power one, since it
+            sends fewer bytes for a closer picture; it asks either for its
+            highest quality level, and logs what it found:
           </p>
           <pre>
             <code>{`journalctl --user -b -u wlshare | grep h264
@@ -810,9 +811,9 @@ layout = "swayvnc"`}</code>
           <p>
             A VM without a video encoder, such as one on VirGL, codes every
             frame in software: the larger the output, the more of the host's
-            processor that takes. Experimentally, it can borrow its host's
-            hardware encoder instead: see{" "}
-            <a href="#encoding-agent">Borrowing another machine's encoder</a>.{" "}
+            processor that takes. Experimentally, it can delegate its encoding
+            to its host instead: see{" "}
+            <a href="#encoding-agent">Delegating the encoding</a>.{" "}
             <code>max_fps</code>, 30 by default, caps the frames captured; the
             zDesk page draws at most 30.
           </p>
@@ -832,22 +833,23 @@ layout = "swayvnc"`}</code>
     },
     {
       id: "encoding-agent",
-      title: "Borrowing another machine's encoder",
+      title: "Delegating the encoding",
       body: (
         <>
           <p>
-            <Tag kind="experimental">experimental</Tag> A wlshare on a machine
-            with no GPU codes its H.264 with libx264, on its processor. It can
-            have the hardware encoder of another machine code it instead, which
-            runs the encoding agent, <code>wlshare-enc-agent</code>. This is for
-            a wired link that is very fast, and above all for a virtual machine
-            borrowing the encoder of the host it runs on: the pictures cross a
-            bridge inside the one machine, which no network card's speed holds
-            back. Two wired machines on a LAN are the other case, gigabit or
-            faster, wlshare packing the pictures on their way. It is not for
-            Wi-Fi, a link between sites or the internet. The agent codes by its
-            GPU alone: a session in VP9 at 4:4:4 is coded by libvpx on wlshare's
-            own processor, and one in H.264 at 4:4:4 by libx264 there, for now.
+            <Tag kind="experimental">experimental</Tag> wlshare can delegate its
+            encoding to another machine, which runs the encoding agent,{" "}
+            <code>wlshare-enc-agent</code>: a machine with the GPU wlshare's
+            lacks, or with processors to spare. This is for a wired link that is
+            very fast, and above all for a virtual machine delegating to the
+            host it runs on: the pictures cross a bridge inside the one machine,
+            which no network card's speed holds back. Two wired machines on a
+            LAN are the other case, gigabit or faster, wlshare packing the
+            pictures on their way. It is not for Wi-Fi, a link between sites or
+            the internet. The agent codes every picture wlshare would have, with
+            the same encoders, chosen by the same <code>video_encoder</code>:
+            H.264 by its hardware where it has some and by libx264 where it has
+            none, and the video at 4:4:4 as an H.264 stream for each plane.
           </p>
           <Flow
             stages={[
@@ -856,8 +858,8 @@ layout = "swayvnc"`}</code>
                 title: "The guest",
                 body: (
                   <p>
-                    wlshare, with no GPU: sends the agent what changed of each
-                    picture, packed
+                    wlshare: sends the agent what changed of each picture,
+                    packed
                   </p>
                 ),
               },
@@ -866,8 +868,8 @@ layout = "swayvnc"`}</code>
                 title: "The host",
                 body: (
                   <p>
-                    <code>wlshare-enc-agent</code>: codes it on the GPU through
-                    VA-API and sends the frame back
+                    <code>wlshare-enc-agent</code>: codes it, on the GPU through
+                    VA-API or by libx264, and sends the frame back
                   </p>
                 ),
               },
@@ -879,18 +881,22 @@ layout = "swayvnc"`}</code>
             of a picture is sent, so a still desktop sends nothing and a typed
             letter a few kilobytes; a video filling the screen is the whole
             picture every frame. At 1920×1080 that is 3 MB a frame, about 750
-            Mbit/s at 30 frames a second, and at 3840×2160 four times that.
-            Packed, the video measured was about half of that or less; a picture
-            whose samples are far from what their neighbours predict, as noise
-            is, saves nothing and can be a little more.{" "}
+            Mbit/s at 30 frames a second, and at 3840×2160 four times that, in
+            H.264 at 4:2:0; a picture at 4:4:4 carries its colour whole, in
+            H.264's three planes three times that as they are, and about 1.6
+            times the 4:2:0 video's once both are packed. Packed, the video
+            measured was about half of that or less; a picture whose samples are
+            far from what their neighbours predict, as noise is, saves nothing
+            and can be a little more.{" "}
             <a href="#encoding-agent-lan">Two wired machines</a> has the
             figures. Before choosing it:
           </p>
           <ul>
             <li>
-              <strong>No fallback.</strong> A wlshare set to an agent has no
-              other H.264 encoder. With the agent away, a session that needs
-              H.264 ends, and the next one tries the agent again.
+              <strong>All or nothing, and no fallback.</strong> A wlshare set to
+              an agent codes nothing itself, and one not set to it asks it for
+              nothing. With the agent away, a session ends, and the next one
+              tries the agent again.
             </li>
             <li>
               <strong>One wlshare an agent.</strong> An agent codes for one
@@ -919,9 +925,10 @@ layout = "swayvnc"`}</code>
             told it.
           </p>
           <p>
-            <strong>On the host</strong>, the GPU needs a VA-API H.264 encoder
-            and its driver: Intel's (<code>intel-media-va-driver</code>, or{" "}
-            <code>intel-media-va-driver-non-free</code> for some chips) or
+            <strong>On the host</strong>, the agent codes with libx264, which
+            its package brings. For H.264 on the GPU, it needs a VA-API H.264
+            encoder and its driver: Intel's (<code>intel-media-va-driver</code>,
+            or <code>intel-media-va-driver-non-free</code> for some chips) or
             Mesa's for AMD (<code>mesa-va-drivers</code>). A line with{" "}
             <code>VAEntrypointEncSlice</code> or{" "}
             <code>VAEntrypointEncSliceLP</code> beside an H.264 profile is an
@@ -935,8 +942,8 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             The agent is a package of its own on wlshare's{" "}
             <a href={RELEASES}>releases</a> from 0.0.133 on, for the same suites
             and architectures as wlshare's, and the wlshare it codes for is
-            0.0.133 or later too. It depends on libva alone and brings nothing
-            else of wlshare's, and installing it starts nothing:
+            0.0.133 or later too. It depends on libva and libx264, and brings
+            nothing else of wlshare's, and installing it starts nothing:
           </p>
           <pre>
             <code>{`curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-trixie-amd64.deb
@@ -960,6 +967,7 @@ ALLOW=192.168.1.10/32`}</code>
             <code>{`sudo systemctl enable --now wlshare-enc-agent
 journalctl -u wlshare-enc-agent
 # hardware H.264: /dev/dri/renderD128 through VA-API, its shader encoder
+# H.264 by that hardware for a daemon that prefers it and by libx264 at superfast for one that does not
 # encoding agent on 192.168.1.20:5990, for a daemon at 192.168.1.10/32: experimental, the pictures in the clear
 sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
           </pre>
@@ -976,10 +984,8 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             <code>config.toml</code>. <code>address</code> is the agent's own,
             what its <code>LISTEN</code> says, and <code>enabled</code> is
             required: <code>true</code> uses the agent, <code>false</code> keeps
-            the table unused. <code>video_encoder</code> stays at its default,{" "}
-            <code>"prefer-hardware"</code>: wlshare refuses to start with{" "}
-            <code>"prefer-software"</code> and the agent enabled, since the
-            agent codes on its GPU.
+            the table unused. <code>video_encoder</code> means the same with the
+            agent as without, the agent choosing by it.
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # paste, then Ctrl-D`}</code>
@@ -992,7 +998,7 @@ address = "192.168.1.20:5990"`}</code>
           <pre>
             <code>{`systemctl --user restart wlshare
 journalctl --user -b -u wlshare | grep h264
-# hardware H.264: the agent at 192.168.1.20:5990, experimental`}</code>
+# H.264: the agent at 192.168.1.20:5990, experimental, by its hardware where it has some, libx264 where not`}</code>
           </pre>
           <p>
             With the agent not answering, wlshare starts all the same and logs a
@@ -1021,7 +1027,9 @@ journalctl --user -b -u wlshare | grep h264
             ends its session, and so does a tiles session's H.264 region for
             motion it found, while a region for a change that comes all at once
             is sent as still tiles instead. 64 MiB holds twenty 1920×1080
-            pictures or five 3840×2160 ones.{" "}
+            pictures or five 3840×2160 ones. From 0.0.143 a session at 4:4:4 has
+            three of them for its video, one a plane, so two 3840×2160 displays
+            in it want 128 MiB.{" "}
             <a href={wl("docs/enc-agent.md#shared-memory-with-the-guest")}>
               Shared memory with the guest
             </a>{" "}
@@ -1045,21 +1053,22 @@ journalctl --user -b -u wlshare | grep h264
             picture packs depends on what it shows: the further its samples are
             from what their neighbours predict, the less it packs. A gigabit
             link carries about 940 Mbit/s of pictures: at 30 frames a second
-            that is any 1920×1080 video, and a 3840×2160 one that packs to 31%
-            of its bytes or less, which the video measured is over, so a video
-            that fills a 3840×2160 screen wants a faster link. A video whose
-            packed bitrate is over what the link carries has its frame rate
-            fall.
+            that is any 1920×1080 video in H.264 at 4:2:0, and a 3840×2160 one
+            that packs to 31% of its bytes or less, which the video measured is
+            over, so a video that fills a 3840×2160 screen wants a faster link.
+            A video whose packed bitrate is over what the link carries has its
+            frame rate fall.
           </p>
           <p>
             Turn it off only where you are sure the link keeps up the pictures
             as they are, sustained and not only in bursts: 750 Mbit/s for that
-            video at 1920×1080 and 3 Gbit/s at 3840×2160. A guest's bridge to
-            the host it runs on is one, where packing costs about 3 ms of the
-            host's processor a 1920×1080 frame, against 0.0.138 sending them as
-            they are, and turned off 0.6 ms; sharing memory there, above, sends
-            no pictures at all, only the coded frames back. Where in doubt,
-            leave it on. The agent needs nothing set either way.{" "}
+            video at 1920×1080 and 3 Gbit/s at 3840×2160, and three times that
+            at 4:4:4, in H.264's three planes. A guest's bridge to the host it
+            runs on is one, where packing costs about 3 ms of the host's
+            processor a 1920×1080 frame, against 0.0.138 sending them as they
+            are, and turned off 0.6 ms; sharing memory there, above, sends no
+            pictures at all, only the coded frames back. Where in doubt, leave
+            it on. The agent needs nothing set either way.{" "}
             <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
@@ -1075,15 +1084,13 @@ compress = false`}</code>
             rows={[
               [
                 <>
-                  agent:{" "}
-                  <code>
-                    this machine has no hardware H.264 encoder to lend
-                  </code>
+                  agent: <code>no hardware H.264 encoder here</code>
                 </>,
                 <>
                   No VA-API H.264 encoder was found, or the agent's account
-                  cannot open the render node. Check <code>vainfo</code> and the
-                  driver.
+                  cannot open the render node, so the agent codes H.264 by
+                  libx264. Where the host has a GPU, check <code>vainfo</code>{" "}
+                  and the driver.
                 </>,
               ],
               [

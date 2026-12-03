@@ -722,19 +722,18 @@ layout = "swayvnc"`}</code>
             除了标准的 Raw 和 ZRLE，提出请求的客户端会收到 wlshare
             自己的某种画面，zDesk 把它们作为选择器的“画面”组提供（见
             <a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>
-            ）：按链路调整的整个桌面的 H.264；改用 VP9 4:4:4
-            编码的这路视频，或分成三个平面的 H.264 4:4:4；RemoteFX Progressive
-            图块；每个运动区域各有一路视频流的无损 WebP
+            ）：按链路调整的整个桌面的 H.264；4:4:4 的这路视频，编码为三个平面的
+            H.264；RemoteFX Progressive 图块；每个运动区域各有一路视频流的无损
+            WebP
             图块；或者无论静止还是运动都无损的图块，运动的部分用中值预测器编码。
           </p>
           <p>
             H.264，无论是整个桌面的还是运动区域的，在 VA-API
             找到硬件编码器时由主机的硬件编码器编码，否则由 libx264 编码；
             <code>video_encoder = "prefer-software"</code> 跳过硬件；默认的{" "}
-            <code>"prefer-hardware"</code> 在没有硬件编码器时回退到 libx264。VP9
-            始终由 libvpx 在本机的处理器上编码，无论是否设置了编码代理。H.264
-            4:4:4
-            是三路流，画面的每个平面各一路，每一路都像视频一样在本机编码。驱动同时提供
+            <code>"prefer-hardware"</code> 在没有硬件编码器时回退到
+            libx264。启用编码代理时，这些全部改在代理上编码，选择方式相同；未启用时则一路也不交给代理。4:4:4
+            的视频是三路流，画面的每个平面各一路，每一路都像视频一样，由视频所用的编码器编码。驱动同时提供
             Intel
             的两种编码器时，启动时的探测会先尝试着色器编码器，再尝试低功耗编码器，因为前者用更少的字节送出更接近原样的画面；无论用哪一种，都要求它的最高质量级别，并把找到的结果写入日志：
           </p>
@@ -744,10 +743,9 @@ layout = "swayvnc"`}</code>
           </pre>
           <p>
             没有视频编码器的虚拟机（例如使用 VirGL
-            的虚拟机）以软件编码每一帧：输出越大，占用的主机处理器越多。作为实验性功能，它可以改为借用宿主机的硬件编码器：见
-            <a href="#encoding-agent">借用另一台机器的编码器</a>。
-            <code>max_fps</code>（默认 30）限制捕获的帧数；zDesk 页面最多绘制 30
-            帧。
+            的虚拟机）以软件编码每一帧：输出越大，占用的主机处理器越多。作为实验性功能，它可以改为把编码委托给宿主机：见
+            <a href="#encoding-agent">委托编码</a>。<code>max_fps</code>（默认
+            30）限制捕获的帧数；zDesk 页面最多绘制 30 帧。
           </p>
           <p>
             WebP
@@ -760,36 +758,34 @@ layout = "swayvnc"`}</code>
     },
     {
       id: "encoding-agent",
-      title: "借用另一台机器的编码器",
+      title: "委托编码",
       body: (
         <>
           <p>
-            <Tag kind="experimental">实验性</Tag> 没有 GPU 的机器上的 wlshare 用
-            libx264 在处理器上编码
-            H.264。它也可以改由另一台机器的硬件编码器来编码，那台机器运行编码代理{" "}
-            <code>wlshare-enc-agent</code>
-            。这适用于非常快的有线链路，首先是虚拟机借用它所在宿主机的编码器：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是局域网上两台有线连接的机器：千兆或更快的局域网，wlshare
+            <Tag kind="experimental">实验性</Tag> wlshare
+            可以把编码工作委托给另一台机器，那台机器运行编码代理{" "}
+            <code>wlshare-enc-agent</code>：它拥有 wlshare 所在机器缺少的
+            GPU，或者有富余的处理器。这适用于非常快的有线链路，首先是虚拟机把编码委托给它所在的宿主机：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是局域网上两台有线连接的机器：千兆或更快的局域网，wlshare
             在发送前压缩画面。它不适用于
-            Wi-Fi、跨站点的链路或互联网。代理只用它的 GPU 编码：4:4:4 VP9
-            的会话由 wlshare 所在机器的处理器上的 libvpx 编码，H.264 4:4:4
-            的会话目前由那里的 libx264 编码。
+            Wi-Fi、跨站点的链路或互联网。代理用相同的编码器、按同一个{" "}
+            <code>video_encoder</code> 编码 wlshare
+            本来要编码的每一幅画面：H.264 在它有硬件编码器时用硬件，没有时用
+            libx264；4:4:4 的视频每个平面一路 H.264 流。
           </p>
           <Flow
             stages={[
               {
                 icon: ICON.monitor,
                 title: "虚拟机",
-                body: (
-                  <p>wlshare，没有 GPU：把每幅画面中变化的部分压缩后发给代理</p>
-                ),
+                body: <p>wlshare：把每幅画面中变化的部分压缩后发给代理</p>,
               },
               {
                 icon: ICON.graphics,
                 title: "宿主机",
                 body: (
                   <p>
-                    <code>wlshare-enc-agent</code>：通过 VA-API 在 GPU
-                    上编码，并把帧发回
+                    <code>wlshare-enc-agent</code>：通过 VA-API 在 GPU 上，或用
+                    libx264 编码，并把帧发回
                   </p>
                 ),
               },
@@ -799,15 +795,18 @@ layout = "swayvnc"`}</code>
           <p>
             链路需要多快，取决于画面中运动的内容。发送的只是画面中变化的部分，所以静止的桌面什么也不发送，输入一个字母只有几千字节；而铺满屏幕的视频每一帧都是整幅画面。在
             1920×1080 下每帧是 3 MB，每秒 30 帧时约 750 Mbit/s，3840×2160
-            则是它的四倍。实测的视频样本压缩后约为一半或更少；采样值与相邻采样值的预测相差很大的画面（例如噪点）压缩不了，甚至会略多一些。具体数字见{" "}
+            则是它的四倍，这是 H.264 4:2:0 的数字；4:4:4
+            的画面完整保留颜色，H.264
+            的三个平面不压缩时是它的三倍，两者都压缩后约为 4:2:0 视频的 1.6
+            倍。实测的视频样本压缩后约为一半或更少；采样值与相邻采样值的预测相差很大的画面（例如噪点）压缩不了，甚至会略多一些。具体数字见{" "}
             <a href="#encoding-agent-lan">两台有线连接的机器</a>
             。选用之前要知道：
           </p>
           <ul>
             <li>
-              <strong>没有后备。</strong>设置了代理的 wlshare 没有别的 H.264
-              编码器。代理不在时，需要 H.264
-              的会话会结束，下一个会话再去尝试代理。
+              <strong>全部或全不，没有后备。</strong>设置了代理的 wlshare
+              自己什么也不编码，没有设置代理的 wlshare
+              什么也不交给它。代理不在时，会话会结束，下一个会话再去尝试代理。
             </li>
             <li>
               <strong>一个代理对应一个 wlshare。</strong>
@@ -832,8 +831,9 @@ layout = "swayvnc"`}</code>
             DHCP 保留或静态地址给虚拟机一个固定的地址，因为要把它告诉代理。
           </p>
           <p>
-            <strong>在宿主机上</strong>，GPU 需要有 VA-API 的 H.264
-            编码器及其驱动：Intel 的（
+            <strong>在宿主机上</strong>，代理用 libx264
+            编码，它随代理的软件包一起安装。要在 GPU 上编码 H.264，需要有 VA-API
+            的 H.264 编码器及其驱动：Intel 的（
             <code>intel-media-va-driver</code>，某些芯片需要{" "}
             <code>intel-media-va-driver-non-free</code>）或 AMD 所用的 Mesa
             驱动（
@@ -850,7 +850,7 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             从 0.0.133 起，代理是 wlshare <a href={RELEASES}>发布页面</a>
             上一个独立的软件包，支持的发行版和架构与 wlshare
             的软件包相同；它为之编码的 wlshare 也要是 0.0.133
-            或更新的版本。它只依赖 libva，不带 wlshare
+            或更新的版本。它依赖 libva 和 libx264，不带 wlshare
             的其他任何东西，安装它不会启动任何服务：
           </p>
           <pre>
@@ -874,6 +874,7 @@ ALLOW=192.168.1.10/32`}</code>
             <code>{`sudo systemctl enable --now wlshare-enc-agent
 journalctl -u wlshare-enc-agent
 # hardware H.264: /dev/dri/renderD128 through VA-API, its shader encoder
+# H.264 by that hardware for a daemon that prefers it and by libx264 at superfast for one that does not
 # encoding agent on 192.168.1.20:5990, for a daemon at 192.168.1.10/32: experimental, the pictures in the clear
 sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
           </pre>
@@ -888,9 +889,8 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             中指明代理。<code>address</code> 是代理自己的地址，也就是它的{" "}
             <code>LISTEN</code>；<code>enabled</code> 是必填项：
             <code>true</code> 使用代理，<code>false</code> 保留该表但不使用。
-            <code>video_encoder</code> 保持默认值 <code>"prefer-hardware"</code>
-            ：如果设为 <code>"prefer-software"</code> 同时启用了代理，wlshare
-            会拒绝启动，因为代理是在它的 GPU 上编码的。
+            <code>video_encoder</code>{" "}
+            在有代理和没有代理时含义相同，由代理按它选择编码器。
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # 粘贴，然后按 Ctrl-D`}</code>
@@ -903,7 +903,7 @@ address = "192.168.1.20:5990"`}</code>
           <pre>
             <code>{`systemctl --user restart wlshare
 journalctl --user -b -u wlshare | grep h264
-# hardware H.264: the agent at 192.168.1.20:5990, experimental`}</code>
+# H.264: the agent at 192.168.1.20:5990, experimental, by its hardware where it has some, libx264 where not`}</code>
           </pre>
           <p>
             代理没有回应时，wlshare
@@ -923,8 +923,10 @@ journalctl --user -b -u wlshare | grep h264
             起，内存放不下的流会被拒绝，而不再像以前那样改经网络发送画面：被拒绝的若是整个桌面的视频流，或图块会话中为它发现的运动而开的
             H.264
             区域，会话随之结束；若是为一次性出现的变化而开的区域，这些图块改为以静止图块发送。64
-            MiB 可以放下二十幅 1920×1080 的画面或五幅 3840×2160
-            的画面。具体步骤（包括 Proxmox 的）见{" "}
+            MiB 可以放下二十幅 1920×1080 的画面或五幅 3840×2160 的画面。从
+            0.0.143 起，4:4:4
+            的会话的视频要占三幅，每个平面一幅，因此两个都用它的 3840×2160
+            显示器需要 128 MiB。具体步骤（包括 Proxmox 的）见{" "}
             <a href={wl("docs/enc-agent.md#shared-memory-with-the-guest")}>
               与虚拟机共享内存
             </a>
@@ -945,15 +947,16 @@ journalctl --user -b -u wlshare | grep h264
             帧时分别约 360 Mbit/s 和 1120 Mbit/s，代价是每幅 1920×1080
             的画面占用 wlshare
             的处理器一到两毫秒（视处理器而定），代理的略多一些。能压缩多少取决于画面内容：采样值与由相邻采样值预测出的值相差越大，压缩得越少。千兆链路大约能承载
-            940 Mbit/s 的画面数据：每秒 30 帧时，任何 1920×1080
-            的视频都在此之内，3840×2160 的视频则要压缩到原来的 31%
+            940 Mbit/s 的画面数据：每秒 30 帧时，任何 1920×1080 的 H.264 4:2:0
+            视频都在此之内，3840×2160 的视频则要压缩到原来的 31%
             或更少才行，实测的视频样本高于此，所以铺满 3840×2160
             屏幕的视频需要更快的链路。压缩后的码率超过链路所能承载的，帧率会下降。
           </p>
           <p>
             只有在确定链路能持续（而不只是瞬间）承载不压缩的画面时才关掉它：上述视频在
-            1920×1080 时为 750 Mbit/s，在 3840×2160 时为 3
-            Gbit/s。虚拟机到它所在宿主机的网桥就是这样的链路，在那里压缩每帧
+            1920×1080 时为 750 Mbit/s，在 3840×2160 时为 3 Gbit/s；4:4:4
+            的视频以 H.264
+            的三个平面发送，是它的三倍。虚拟机到它所在宿主机的网桥就是这样的链路，在那里压缩每帧
             1920×1080 的画面要占用宿主机的处理器约 3 毫秒（与 0.0.138
             不压缩直接发送相比），关闭压缩后约 0.6
             毫秒；在那里使用上面的共享内存则完全不用发送画面，只有编码后的帧传回。不确定时请保持开启。代理端两种情况都无需配置。数据见{" "}
@@ -972,15 +975,12 @@ compress = false`}</code>
             rows={[
               [
                 <>
-                  代理：
-                  <code>
-                    this machine has no hardware H.264 encoder to lend
-                  </code>
+                  代理：<code>no hardware H.264 encoder here</code>
                 </>,
                 <>
                   没有找到 VA-API 的 H.264
-                  编码器，或者代理的账户打不开渲染节点。检查 <code>vainfo</code>{" "}
-                  和驱动。
+                  编码器，或者代理的账户打不开渲染节点，因此代理用 libx264 编码
+                  H.264。宿主机有 GPU 时，检查 <code>vainfo</code> 和驱动。
                 </>,
               ],
               [
