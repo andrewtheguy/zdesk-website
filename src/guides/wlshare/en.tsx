@@ -884,10 +884,12 @@ layout = "swayvnc"`}</code>
             of a picture is sent, so a still desktop sends nothing and a typed
             letter a few kilobytes; a video filling the screen is the whole
             picture every frame. At 1920×1080 that is 3 MB a frame, about 750
-            Mbit/s at 30 frames a second, and at 3840×2160 four times that.
-            Packed, the video measured was about half of that or less; a picture
-            whose samples are far from what their neighbours predict, as noise
-            is, saves nothing and can be a little more.{" "}
+            Mbit/s at 30 frames a second, and at 3840×2160 four times that, in
+            H.264 at 4:2:0; a picture at 4:4:4, in VP9 or in H.264's three
+            planes, carries its colour whole and is twice that. Packed, the
+            video measured was about half of that or less; a picture whose
+            samples are far from what their neighbours predict, as noise is,
+            saves nothing and can be a little more.{" "}
             <a href="#encoding-agent-lan">Two wired machines</a> has the
             figures. Before choosing it:
           </p>
@@ -1033,7 +1035,9 @@ journalctl --user -b -u wlshare | grep h264
             is sent as still tiles instead. 64 MiB holds twenty 1920×1080
             pictures or five 3840×2160 ones. From 0.0.143 a session in H.264 at
             4:4:4 has three of them for its video, one a plane, so two 3840×2160
-            displays in it want 128 MiB.{" "}
+            displays in it want 128 MiB. From 0.0.144 a picture in VP9 at 4:4:4
+            is there too, three whole planes, twice one in H.264 at 4:2:0, so a
+            7680×4320 display in it wants 128 MiB as well.{" "}
             <a href={wl("docs/enc-agent.md#shared-memory-with-the-guest")}>
               Shared memory with the guest
             </a>{" "}
@@ -1057,21 +1061,25 @@ journalctl --user -b -u wlshare | grep h264
             picture packs depends on what it shows: the further its samples are
             from what their neighbours predict, the less it packs. A gigabit
             link carries about 940 Mbit/s of pictures: at 30 frames a second
-            that is any 1920×1080 video, and a 3840×2160 one that packs to 31%
-            of its bytes or less, which the video measured is over, so a video
-            that fills a 3840×2160 screen wants a faster link. A video whose
-            packed bitrate is over what the link carries has its frame rate
-            fall.
+            that is any 1920×1080 video in H.264 at 4:2:0, and a 3840×2160 one
+            that packs to 31% of its bytes or less, which the video measured is
+            over, so a video that fills a 3840×2160 screen wants a faster link.
+            A video whose packed bitrate is over what the link carries has its
+            frame rate fall. At 4:4:4, twice the bytes before packing, the video
+            measured in VP9 was 519 Mbit/s at 1920×1080 and 1.59 Gbit/s at
+            3840×2160, so a gigabit link has room for that video at 1920×1080
+            but not for every picture: one of noisy colour can be past it.
           </p>
           <p>
             Turn it off only where you are sure the link keeps up the pictures
             as they are, sustained and not only in bursts: 750 Mbit/s for that
-            video at 1920×1080 and 3 Gbit/s at 3840×2160. A guest's bridge to
-            the host it runs on is one, where packing costs about 3 ms of the
-            host's processor a 1920×1080 frame, against 0.0.138 sending them as
-            they are, and turned off 0.6 ms; sharing memory there, above, sends
-            no pictures at all, only the coded frames back. Where in doubt,
-            leave it on. The agent needs nothing set either way.{" "}
+            video at 1920×1080 and 3 Gbit/s at 3840×2160, and twice that at
+            4:4:4. A guest's bridge to the host it runs on is one, where packing
+            costs about 3 ms of the host's processor a 1920×1080 frame, against
+            0.0.138 sending them as they are, and turned off 0.6 ms; sharing
+            memory there, above, sends no pictures at all, only the coded frames
+            back. Where in doubt, leave it on. The agent needs nothing set
+            either way.{" "}
             <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
