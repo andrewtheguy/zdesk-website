@@ -785,10 +785,10 @@ layout = "swayvnc"`}</code>
             group (see{" "}
             <a href={`${zdeskGuide}#wlshare`}>wlshare in the zDesk guide</a>):
             its H.264 of the whole desktop, fitted to the link; that video at
-            4:4:4, coded as H.264 in three planes; RemoteFX Progressive tiles;
-            lossless WebP tiles with a video stream for each region that moves;
-            or lossless tiles, still or moving, what moves coded by a median
-            predictor.
+            4:4:4, coded as H.264 in three planes, or as HEVC by an encoding
+            agent on a Mac; RemoteFX Progressive tiles; lossless WebP tiles with
+            a video stream for each region that moves; or lossless tiles, still
+            or moving, what moves coded by a median predictor.
           </p>
           <p>
             The H.264, of the whole desktop or of a moving region, is the host's
@@ -1046,7 +1046,16 @@ journalctl --user -b -u wlshare | grep h264
             moves, and VideoToolbox refuses some of the shapes it can be. It
             takes the pictures over the bridge alone, shared memory being
             Linux's, so the guest's <code>[enc_agent]</code> table has no{" "}
-            <code>shared_memory</code>. The release's{" "}
+            <code>shared_memory</code>. From 0.0.147 on, it codes the video at
+            4:4:4 as HEVC by that hardware, one stream of the whole picture in
+            place of three planes of H.264, for a browser that decodes HEVC at
+            4:4:4: Chrome, Edge or Firefox on a desktop, natively or through the
+            gateway's software decoder. Safari is sent the three planes, since
+            it shows HEVC at 4:4:4 with the colour of every four pixels shared,
+            and so is every browser under <code>"prefer-software"</code> or on a
+            desktop of more than about 35.6 million pixels (HEVC's level 6.2).
+            It is best effort: the three planes are the picture that works
+            everywhere. The release's{" "}
             <code>wlshare-enc-agent-macos-arm64.tar.gz</code> holds the agent
             and a launchd agent that starts it at login; it links libx264 from
             Homebrew. Under UTM's shared network the Mac is{" "}

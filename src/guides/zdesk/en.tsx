@@ -165,10 +165,12 @@ const guide: GuideText = {
             <em>Settles to lossless</em> are greyed, leaving its tiles, which
             the page decodes itself where it can compose. <em>Video 4:4:4</em>{" "}
             is wlshare's H.264 three times over, so it is greyed where the video
-            is, and where the page has no WebGL 2 to put its planes together on.
-            The Mac's H.264 is not asked about: it is offered to every browser
-            with <code>VideoDecoder</code> and greyed without one, and a decoder
-            that refuses it says so in the session, by its error.{" "}
+            is, and where the page has no WebGL 2 to put its planes together on;
+            where wlshare codes it as HEVC on a Mac instead, it is asked for so
+            only where the browser decodes that HEVC. The Mac's H.264 is not
+            asked about: it is offered to every browser with{" "}
+            <code>VideoDecoder</code> and greyed without one, and a decoder that
+            refuses it says so in the session, by its error.{" "}
             <code>AudioDecoder</code> plays Opus, a Mac's AAC-ELD and FLAC; a
             browser without it (Safari 16.4 to 18) plays no sound, and a later
             Safari, whose <code>AudioDecoder</code> fails FLAC as of 27.2, plays
@@ -1427,7 +1429,7 @@ password_ref = "wayland"`}</code>
               {
                 title: "Video 4:4:4",
                 tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "Adaptive: the video with a colour sample for every pixel, coded as three H.264 streams, one for each of the picture's planes.",
+                sub: "Adaptive: the video with a colour sample for every pixel, coded as three H.264 streams, one for each of the picture's planes, or as one HEVC stream by a Mac's encoding agent.",
                 rows: [
                   [
                     "On a slower link",
@@ -1507,6 +1509,21 @@ password_ref = "wayland"`}</code>
             to its host. It is greyed where the video is, and where the browser
             has no WebGL 2. It needs zDesk 0.0.538 and wlshare 0.0.145, or
             later.
+          </p>
+          <p>
+            Where that agent runs on a Mac with Apple silicon, it codes{" "}
+            <em>Video 4:4:4</em> as HEVC instead, by the Mac's hardware: one
+            stream of the whole picture, in the shape the page's own HEVC
+            decoder takes, sent to a browser that decodes HEVC at 4:4:4,
+            natively or through the gateway's software decoder. Chrome, Edge and
+            Firefox on a desktop do; Safari, and every browser on an iPhone or
+            an iPad, is sent the three planes, since its decoder hands HEVC at
+            4:4:4 back with the colour of every four pixels shared. A host set
+            to <code>prefer-software</code>, or a desktop past about 35.6
+            million pixels, is sent the three planes too. Each frame says which
+            it is, so the page follows a change of agent. It is best effort, the
+            three planes the picture meant to work everywhere, and needs zDesk
+            0.0.540 and wlshare 0.0.147, or later.
           </p>
           <p>
             Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and
