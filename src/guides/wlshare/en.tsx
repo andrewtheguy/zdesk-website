@@ -885,13 +885,13 @@ layout = "swayvnc"`}</code>
             letter a few kilobytes; a video filling the screen is the whole
             picture every frame. At 1920×1080 that is 3 MB a frame, about 750
             Mbit/s at 30 frames a second, and at 3840×2160 four times that, in
-            H.264 at 4:2:0; a picture at 4:4:4, in VP9 or in H.264's three
-            planes, carries its colour whole and is twice that. Packed, the
-            video measured was about half of that or less; a picture whose
-            samples are far from what their neighbours predict, as noise is,
-            saves nothing and can be a little more.{" "}
-            <a href="#encoding-agent-lan">Two wired machines</a> has the
-            figures. Before choosing it:
+            H.264 at 4:2:0; a picture at 4:4:4 carries its colour whole, twice
+            that in VP9, and in H.264's three planes three times that as they
+            are, about twice once packed. Packed, the video measured was about
+            half of that or less; a picture whose samples are far from what
+            their neighbours predict, as noise is, saves nothing and can be a
+            little more. <a href="#encoding-agent-lan">Two wired machines</a>{" "}
+            has the figures. Before choosing it:
           </p>
           <ul>
             <li>
@@ -1065,21 +1065,21 @@ journalctl --user -b -u wlshare | grep h264
             that packs to 31% of its bytes or less, which the video measured is
             over, so a video that fills a 3840×2160 screen wants a faster link.
             A video whose packed bitrate is over what the link carries has its
-            frame rate fall. At 4:4:4, twice the bytes before packing, the video
-            measured in VP9 was 519 Mbit/s at 1920×1080 and 1.59 Gbit/s at
+            frame rate fall. In VP9 at 4:4:4, twice the bytes before packing,
+            the video measured was 519 Mbit/s at 1920×1080 and 1.59 Gbit/s at
             3840×2160, so a gigabit link has room for that video at 1920×1080
             but not for every picture: one of noisy colour can be past it.
           </p>
           <p>
             Turn it off only where you are sure the link keeps up the pictures
             as they are, sustained and not only in bursts: 750 Mbit/s for that
-            video at 1920×1080 and 3 Gbit/s at 3840×2160, and twice that at
-            4:4:4. A guest's bridge to the host it runs on is one, where packing
-            costs about 3 ms of the host's processor a 1920×1080 frame, against
-            0.0.138 sending them as they are, and turned off 0.6 ms; sharing
-            memory there, above, sends no pictures at all, only the coded frames
-            back. Where in doubt, leave it on. The agent needs nothing set
-            either way.{" "}
+            video at 1920×1080 and 3 Gbit/s at 3840×2160, twice that in VP9 at
+            4:4:4 and three times in H.264's three planes. A guest's bridge to
+            the host it runs on is one, where packing costs about 3 ms of the
+            host's processor a 1920×1080 frame, against 0.0.138 sending them as
+            they are, and turned off 0.6 ms; sharing memory there, above, sends
+            no pictures at all, only the coded frames back. Where in doubt,
+            leave it on. The agent needs nothing set either way.{" "}
             <a href={wl("docs/enc-agent.md#turning-it-off")}>Turning it off</a>{" "}
             has the figures.
           </p>
