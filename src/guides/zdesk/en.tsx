@@ -1358,7 +1358,7 @@ password_ref = "wayland"`}</code>
               {
                 title: "VP9 4:4:4",
                 tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "Adaptive: the video in VP9 with a colour sample for every pixel, coded by libvpx on the host's processor.",
+                sub: "Adaptive: the video in VP9 with a colour sample for every pixel, coded by libvpx on the host's processor, or its encoding agent's.",
                 rows: [
                   [
                     "On a slower link",
@@ -1449,9 +1449,11 @@ password_ref = "wayland"`}</code>
             in all, though more of some: 3.5 times as many for a window drag. It
             is coded in software on the host, for about three times the tiles'
             share of its processor on those samples, so it is for a host with
-            processor to spare. The browser's own decoder plays it: Chrome, Edge
-            and Firefox do, and Safari does not, where the picker greys it. It
-            needs zDesk 0.0.529 and wlshare 0.0.136, or later.
+            processor to spare, or, from wlshare 0.0.144, one that delegates its
+            encoding to an encoding agent, which codes it instead. The browser's
+            own decoder plays it: Chrome, Edge and Firefox do, and Safari does
+            not, where the picker greys it. It needs zDesk 0.0.529 and wlshare
+            0.0.136, or later.
           </p>
           <p>
             <em>H.264 4:4:4</em> keeps a colour sample for every pixel too, in

@@ -732,7 +732,8 @@ layout = "swayvnc"`}</code>
             找到硬件编码器时由主机的硬件编码器编码，否则由 libx264 编码；
             <code>video_encoder = "prefer-software"</code> 跳过硬件；默认的{" "}
             <code>"prefer-hardware"</code> 在没有硬件编码器时回退到 libx264。VP9
-            始终由 libvpx 在本机的处理器上编码，无论是否设置了编码代理。H.264
+            始终由 libvpx 编码。从 0.0.144
+            起，启用编码代理时，这些全部改在代理上编码，选择方式相同；未启用时则一路也不交给代理。H.264
             4:4:4
             是三路流，画面的每个平面各一路，每一路都像视频一样，由视频所用的编码器编码。驱动同时提供
             Intel
@@ -744,10 +745,9 @@ layout = "swayvnc"`}</code>
           </pre>
           <p>
             没有视频编码器的虚拟机（例如使用 VirGL
-            的虚拟机）以软件编码每一帧：输出越大，占用的主机处理器越多。作为实验性功能，它可以改为借用宿主机的硬件编码器：见
-            <a href="#encoding-agent">借用另一台机器的编码器</a>。
-            <code>max_fps</code>（默认 30）限制捕获的帧数；zDesk 页面最多绘制 30
-            帧。
+            的虚拟机）以软件编码每一帧：输出越大，占用的主机处理器越多。作为实验性功能，它可以改为把编码委托给宿主机：见
+            <a href="#encoding-agent">委托编码</a>。<code>max_fps</code>（默认
+            30）限制捕获的帧数；zDesk 页面最多绘制 30 帧。
           </p>
           <p>
             WebP
@@ -760,36 +760,35 @@ layout = "swayvnc"`}</code>
     },
     {
       id: "encoding-agent",
-      title: "借用另一台机器的编码器",
+      title: "委托编码",
       body: (
         <>
           <p>
-            <Tag kind="experimental">实验性</Tag> 没有 GPU 的机器上的 wlshare 用
-            libx264 在处理器上编码
-            H.264。它也可以改由另一台机器的硬件编码器来编码，那台机器运行编码代理{" "}
-            <code>wlshare-enc-agent</code>
-            。这适用于非常快的有线链路，首先是虚拟机借用它所在宿主机的编码器：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是局域网上两台有线连接的机器：千兆或更快的局域网，wlshare
-            在发送前压缩画面。它不适用于
-            Wi-Fi、跨站点的链路或互联网。代理只用它的 GPU 编码：4:4:4 VP9
-            的会话由 wlshare 所在机器的处理器上的 libvpx 编码，H.264 4:4:4
-            的会话从 wlshare 0.0.143 起由代理编码，每个平面一路流。
+            <Tag kind="experimental">实验性</Tag> wlshare
+            可以把编码工作委托给另一台机器，那台机器运行编码代理{" "}
+            <code>wlshare-enc-agent</code>：它拥有 wlshare 所在机器缺少的
+            GPU，或者有富余的处理器。这适用于非常快的有线链路，首先是虚拟机把编码委托给它所在的宿主机：画面只经过同一台机器内部的网桥，不受任何网卡速度的限制。另一种情况是局域网上两台有线连接的机器：千兆或更快的局域网，wlshare
+            在发送前压缩画面。它不适用于 Wi-Fi、跨站点的链路或互联网。从 0.0.144
+            起，代理用相同的编码器、按同一个 <code>video_encoder</code> 编码
+            wlshare 本来要编码的每一幅画面：H.264
+            在它有硬件编码器时用硬件，没有时用 libx264；H.264 4:4:4
+            每个平面一路流；4:4:4 VP9 用 libvpx。0.0.144 之前，代理只用它的 GPU
+            编码，VP9 仍在 wlshare 所在机器的处理器上编码。
           </p>
           <Flow
             stages={[
               {
                 icon: ICON.monitor,
                 title: "虚拟机",
-                body: (
-                  <p>wlshare，没有 GPU：把每幅画面中变化的部分压缩后发给代理</p>
-                ),
+                body: <p>wlshare：把每幅画面中变化的部分压缩后发给代理</p>,
               },
               {
                 icon: ICON.graphics,
                 title: "宿主机",
                 body: (
                   <p>
-                    <code>wlshare-enc-agent</code>：通过 VA-API 在 GPU
-                    上编码，并把帧发回
+                    <code>wlshare-enc-agent</code>：通过 VA-API 在 GPU 上，或用
+                    libx264 和 libvpx 编码，并把帧发回
                   </p>
                 ),
               },
@@ -805,9 +804,9 @@ layout = "swayvnc"`}</code>
           </p>
           <ul>
             <li>
-              <strong>没有后备。</strong>设置了代理的 wlshare 没有别的 H.264
-              编码器。代理不在时，需要 H.264
-              的会话会结束，下一个会话再去尝试代理。
+              <strong>全部或全不，没有后备。</strong>设置了代理的 wlshare
+              自己什么也不编码，没有设置代理的 wlshare
+              什么也不交给它。代理不在时，会话会结束，下一个会话再去尝试代理。
             </li>
             <li>
               <strong>一个代理对应一个 wlshare。</strong>
@@ -832,8 +831,9 @@ layout = "swayvnc"`}</code>
             DHCP 保留或静态地址给虚拟机一个固定的地址，因为要把它告诉代理。
           </p>
           <p>
-            <strong>在宿主机上</strong>，GPU 需要有 VA-API 的 H.264
-            编码器及其驱动：Intel 的（
+            <strong>在宿主机上</strong>，代理用 libx264 和 libvpx
+            编码，它们随代理的软件包一起安装。要在 GPU 上编码 H.264，需要有
+            VA-API 的 H.264 编码器及其驱动：Intel 的（
             <code>intel-media-va-driver</code>，某些芯片需要{" "}
             <code>intel-media-va-driver-non-free</code>）或 AMD 所用的 Mesa
             驱动（
@@ -850,8 +850,8 @@ vainfo --display drm --device /dev/dri/renderD128 | grep H264`}</code>
             从 0.0.133 起，代理是 wlshare <a href={RELEASES}>发布页面</a>
             上一个独立的软件包，支持的发行版和架构与 wlshare
             的软件包相同；它为之编码的 wlshare 也要是 0.0.133
-            或更新的版本。它只依赖 libva，不带 wlshare
-            的其他任何东西，安装它不会启动任何服务：
+            或更新的版本。它依赖 libva，从 0.0.144 起还依赖 libx264 和
+            libvpx，不带 wlshare 的其他任何东西，安装它不会启动任何服务：
           </p>
           <pre>
             <code>{`curl -fsSLO ${RELEASES}/download/v0.0.x/wlshare-enc-agent-trixie-amd64.deb
@@ -874,6 +874,7 @@ ALLOW=192.168.1.10/32`}</code>
             <code>{`sudo systemctl enable --now wlshare-enc-agent
 journalctl -u wlshare-enc-agent
 # hardware H.264: /dev/dri/renderD128 through VA-API, its shader encoder
+# H.264 by that hardware for a daemon that prefers it and by libx264 at superfast for one that does not; VP9 at 4:4:4 by libvpx
 # encoding agent on 192.168.1.20:5990, for a daemon at 192.168.1.10/32: experimental, the pictures in the clear
 sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
           </pre>
@@ -887,10 +888,11 @@ sudo cat /var/lib/wlshare-enc-agent/enc_agent.key`}</code>
             的账户把密钥保存在配置文件旁边，并在 <code>config.toml</code>{" "}
             中指明代理。<code>address</code> 是代理自己的地址，也就是它的{" "}
             <code>LISTEN</code>；<code>enabled</code> 是必填项：
-            <code>true</code> 使用代理，<code>false</code> 保留该表但不使用。
-            <code>video_encoder</code> 保持默认值 <code>"prefer-hardware"</code>
-            ：如果设为 <code>"prefer-software"</code> 同时启用了代理，wlshare
-            会拒绝启动，因为代理是在它的 GPU 上编码的。
+            <code>true</code> 使用代理，<code>false</code> 保留该表但不使用。 从
+            0.0.144 起，<code>video_encoder</code>{" "}
+            在有代理和没有代理时含义相同，由代理按它选择编码器；在此之前，设为{" "}
+            <code>"prefer-software"</code> 同时启用了代理时，wlshare
+            会拒绝启动。
           </p>
           <pre>
             <code>{`install -m 600 /dev/stdin ~/.config/wlshare/enc_agent.key   # 粘贴，然后按 Ctrl-D`}</code>
@@ -903,7 +905,7 @@ address = "192.168.1.20:5990"`}</code>
           <pre>
             <code>{`systemctl --user restart wlshare
 journalctl --user -b -u wlshare | grep h264
-# hardware H.264: the agent at 192.168.1.20:5990, experimental`}</code>
+# H.264 and VP9: the agent at 192.168.1.20:5990, experimental, H.264 by its hardware where it has some, libx264 where not`}</code>
           </pre>
           <p>
             代理没有回应时，wlshare
@@ -974,15 +976,12 @@ compress = false`}</code>
             rows={[
               [
                 <>
-                  代理：
-                  <code>
-                    this machine has no hardware H.264 encoder to lend
-                  </code>
+                  代理：<code>no hardware H.264 encoder here</code>
                 </>,
                 <>
                   没有找到 VA-API 的 H.264
-                  编码器，或者代理的账户打不开渲染节点。检查 <code>vainfo</code>{" "}
-                  和驱动。
+                  编码器，或者代理的账户打不开渲染节点，因此代理用 libx264 编码
+                  H.264。宿主机有 GPU 时，检查 <code>vainfo</code> 和驱动。
                 </>,
               ],
               [
