@@ -883,10 +883,11 @@ layout = "swayvnc"`}</code>
             picture every frame. At 1920×1080 that is 3 MB a frame, about 750
             Mbit/s at 30 frames a second, and at 3840×2160 four times that, in
             H.264 at 4:2:0; a picture at 4:4:4 carries its colour whole, in
-            H.264's three planes three times that as they are, about twice once
-            packed. Packed, the video measured was about half of that or less; a
-            picture whose samples are far from what their neighbours predict, as
-            noise is, saves nothing and can be a little more.{" "}
+            H.264's three planes three times that as they are, and about 1.6
+            times the 4:2:0 video's once both are packed. Packed, the video
+            measured was about half of that or less; a picture whose samples are
+            far from what their neighbours predict, as noise is, saves nothing
+            and can be a little more.{" "}
             <a href="#encoding-agent-lan">Two wired machines</a> has the
             figures. Before choosing it:
           </p>
