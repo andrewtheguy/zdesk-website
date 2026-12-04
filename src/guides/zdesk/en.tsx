@@ -376,7 +376,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="yes">headless outputs only</Mark>,
                 "off, Opus or FLAC",
-                "adaptive, its video, at 4:2:0 or at 4:4:4 (alpha), or its tiles (alpha), or lossless, settling or fully (experimental), always passed",
+                "adaptive, its video, at 4:2:0 or at 4:4:4 (alpha), or lossless, settling or fully (experimental), always passed",
                 <Mark value="none" />,
               ],
               [
@@ -517,14 +517,12 @@ const guide: GuideText = {
             chosen kind first, and then a picture under the kind:{" "}
             <em>Adaptive</em>, fitted to the link and never lossless, is{" "}
             <em>Video</em>, the default, wlshare's H.264 of the whole desktop,{" "}
-            <em>Video 4:4:4 (alpha)</em>, that video with a colour sample for
-            every pixel, or <em>Tiles (alpha)</em>, its tiles fitted to the link
-            as a Windows host draws without H.264;{" "}
-            <em>Lossless (requires high bandwidth)</em>, not recommended on a
-            phone or tablet, is <em>Settles to lossless</em>, wlshare's own
-            tiles, lossless once still, for which Wi-Fi or better is
-            recommended, or <em>Fully lossless (experimental)</em>, every tile
-            lossless as a Windows host draws under its Lossless policy, for
+            or <em>Video 4:4:4 (alpha)</em>, that video with a colour sample for
+            every pixel; <em>Lossless (requires high bandwidth)</em>, not
+            recommended on a phone or tablet, is <em>Settles to lossless</em>,
+            wlshare's own tiles, lossless once still, for which Wi-Fi or better
+            is recommended, or <em>Fully lossless (experimental)</em>, every
+            tile lossless as a Windows host draws under its Lossless policy, for
             which a wired connection is recommended: see{" "}
             <a href="#wlshare">wlshare</a>.
           </p>
@@ -1444,20 +1442,6 @@ password_ref = "wayland"`}</code>
                 ],
               },
               {
-                title: "Tiles",
-                tag: <Tag kind="alpha">alpha</Tag>,
-                sub: "Adaptive, for a link that is not always wide: every tile RemoteFX Progressive, as a Windows host draws over RDP without H.264.",
-                rows: [
-                  ["On a slower link", "Coarser first passes and fewer frames"],
-                  [
-                    "Host's processor",
-                    "More than the video, coded in software",
-                  ],
-                  ["Text", "Crisper"],
-                  ["Lossless", <Mark value="no">never</Mark>],
-                ],
-              },
-              {
                 title: "Settles to lossless",
                 sub: "Lossless, Wi-Fi or better recommended: what is still as lossless WebP, and a video stream of its own for each region that moves.",
                 rows: [
@@ -1526,18 +1510,14 @@ password_ref = "wayland"`}</code>
             0.0.540 and wlshare 0.0.147, or later.
           </p>
           <p>
-            Adaptive's <em>Tiles</em> are RemoteFX Progressive: coarse first and
-            refined in place once still, what moves sent as the change from what
-            the page holds. The page decodes them itself, as it composes an RDP
-            host's pipeline, so they need no video decoder, and are greyed where
-            the page cannot compose one. <em>Settles to lossless</em> sends each
-            region that moves lossless again once it stops.{" "}
-            <em>Fully lossless</em> sends every tile that changes losslessly,
-            and a slower link gets fewer of them, never coarser ones: what is
-            still in RDP's planar codec, and what moves predicted from its
-            neighbours, as JPEG-LS predicts, before it is compressed. The page
-            decodes them as it does Adaptive's tiles, and they are greyed where
-            those are.
+            <em>Settles to lossless</em> sends each region that moves lossless
+            again once it stops. <em>Fully lossless</em> sends every tile that
+            changes losslessly, and a slower link gets fewer of them, never
+            coarser ones: what is still in RDP's planar codec, and what moves
+            predicted from its neighbours, as JPEG-LS predicts, before it is
+            compressed. The page decodes them itself, as it composes an RDP
+            host's pipeline, so they need no video decoder, and they are greyed
+            where the page cannot compose one.
           </p>
           <h3>
             Two outputs <Tag kind="beta">beta</Tag>

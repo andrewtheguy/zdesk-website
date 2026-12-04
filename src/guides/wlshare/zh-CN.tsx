@@ -723,8 +723,8 @@ layout = "swayvnc"`}</code>
             自己的某种画面，zDesk 把它们作为选择器的“画面”组提供（见
             <a href={`${zdeskGuide}#wlshare`}>zDesk 指南中的 wlshare</a>
             ）：按链路调整的整个桌面的 H.264；4:4:4 的这路视频，编码为三个平面的
-            H.264，或由 Mac 上的编码代理编码为 HEVC；RemoteFX Progressive
-            图块；每个运动区域各有一路视频流的无损 WebP
+            H.264，或由 Mac 上的编码代理编码为
+            HEVC；每个运动区域各有一路视频流的无损 WebP
             图块；或者无论静止还是运动都无损的图块，运动的部分用中值预测器编码。
           </p>
           <p>
