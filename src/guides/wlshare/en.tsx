@@ -786,9 +786,9 @@ layout = "swayvnc"`}</code>
             <a href={`${zdeskGuide}#wlshare`}>wlshare in the zDesk guide</a>):
             its H.264 of the whole desktop, fitted to the link; that video at
             4:4:4, coded as H.264 in three planes, or as HEVC by an encoding
-            agent on a Mac; RemoteFX Progressive tiles; lossless WebP tiles with
-            a video stream for each region that moves; or lossless tiles, still
-            or moving, what moves coded by a median predictor.
+            agent on a Mac; lossless WebP tiles with a video stream for each
+            region that moves; or lossless tiles, still or moving, what moves
+            coded by a median predictor.
           </p>
           <p>
             The H.264, of the whole desktop or of a moving region, is the host's
