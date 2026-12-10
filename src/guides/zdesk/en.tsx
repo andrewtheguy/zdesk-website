@@ -352,7 +352,7 @@ const guide: GuideText = {
                 <Mark value="yes">yes</Mark>,
                 "off, Opus or FLAC",
                 "the graphics pipeline, always passed",
-                "High quality, H.264 full screen (beta) or H.264 region (alpha)",
+                "High quality, H.264 full screen or H.264 region (alpha)",
               ],
               [
                 <>
@@ -561,9 +561,11 @@ const guide: GuideText = {
             are greyed in a browser whose <code>VideoDecoder</code> cannot
             decode the host's H.264, and <em>High quality</em> and{" "}
             <em>H.264 region</em>, which the page composes, where it cannot
-            compose. On a phone or tablet, choose <em>H.264 full screen</em>.
-            See <a href="#a-lossless-picture">A lossless picture</a> for having
-            the host draw losslessly.
+            compose. On a phone or tablet, and from a host that encodes H.264 on
+            its GPU (see <a href="#full-chroma">Full chroma in H.264</a>),
+            choose <em>H.264 full screen</em>. See{" "}
+            <a href="#a-lossless-picture">A lossless picture</a> for having the
+            host draw losslessly.
           </p>
           <Compare
             items={[
@@ -580,7 +582,6 @@ const guide: GuideText = {
               },
               {
                 title: "H.264 full screen",
-                tag: <Tag kind="beta">beta</Tag>,
                 sub: "The whole desktop in H.264, rate-controlled to the browser's link, played as video by the browser's own decoder, with nothing composed in the page.",
                 rows: [
                   [
@@ -856,7 +857,7 @@ password_ref = "workstation"`}</code>
               all of the picture's work off the gateway. It needs WebGL 2 and a
               cross-origin isolated page, which a proxy that drops the gateway's
               two isolation headers undoes. How the host draws the pipeline,{" "}
-              <em>High quality</em>, <em>H.264 full screen</em> (beta) or{" "}
+              <em>High quality</em>, <em>H.264 full screen</em> or{" "}
               <em>H.264 region</em> (alpha), is chosen at the picker.{" "}
               <em>H.264 full screen</em> is played as video and composed by
               nothing, so it needs only a browser that decodes H.264: a browser
@@ -1075,6 +1076,16 @@ password_ref = "workstation"`}</code>
               </p>
             </li>
           </ol>
+          <p>
+            From a host set up this way, start sessions with{" "}
+            <em>H.264 full screen</em>: its picture is at 4:4:4 and better than{" "}
+            <em>High quality</em>'s, played by the browser's own video decoder.
+            The picker still lists <em>High quality</em> first, because this
+            encoding is not Windows' default and nothing can tell before
+            connecting how a host encodes. A host that encodes in software sends
+            full screen at 4:2:0, where <em>High quality</em> stays the better
+            choice.
+          </p>
           <p>
             Both settings are the host's, for every Remote Desktop client of it.
             Tested on Windows 11 with Intel UHD Graphics 630. The page copies
