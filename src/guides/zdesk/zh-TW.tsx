@@ -961,9 +961,13 @@ password_ref = "workstation"`}</code>
             </li>
             <li>
               <p>
-                檢查方法：啟動一個工作階段，在事件檢視器中開啟「應用程式及服務記錄檔
-                &gt; Microsoft &gt; Windows &gt; RemoteDesktopServices-RdpCoreTS
-                &gt; Operational」：事件 170 會列出正在使用的硬體編碼器。
+                檢查方法：以 <em>H.264 全螢幕</em> 啟動一個工作階段，開啟選單的{" "}
+                <strong>資訊</strong>：主機送來第一份色度後，
+                <em>主機畫面</em> 一列顯示 <em>H.264 為 4:4:4</em>；在此之前，
+                以及主機以軟體編碼時，顯示 <em>H.264 為 4:2:0</em>。在主機上，
+                事件檢視器的「應用程式及服務記錄檔 &gt; Microsoft &gt; Windows
+                &gt; RemoteDesktopServices-RdpCoreTS &gt; Operational」中，事件
+                170 會列出正在使用的硬體編碼器。
               </p>
             </li>
           </ol>
@@ -972,7 +976,10 @@ password_ref = "workstation"`}</code>
             UHD Graphics 630 的 Windows 11
             上測試。頁面會把每個畫面從瀏覽器的視訊解碼器中複製出來再還原，
             只有這類主機的工作階段才需要付出這個代價；無法還原的瀏覽器以 4:2:0
-            顯示。見{" "}
+            顯示。在 Mac 上的 Chrome 與 Edge 中，頁面以軟體解碼{" "}
+            <em>H.264 全螢幕</em>，因為它們在 Mac
+            上的硬體解碼器會把這類主機的色彩解錯，讓彩色文字出現雜點；Safari
+            不論在 Mac 或 iPhone、iPad 上，都能以硬體正確解碼。見{" "}
             <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
               4:4:4 and the host's policy
             </a>

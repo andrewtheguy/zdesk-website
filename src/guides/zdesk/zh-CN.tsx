@@ -951,9 +951,13 @@ password_ref = "workstation"`}</code>
             </li>
             <li>
               <p>
-                检查方法：启动一个会话，在事件查看器中打开“应用程序和服务日志
-                &gt; Microsoft &gt; Windows &gt; RemoteDesktopServices-RdpCoreTS
-                &gt; Operational”：事件 170 会列出正在使用的硬件编码器。
+                检查方法：以 <em>H.264 全屏</em> 启动一个会话，打开菜单的{" "}
+                <strong>信息</strong>：主机送来第一份色度后，
+                <em>主机画面</em> 一行显示 <em>H.264 为 4:4:4</em>；在此之前，
+                以及主机用软件编码时，显示 <em>H.264 为 4:2:0</em>。在主机上，
+                事件查看器的“应用程序和服务日志 &gt; Microsoft &gt; Windows &gt;
+                RemoteDesktopServices-RdpCoreTS &gt; Operational”中，事件 170
+                会列出正在使用的硬件编码器。
               </p>
             </li>
           </ol>
@@ -962,7 +966,10 @@ password_ref = "workstation"`}</code>
             Graphics 630 的 Windows 11
             上测试。页面会把每个画面从浏览器的视频解码器中复制出来再还原，
             只有这类主机的会话才需要付出这个代价；无法还原的浏览器以 4:2:0
-            显示。见{" "}
+            显示。在 Mac 上的 Chrome 和 Edge 中，页面以软件解码{" "}
+            <em>H.264 全屏</em>，因为它们在 Mac
+            上的硬件解码器会把这类主机的颜色解错，使彩色文字出现杂点；Safari
+            无论在 Mac 还是 iPhone、iPad 上，都能用硬件正确解码。见{" "}
             <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
               4:4:4 and the host's policy
             </a>
