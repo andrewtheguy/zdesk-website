@@ -589,7 +589,7 @@ const guide: GuideText = {
                   ],
                   [
                     "Text",
-                    "At 4:2:0, softer than the other two; at 4:4:4 from a host that encodes H.264 on its GPU (see Full chroma in H.264)",
+                    "Softer than the other two, with H.264's artifacts: at 4:2:0, or at 4:4:4 from a host that encodes H.264 on its GPU, which keeps more of the colour (see Full chroma in H.264)",
                   ],
                   [
                     "Memory",
@@ -1019,10 +1019,12 @@ password_ref = "workstation"`}</code>
             H.264 halves a picture's colour detail, keeping one chroma sample
             for every four pixels (4:2:0), unless a Windows host encodes it on
             its GPU: then it sends the rest of the chroma beside each picture,
-            and the page puts the two back together at 4:4:4, which keeps
-            coloured text and thin coloured lines sharp. A host encodes H.264 in
-            software unless its policy says otherwise, and a virtual machine
-            without a GPU of its own cannot. To have a host with a GPU use it:
+            and the page puts the two back together at 4:4:4, which keeps more
+            of the colour of coloured text and thin coloured lines. It is still
+            H.264: softer than <em>High quality</em>, and with artifacts of its
+            own. A host encodes H.264 in software unless its policy says
+            otherwise, and a virtual machine without a GPU of its own cannot. To
+            have a host with a GPU use it:
           </p>
           <ol className="steps">
             <li>
