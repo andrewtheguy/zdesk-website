@@ -1018,13 +1018,14 @@ password_ref = "workstation"`}</code>
           <p>
             H.264 halves a picture's colour detail, keeping one chroma sample
             for every four pixels (4:2:0), unless a Windows host encodes it on
-            its GPU: then it sends the rest of the chroma beside each picture,
-            and the page puts the two back together at 4:4:4, which keeps more
-            of the colour of coloured text and thin coloured lines. It is still
-            H.264: softer than <em>High quality</em>, and with artifacts of its
-            own. A host encodes H.264 in software unless its policy says
-            otherwise, and a virtual machine without a GPU of its own cannot. To
-            have a host with a GPU use it:
+            its GPU: then it sends the rest of the chroma for whatever is still,
+            and the page puts the two back together at 4:4:4 there, which keeps
+            more of the colour of coloured text and thin coloured lines. What
+            moves stays at 4:2:0 until it stops, a video for as long as it
+            plays. It is still H.264: softer than <em>High quality</em>, and
+            with artifacts of its own. A host encodes H.264 in software unless
+            its policy says otherwise, and a virtual machine without a GPU of
+            its own cannot. To have a host with a GPU use it:
           </p>
           <ol className="steps">
             <li>
