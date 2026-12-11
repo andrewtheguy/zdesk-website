@@ -976,10 +976,7 @@ password_ref = "workstation"`}</code>
             UHD Graphics 630 的 Windows 11
             上測試。頁面會把每個畫面從瀏覽器的視訊解碼器中複製出來再還原，
             只有這類主機的工作階段才需要付出這個代價；無法還原的瀏覽器以 4:2:0
-            顯示。在 Mac 上的 Chrome 與 Edge 中，頁面以軟體解碼{" "}
-            <em>H.264 全螢幕</em>，因為它們在 Mac
-            上的硬體解碼器會把這類主機的色彩解錯，讓彩色文字出現雜點；Safari
-            不論在 Mac 或 iPhone、iPad 上，都能以硬體正確解碼。見{" "}
+            顯示。見{" "}
             <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
               4:4:4 and the host's policy
             </a>

@@ -966,10 +966,7 @@ password_ref = "workstation"`}</code>
             Graphics 630 的 Windows 11
             上测试。页面会把每个画面从浏览器的视频解码器中复制出来再还原，
             只有这类主机的会话才需要付出这个代价；无法还原的浏览器以 4:2:0
-            显示。在 Mac 上的 Chrome 和 Edge 中，页面以软件解码{" "}
-            <em>H.264 全屏</em>，因为它们在 Mac
-            上的硬件解码器会把这类主机的颜色解错，使彩色文字出现杂点；Safari
-            无论在 Mac 还是 iPhone、iPad 上，都能用硬件正确解码。见{" "}
+            显示。见{" "}
             <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
               4:4:4 and the host's policy
             </a>

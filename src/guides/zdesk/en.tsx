@@ -1084,11 +1084,7 @@ password_ref = "workstation"`}</code>
             Tested on Windows 11 with Intel UHD Graphics 630. The page copies
             each picture out of the browser's video decoder to put the two
             together, a cost only such a host's sessions pay, and a browser that
-            cannot shows them at 4:2:0. In Chrome and Edge on a Mac the page
-            decodes <em>H.264 full screen</em> in software, because their
-            hardware decoder there gets such a host's colour wrong, dotting
-            coloured text; Safari, on a Mac and on an iPhone or iPad, decodes it
-            correctly in hardware. See{" "}
+            cannot shows them at 4:2:0. See{" "}
             <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
               4:4:4 and the host's policy
             </a>
