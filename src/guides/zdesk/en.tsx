@@ -1068,10 +1068,14 @@ password_ref = "workstation"`}</code>
             </li>
             <li>
               <p>
-                To check, start a session and open Event Viewer at Applications
-                and Services Logs &gt; Microsoft &gt; Windows &gt;
-                RemoteDesktopServices-RdpCoreTS &gt; Operational: event 170
-                names the hardware encoder in use.
+                To check, start a session with <em>H.264 full screen</em> and
+                open the menu's <strong>Info</strong>: the{" "}
+                <em>Host's picture</em> row reads <em>H.264 at 4:4:4</em> once
+                the host has sent its first chroma, and <em>H.264 at 4:2:0</em>{" "}
+                before that and from a host encoding in software. On the host,
+                Event Viewer at Applications and Services Logs &gt; Microsoft
+                &gt; Windows &gt; RemoteDesktopServices-RdpCoreTS &gt;
+                Operational has event 170 naming the hardware encoder in use.
               </p>
             </li>
           </ol>
@@ -1080,7 +1084,11 @@ password_ref = "workstation"`}</code>
             Tested on Windows 11 with Intel UHD Graphics 630. The page copies
             each picture out of the browser's video decoder to put the two
             together, a cost only such a host's sessions pay, and a browser that
-            cannot shows them at 4:2:0. See{" "}
+            cannot shows them at 4:2:0. In Chrome and Edge on a Mac the page
+            decodes <em>H.264 full screen</em> in software, because their
+            hardware decoder there gets such a host's colour wrong, dotting
+            coloured text; Safari, on a Mac and on an iPhone or iPad, decodes it
+            correctly in hardware. See{" "}
             <a href={repo("docs/rdp-client.md#444-and-the-hosts-policy")}>
               4:4:4 and the host's policy
             </a>
