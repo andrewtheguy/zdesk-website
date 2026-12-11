@@ -352,7 +352,7 @@ const guide: GuideText = {
                 <Mark value="yes">yes</Mark>,
                 "off, Opus or FLAC",
                 "the graphics pipeline, always passed",
-                "High quality, H.264 full screen or H.264 region (alpha)",
+                "High quality, H.264 full screen (beta) or H.264 region (alpha)",
               ],
               [
                 <>
@@ -582,6 +582,7 @@ const guide: GuideText = {
               },
               {
                 title: "H.264 full screen",
+                tag: <Tag kind="beta">beta</Tag>,
                 sub: "The whole desktop in H.264, rate-controlled to the browser's link, played as video by the browser's own decoder, with nothing composed in the page.",
                 rows: [
                   [
@@ -857,7 +858,7 @@ password_ref = "workstation"`}</code>
               all of the picture's work off the gateway. It needs WebGL 2 and a
               cross-origin isolated page, which a proxy that drops the gateway's
               two isolation headers undoes. How the host draws the pipeline,{" "}
-              <em>High quality</em>, <em>H.264 full screen</em> or{" "}
+              <em>High quality</em>, <em>H.264 full screen</em> (beta) or{" "}
               <em>H.264 region</em> (alpha), is chosen at the picker.{" "}
               <em>H.264 full screen</em> is played as video and composed by
               nothing, so it needs only a browser that decodes H.264: a browser
