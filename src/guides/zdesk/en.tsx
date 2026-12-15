@@ -104,12 +104,13 @@ const guide: GuideText = {
             Auth0, can take over the gateway's login, so you sign in once rather
             than twice. In place of <code>site_username</code> and{" "}
             <code>site_passwd_hash</code>,{" "}
-            <code>[server].auth_secret_hash</code> keeps a secret the proxy adds
-            to every request in its <code>Zdesk-Auth-Secret</code> header.{" "}
-            <code>zdesk password auth-secret -c zdesk.toml</code> makes the
-            secret and prints the header line for the proxy, then the value for
-            the config, encrypted under <code>[master]</code>. The secret is
-            printed this once and kept nowhere.
+            <code>[server].auth_secret_hash</code> keeps the SHA-256 of a secret
+            the proxy adds to every request in its{" "}
+            <code>Zdesk-Auth-Secret</code> header, encrypted under{" "}
+            <code>[master]</code>, so the secret cannot be read back from the
+            config. <code>zdesk password auth-secret -c zdesk.toml</code> makes
+            the secret and prints the header line for the proxy, then the value
+            for the config. The secret is printed this once and kept nowhere.
           </p>
           <pre>
             <code>{`Zdesk-Auth-Secret: …
@@ -118,6 +119,16 @@ const guide: GuideText = {
 auth_secret_hash = "$ZD;1;AES-256-GCM;…"
 sign_out_url = "/oauth2/sign_out"`}</code>
           </pre>
+          <p>
+            <strong>Let one account through.</strong> The secret proves only
+            that a request came through the proxy, not who signed in to it: the
+            gateway lets in everyone the proxy lets through, with your desktops
+            and their passwords. Set the proxy to admit your own account alone
+            (in oauth2-proxy, <code>--authenticated-emails-file</code> naming
+            only your address, and no <code>--email-domain</code>), and do not
+            put the gateway behind a proxy that an organization's other users
+            sign in to.
+          </p>
           <p>
             The gateway then lets in nothing without the secret but{" "}
             <code>/api/health</code>, and nothing that did not reach the proxy
@@ -137,6 +148,12 @@ sign_out_url = "/oauth2/sign_out"`}</code>
       - secretSource:
           fromFile: /run/secrets/zdesk_auth_secret`}</code>
           </pre>
+          <p>
+            The file holds the secret alone, as printed after{" "}
+            <code>Zdesk-Auth-Secret: </code>, not the header line;{" "}
+            <code>printf '%s' '…' &gt; /run/secrets/zdesk_auth_secret</code>{" "}
+            writes it without a newline.
+          </p>
           <p>
             The secret reaches the gateway unencrypted, so the proxy reaches the
             gateway over loopback, its Unix socket or a private network. If the

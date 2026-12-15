@@ -94,13 +94,11 @@ const guide: GuideText = {
             oauth2-proxy）可以接管网关的登录，这样你只需登录一次，而不是两次。用{" "}
             <code>[server].auth_secret_hash</code> 取代{" "}
             <code>site_username</code> 和 <code>site_passwd_hash</code>
-            ，它保存一个密钥，由代理在每个请求的 <code>
-              Zdesk-Auth-Secret
-            </code>{" "}
-            请求头中加上。<code>zdesk password auth-secret -c zdesk.toml</code>{" "}
-            生成该密钥，先输出供代理使用的请求头行，再输出用{" "}
-            <code>[master]</code>{" "}
-            加密、供配置使用的值。密钥只输出这一次，不会保存在任何地方。
+            ，它保存代理在每个请求的 <code>Zdesk-Auth-Secret</code>{" "}
+            请求头中加上的密钥的 SHA-256，用 <code>[master]</code>{" "}
+            加密，因此无法从配置中读回密钥本身。
+            <code>zdesk password auth-secret -c zdesk.toml</code>{" "}
+            生成该密钥，先输出供代理使用的请求头行，再输出供配置使用的值。密钥只输出这一次，不会保存在任何地方。
           </p>
           <pre>
             <code>{`Zdesk-Auth-Secret: …
@@ -109,6 +107,13 @@ const guide: GuideText = {
 auth_secret_hash = "$ZD;1;AES-256-GCM;…"
 sign_out_url = "/oauth2/sign_out"`}</code>
           </pre>
+          <p>
+            <strong>只放行一个账户。</strong>
+            密钥只能证明请求经过了代理，不能证明是谁登录了代理：代理放行的每个人，网关都会放行，连同你的桌面及其密码。请把代理设置为只接受你自己的账户（在
+            oauth2-proxy 中，用 <code>--authenticated-emails-file</code>{" "}
+            只列出你的邮箱地址，并且不设置 <code>--email-domain</code>
+            ），也不要把网关放在组织中其他用户也会登录的代理后面。
+          </p>
           <p>
             此后，除 <code>/api/health</code>{" "}
             外，网关不放行任何不带该密钥的请求，也不放行任何不是通过 HTTPS
@@ -126,6 +131,14 @@ sign_out_url = "/oauth2/sign_out"`}</code>
       - secretSource:
           fromFile: /run/secrets/zdesk_auth_secret`}</code>
           </pre>
+          <p>
+            该文件只包含密钥本身，即 <code>Zdesk-Auth-Secret: </code>{" "}
+            之后输出的部分，而不是整个请求头行；
+            <code>
+              printf '%s' '…' &gt; /run/secrets/zdesk_auth_secret
+            </code>{" "}
+            可以不带换行地写入它。
+          </p>
           <p>
             密钥以未加密的形式到达网关，因此代理应通过回环地址、网关的 Unix
             套接字或私有网络访问网关。密钥一旦泄露，请重新生成。
