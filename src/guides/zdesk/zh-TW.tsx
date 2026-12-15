@@ -134,11 +134,10 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           </pre>
           <p>
             這個檔案只包含密鑰本身，也就是 <code>Zdesk-Auth-Secret: </code>{" "}
-            之後輸出的部分，而不是整個標頭行；
-            <code>
-              printf '%s' '…' &gt; /run/secrets/zdesk_auth_secret
-            </code>{" "}
-            可以不帶換行地寫入它。
+            之後輸出的部分，而不是整個標頭行，其後也沒有換行。請像其他密鑰一樣提供它：透過容器或
+            Kubernetes 的
+            secret，或密鑰管理工具，只讓代理伺服器的帳戶可以讀取；不要在 shell
+            中輸入它，否則 shell 的歷史記錄會保留它。
           </p>
           <p>
             密鑰以未加密的形式抵達閘道，因此代理伺服器應透過回送位址、閘道的

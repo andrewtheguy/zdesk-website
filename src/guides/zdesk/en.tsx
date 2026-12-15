@@ -150,9 +150,11 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           </pre>
           <p>
             The file holds the secret alone, as printed after{" "}
-            <code>Zdesk-Auth-Secret: </code>, not the header line;{" "}
-            <code>printf '%s' '…' &gt; /run/secrets/zdesk_auth_secret</code>{" "}
-            writes it without a newline.
+            <code>Zdesk-Auth-Secret: </code>, not the header line, and no
+            newline after it. Provision it as any other secret, through a
+            container or Kubernetes secret or a secret manager, readable by the
+            proxy's account alone, rather than typing it into a shell, whose
+            history would keep it.
           </p>
           <p>
             The secret reaches the gateway unencrypted, so the proxy reaches the

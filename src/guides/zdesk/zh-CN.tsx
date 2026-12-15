@@ -133,11 +133,9 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           </pre>
           <p>
             该文件只包含密钥本身，即 <code>Zdesk-Auth-Secret: </code>{" "}
-            之后输出的部分，而不是整个请求头行；
-            <code>
-              printf '%s' '…' &gt; /run/secrets/zdesk_auth_secret
-            </code>{" "}
-            可以不带换行地写入它。
+            之后输出的部分，而不是整个请求头行，其后也没有换行。请像其他密钥一样提供它：通过容器或
+            Kubernetes 的 secret，或密钥管理工具，只让代理的账户可以读取；不要在
+            shell 中输入它，否则 shell 的历史记录会保留它。
           </p>
           <p>
             密钥以未加密的形式到达网关，因此代理应通过回环地址、网关的 Unix
