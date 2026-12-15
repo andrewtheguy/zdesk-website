@@ -98,6 +98,50 @@ const guide: GuideText = {
             with sites you trust as much as the gateway, and give it an origin
             of its own otherwise.
           </p>
+          <h3 id="proxy-login">Leaving the login to the proxy</h3>
+          <p>
+            A proxy that already signs you in, such as oauth2-proxy in front of
+            Auth0, can take over the gateway's login, so you sign in once rather
+            than twice. In place of <code>site_username</code> and{" "}
+            <code>site_passwd_hash</code>,{" "}
+            <code>[server].auth_secret_hash</code> keeps a secret the proxy adds
+            to every request in its <code>Zdesk-Auth-Secret</code> header.{" "}
+            <code>zdesk password auth-secret -c zdesk.toml</code> makes the
+            secret and prints the header line for the proxy, then the value for
+            the config, encrypted under <code>[master]</code>. The secret is
+            printed this once and kept nowhere.
+          </p>
+          <pre>
+            <code>{`Zdesk-Auth-Secret: …
+
+[server]
+auth_secret_hash = "$ZD;1;AES-256-GCM;…"
+sign_out_url = "/oauth2/sign_out"`}</code>
+          </pre>
+          <p>
+            The gateway then lets in nothing without the secret but{" "}
+            <code>/api/health</code>, and nothing that did not reach the proxy
+            over HTTPS. The proxy sets the header, replacing any a browser sent
+            rather than adding to it, and says{" "}
+            <code>X-Forwarded-Proto: https</code>. A page loaded over plain HTTP
+            is sent to HTTPS, and anything else is refused. The page shows no
+            login screen. <em>Log out</em> ends the session, then goes to{" "}
+            <code>sign_out_url</code>, the proxy's own sign-out, when one is
+            set; without it the proxy logs the page straight back in. In
+            oauth2-proxy's alpha configuration the header is:
+          </p>
+          <pre>
+            <code>{`injectRequestHeaders:
+  - name: Zdesk-Auth-Secret
+    values:
+      - secretSource:
+          fromFile: /run/secrets/zdesk_auth_secret`}</code>
+          </pre>
+          <p>
+            The secret reaches the gateway unencrypted, so the proxy reaches the
+            gateway over loopback, its Unix socket or a private network. If the
+            secret leaks, make a new one.
+          </p>
           <p>
             <strong>WebCodecs</strong> for the pictures a remote sends as video:{" "}
             <code>VideoDecoder</code> for wlshare's H.264, a High Performance
@@ -763,6 +807,11 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             hash to test a guess against without the master password, and with
             it every guess still pays bcrypt's cost, so a served config always
             needs its master password.
+          </p>
+          <p>
+            A gateway can instead leave its login to the proxy in front of it,
+            which then signs you in (see{" "}
+            <a href="#proxy-login">Leaving the login to the proxy</a>).
           </p>
           <h3>The master password</h3>
           <p>
