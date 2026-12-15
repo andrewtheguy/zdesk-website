@@ -1224,7 +1224,7 @@ password_ref = "mac"`}</code>
             ceiling: every screen is shown whole, however many there are and
             whatever they come to, at the pixels the browser's density gives it,
             so a 1x browser still has a 2x screen scaled down by the gateway
-            (above). Tried on a virtual Mac alone.
+            (above).
           </p>
           <p>Every Apple subtype carries the Mac's native pasteboard.</p>
 
