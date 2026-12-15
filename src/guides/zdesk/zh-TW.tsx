@@ -353,7 +353,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="no">否</Mark>,
                 "無",
-                "Mac 的 Adaptive 畫面直通（beta），或不直通：閘道針對 Mac Full 品質編碼的圖塊",
+                "Mac 的 Adaptive 畫面直通，或不直通：閘道針對 Mac Full 品質編碼的圖塊",
                 <Mark value="none" />,
               ],
               [
@@ -428,7 +428,7 @@ const guide: GuideText = {
           </p>
           <p>
             在 <code>ard</code> 目標上，「畫面」群組為{" "}
-            <em>Apple 的 Adaptive（beta），直通</em>
+            <em>Apple 的 Adaptive，直通</em>
             （預設）或 <em>閘道自適應，逐步無損</em>。
           </p>
           <Compare
@@ -1031,7 +1031,7 @@ password_ref = "mac"`}</code>
                   ["顯示器", "Mac 的實體顯示器，一次一個或合併顯示"],
                   ["跟隨視窗", <Mark value="no">否</Mark>],
                   ["聲音", <Mark value="no">無；Mac 繼續播放</Mark>],
-                  ["畫面", "Apple 的 Adaptive（beta）直通，或閘道的圖塊"],
+                  ["畫面", "Apple 的 Adaptive 直通，或閘道的圖塊"],
                 ],
               },
               {
@@ -1077,10 +1077,9 @@ password_ref = "mac"`}</code>
             </strong>{" "}
             是螢幕共享的標準模式：Mac
             的實體顯示器，一次一個或全部，依其自身密度顯示。一次一個螢幕的工作階段以選擇器中的
-            Apple 的 Adaptive（beta，預設）啟動，它直通 Mac 自己的 Adaptive
+            Apple 的 Adaptive（預設）啟動，它直通 Mac 自己的 Adaptive
             畫面供頁面解碼；或以閘道自適應啟動，即閘道針對 Mac 無損 Full
-            品質編碼的圖塊。兩者都只在虛擬 Mac
-            上試過。合併顯示（alpha）工作階段是閘道同時編碼所有螢幕的圖塊。它不支援調整尺寸，也沒有聲音；Mac
+            品質編碼的圖塊。合併顯示（alpha）工作階段是閘道同時編碼所有螢幕的圖塊。它不支援調整尺寸，也沒有聲音；Mac
             繼續在自己的輸出裝置上播放。
           </p>
           <p>
@@ -1094,7 +1093,7 @@ password_ref = "mac"`}</code>
             的實體顯示器從不調整尺寸。它始終只有一個；兩個虛擬顯示器只有高效能模式才提供。合併顯示同時顯示所有螢幕，以
             100%
             顯示，因此只適合兩個並排、能放進一個瀏覽器視窗的小顯示器，再大就得不停捲動。它沒有畫面上限：每個螢幕都完整顯示，無論有多少個、加起來多大，都以瀏覽器密度對應的像素顯示，因此
-            1x 瀏覽器上的 2x 螢幕仍由閘道縮小（請見上文）。只在虛擬 Mac 上試過。
+            1x 瀏覽器上的 2x 螢幕仍由閘道縮小（請見上文）。
           </p>
           <p>所有 Apple 子類型都傳輸 Mac 原生的剪貼板。</p>
 

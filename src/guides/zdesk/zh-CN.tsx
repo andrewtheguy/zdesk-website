@@ -351,7 +351,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="no">否</Mark>,
                 "无",
-                "Mac 的 Adaptive 画面直通（beta），或不直通：网关对 Mac Full 质量编码的图块",
+                "Mac 的 Adaptive 画面直通，或不直通：网关对 Mac Full 质量编码的图块",
                 <Mark value="none" />,
               ],
               [
@@ -425,7 +425,7 @@ const guide: GuideText = {
           </p>
           <p>
             在 <code>ard</code> 目标上，“画面”组为{" "}
-            <em>Apple 的 Adaptive（beta），直通</em>（默认）或{" "}
+            <em>Apple 的 Adaptive，直通</em>（默认）或{" "}
             <em>网关自适应，逐渐无损</em>。
           </p>
           <Compare
@@ -1021,7 +1021,7 @@ password_ref = "mac"`}</code>
                   ["显示器", "Mac 的物理显示器，一次一个或合并显示"],
                   ["跟随窗口", <Mark value="no">否</Mark>],
                   ["声音", <Mark value="no">无；Mac 继续播放</Mark>],
-                  ["画面", "Apple 的 Adaptive（beta）直通，或网关的图块"],
+                  ["画面", "Apple 的 Adaptive 直通，或网关的图块"],
                 ],
               },
               {
@@ -1067,10 +1067,9 @@ password_ref = "mac"`}</code>
             </strong>{" "}
             是屏幕共享的标准模式：Mac
             的物理显示器，一次一个或全部，按其自身密度显示。一次一个屏幕的会话以选择器中的
-            Apple 的 Adaptive（beta，默认）启动，它直通 Mac 自己的 Adaptive
+            Apple 的 Adaptive（默认）启动，它直通 Mac 自己的 Adaptive
             画面供页面解码；或以网关自适应启动，即网关对 Mac 无损 Full
-            质量编码的图块。两者都只在虚拟 Mac
-            上试过。合并显示（alpha）会话是网关同时编码所有屏幕的图块。它不支持调整尺寸和声音；Mac
+            质量编码的图块。合并显示（alpha）会话是网关同时编码所有屏幕的图块。它不支持调整尺寸和声音；Mac
             继续在自己的输出设备上播放。
           </p>
           <p>
@@ -1084,7 +1083,7 @@ password_ref = "mac"`}</code>
             的物理显示器从不调整尺寸。它始终只有一个；两个虚拟显示器只有高性能模式才提供。合并显示同时显示所有屏幕，按
             100%
             显示，因此只适合两个并排、能放进一个浏览器窗口的小显示器，再大就得不停地滚动。它没有画面上限：每个屏幕都完整显示，无论有多少个、加起来多大，都按浏览器密度对应的像素显示，因此
-            1x 浏览器上的 2x 屏幕仍由网关缩小（见上文）。只在虚拟 Mac 上试过。
+            1x 浏览器上的 2x 屏幕仍由网关缩小（见上文）。
           </p>
           <p>所有 Apple 子类型都传输 Mac 原生的粘贴板。</p>
 
