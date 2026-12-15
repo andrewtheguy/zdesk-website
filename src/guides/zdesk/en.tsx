@@ -385,7 +385,7 @@ const guide: GuideText = {
                 </>,
                 <Mark value="no">no</Mark>,
                 "none",
-                "the Mac's Adaptive picture, passed (beta), or none: the gateway's tiles of the Mac's Full quality",
+                "the Mac's Adaptive picture, passed, or none: the gateway's tiles of the Mac's Full quality",
                 <Mark value="none" />,
               ],
               [
@@ -473,7 +473,7 @@ const guide: GuideText = {
           </p>
           <p>
             On an <code>ard</code> target the Picture group is{" "}
-            <em>Apple's Adaptive (beta), passed through</em>, the default, or{" "}
+            <em>Apple's Adaptive, passed through</em>, the default, or{" "}
             <em>Gateway adaptive, settles to lossless</em>.
           </p>
           <Compare
@@ -1150,7 +1150,7 @@ password_ref = "mac"`}</code>
                   ],
                   [
                     "Picture",
-                    "Apple's Adaptive (beta), passed, or the gateway's tiles",
+                    "Apple's Adaptive, passed, or the gateway's tiles",
                   ],
                 ],
               },
@@ -1200,13 +1200,13 @@ password_ref = "mac"`}</code>
             </strong>{" "}
             is Screen Sharing's Standard mode: the Mac's physical displays, one
             at a time or all of them, at their own density. A session of one
-            screen at a time is started with the picker's Adaptive (beta), the
-            default, which passes the Mac's own Adaptive picture for the page to
-            decode, or Gateway adaptive, the gateway's tiles of the Mac's
-            lossless Full quality. Both have been tried on a virtual Mac alone.
-            A session of Combined Display (alpha) is the gateway's tiles of
-            every screen at once. It has no resize and no sound; the Mac keeps
-            playing on its own output.
+            screen at a time is started with the picker's Adaptive, the default,
+            which passes the Mac's own Adaptive picture for the page to decode,
+            or Gateway adaptive, the gateway's tiles of the Mac's lossless Full
+            quality. Both have been tried on a virtual Mac alone. A session of
+            Combined Display (alpha) is the gateway's tiles of every screen at
+            once. It has no resize and no sound; the Mac keeps playing on its
+            own output.
           </p>
           <p>
             <strong>
