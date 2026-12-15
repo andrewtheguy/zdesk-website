@@ -1203,10 +1203,9 @@ password_ref = "mac"`}</code>
             screen at a time is started with the picker's Adaptive, the default,
             which passes the Mac's own Adaptive picture for the page to decode,
             or Gateway adaptive, the gateway's tiles of the Mac's lossless Full
-            quality. Both have been tried on a virtual Mac alone. A session of
-            Combined Display (alpha) is the gateway's tiles of every screen at
-            once. It has no resize and no sound; the Mac keeps playing on its
-            own output.
+            quality. A session of Combined Display (alpha) is the gateway's
+            tiles of every screen at once. It has no resize and no sound; the
+            Mac keeps playing on its own output.
           </p>
           <p>
             <strong>
