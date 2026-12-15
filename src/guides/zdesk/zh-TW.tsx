@@ -89,6 +89,60 @@ const guide: GuideText = {
           <p>
             路徑不是安全邊界：同一個來源上提供的其他任何內容，都能帶著你的登入呼叫閘道。只和你像信任閘道一樣信任的網站共用來源，否則請給閘道獨立的來源。
           </p>
+          <h3 id="proxy-login">把登入交給代理伺服器</h3>
+          <p>
+            已經負責讓你登入的代理伺服器（例如位於 Auth0 前面的
+            oauth2-proxy）可以接手閘道的登入，這樣你只需登入一次，而不是兩次。以{" "}
+            <code>[server].auth_secret_hash</code> 取代{" "}
+            <code>site_username</code> 和 <code>site_passwd_hash</code>
+            ，它保存代理伺服器在每個要求的 <code>Zdesk-Auth-Secret</code>{" "}
+            標頭中加上的密鑰的 SHA-256，以 <code>[master]</code>{" "}
+            加密，因此無法從設定中讀回密鑰本身。
+            <code>zdesk password auth-secret -c zdesk.toml</code>{" "}
+            產生這個密鑰，先輸出供代理伺服器使用的標頭行，再輸出供設定使用的值。密鑰只輸出這一次，不會儲存在任何地方。
+          </p>
+          <pre>
+            <code>{`Zdesk-Auth-Secret: …
+
+[server]
+auth_secret_hash = "$ZD;1;AES-256-GCM;…"
+sign_out_url = "/oauth2/sign_out"`}</code>
+          </pre>
+          <p>
+            <strong>只放行一個帳戶。</strong>
+            密鑰只能證明要求經過了代理伺服器，不能證明是誰登入了代理伺服器：代理伺服器放行的每個人，閘道都會放行，連同你的桌面及其密碼。請把代理伺服器設定為只接受你自己的帳戶（在
+            oauth2-proxy 中，以 <code>--authenticated-emails-file</code>{" "}
+            只列出你的電子郵件地址，並且不設定 <code>--email-domain</code>
+            ），也不要把閘道放在組織中其他使用者也會登入的代理伺服器後面。
+          </p>
+          <p>
+            此後，除了 <code>/api/health</code>{" "}
+            之外，閘道不放行任何沒有這個密鑰的要求，也不放行任何不是透過 HTTPS
+            抵達代理伺服器的要求。代理伺服器負責設定這個標頭，取代瀏覽器送出的同名標頭而不是附加，並寫明{" "}
+            <code>X-Forwarded-Proto: https</code>。透過純 HTTP
+            載入的頁面會被轉到 HTTPS，其他要求一律拒絕。頁面不顯示登入畫面。
+            <em>登出</em>會結束工作階段，然後在設定了 <code>sign_out_url</code>
+            （代理伺服器自己的登出位址）時前往該位址；未設定時，代理伺服器會立刻讓頁面重新登入。在
+            oauth2-proxy 的 alpha 設定中，這個標頭寫成：
+          </p>
+          <pre>
+            <code>{`injectRequestHeaders:
+  - name: Zdesk-Auth-Secret
+    values:
+      - secretSource:
+          fromFile: /run/secrets/zdesk_auth_secret`}</code>
+          </pre>
+          <p>
+            這個檔案只包含密鑰本身，也就是 <code>Zdesk-Auth-Secret: </code>{" "}
+            之後輸出的部分，而不是整個標頭行，其後也沒有換行。請像其他密鑰一樣提供它：透過容器或
+            Kubernetes 的
+            secret，或密鑰管理工具，只讓代理伺服器的帳戶可以讀取；不要在 shell
+            中輸入它，否則 shell 的歷史記錄會保留它。
+          </p>
+          <p>
+            密鑰以未加密的形式抵達閘道，因此代理伺服器應透過回送位址、閘道的
+            Unix 通訊端或私人網路連到閘道。密鑰一旦外洩，請重新產生。
+          </p>
           <p>
             <strong>WebCodecs</strong>，用於遠端以視訊形式傳送的畫面：
             <code>VideoDecoder</code> 用於 wlshare 的 H.264、高效能模式 Mac 的
@@ -683,6 +737,10 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             <code>password hash</code>{" "}
             輸出的加密雜湊。沒有主密碼，持有設定的人拿不到雜湊來驗證猜測的密碼；即使有主密碼，每次猜測仍要付出
             bcrypt 的代價。因此獨立閘道的設定一定需要主密碼。
+          </p>
+          <p>
+            閘道也可以把登入交給它前面的代理伺服器，由代理伺服器讓你登入（見
+            <a href="#proxy-login">把登入交給代理伺服器</a>）。
           </p>
           <h3>主密碼</h3>
           <p>
