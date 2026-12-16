@@ -461,6 +461,11 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             依遠端自身的尺寸顯示，不接受 <code>size</code>。wlshare
             上的顯示器保持其本身的模式：只有無頭輸出會跟隨視窗。
           </p>
+          <p>
+            跟隨視窗的 Windows
+            桌面一開始就以瀏覽器視窗的大小開啟。已開啟的視窗（例如檔案總管）若大於該桌面，Windows
+            會把它縮小，所以瀏覽器視窗較小時，它可能會變小。
+          </p>
 
           <Part id="sound" icon="sound">
             聲音

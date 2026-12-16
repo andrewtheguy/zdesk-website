@@ -458,6 +458,11 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             按远程自身的尺寸显示，不接受 <code>size</code>。wlshare
             上的显示器保持其自身的模式：只有无头输出会跟随窗口。
           </p>
+          <p>
+            跟随窗口的 Windows
+            桌面一开始就以浏览器窗口的尺寸打开。已打开的窗口（例如文件资源管理器）如果大于该桌面，Windows
+            会将其缩小，因此浏览器窗口较小时，它可能会变小。
+          </p>
 
           <Part id="sound" icon="sound">
             声音
