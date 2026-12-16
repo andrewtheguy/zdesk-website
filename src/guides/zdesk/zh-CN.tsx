@@ -494,13 +494,12 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           <p>
             在 <code>ard</code> 目标上，“画面”组为{" "}
             <em>Apple 的 Adaptive，直通</em>（默认）或{" "}
-            <em>网关自适应，逐渐无损</em>。
+            <em>Full 质量，无损（beta）</em>。
           </p>
           <Compare
             items={[
               {
                 title: "Apple 的 Adaptive",
-                tag: <Tag kind="beta">beta</Tag>,
                 sub: "默认。Mac 自己的 8×8 图块，由本页面解码。",
                 rows: [
                   ["每次变化", "先来一遍粗略的，随后是它的细化"],
@@ -510,17 +509,26 @@ sign_out_url = "/oauth2/sign_out"`}</code>
                 ],
               },
               {
-                title: "网关自适应",
-                sub: "Mac 的无损 Full 质量，由网关解压后以它的图块发送。",
+                title: "Full 质量，无损",
+                tag: <Tag kind="beta">beta</Tag>,
+                sub: "Mac 的无损 Full 质量，由网关解压后以无损 PNG 图块发送。",
                 rows: [
-                  ["每次变化", "区域变化时用 JPEG，稳定后变为无损"],
-                  ["较慢的链路上", "适配链路"],
-                  ["无损", <Mark value="yes">稳定后</Mark>],
+                  ["每次变化", "立即精确"],
+                  ["较慢的链路上", "更新更少，每次都无损"],
+                  ["无损", <Mark value="yes">始终</Mark>],
                   ["浏览器回来时", "恢复"],
                 ],
               },
             ]}
           />
+          <p>
+            Full 质量的字节数是 Adaptive
+            画面的许多倍：不建议在低带宽链路或移动设备上使用，也不建议用于大面积屏幕频繁变化的高速运动画面，例如视频。它处于
+            beta 阶段，Adaptive 画面更稳定。普通 <code>vnc</code> 目标和{" "}
+            <code>egfx = false</code> 的 <code>rdp</code>
+            目标不直通任何内容，因此画面不是选项：选择器显示为 <em>无损图块</em>
+            ，即网关的无损 PNG 图块，同样适用上述建议。
+          </p>
           <p>
             在 <code>wlshare</code> 目标上，每种画面都是 wlshare
             自己的，并且都直通，标签对此不再注明。“画面”组先选类别，再选该类别下的画面：
@@ -547,7 +555,7 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             Adaptive（默认）时，直通 Mac
             原生的所有屏幕像素，由浏览器解码并按各屏幕的尺寸绘制：在 1x
             浏览器上缩小 2x 屏幕，在 2x 浏览器上放大 1x 屏幕，与 Apple
-            查看器的做法相同。选择网关自适应时，Mac 的 Full
+            查看器的做法相同。选择 Full 质量时，Mac 的 Full
             质量由网关解码、合成并以它的图块发送，与网关编码的任何画面一样跟随浏览器的链路；在
             1x 浏览器上，2x 屏幕由网关缩小为
             1x，因此只占用其自身像素四分之一的链路，而 2x 浏览器收到 Mac
@@ -843,8 +851,8 @@ password_ref = "workstation"`}</code>
               <em>H.264 全屏</em>。
             </li>
             <li>
-              <code>egfx = false</code>{" "}
-              让主机改用位图更新绘制，由网关以图块发送：适用于无法合成管道的浏览器。这时桌面保持固定尺寸：没有管道时，Windows
+              <code>egfx = false</code> 让主机改用位图更新绘制，由网关以无损 PNG
+              图块发送：适用于无法合成管道的浏览器，且需要带宽充裕的链路，因为这些图块不适合低带宽链路、移动设备或高速运动画面。这时桌面保持固定尺寸：没有管道时，Windows
               通过重建共享来调整尺寸，而本网关不接受这种方式。
             </li>
           </ul>
@@ -1142,8 +1150,8 @@ password_ref = "mac"`}</code>
             是屏幕共享的标准模式：Mac
             的物理显示器，一次一个或全部，按其自身密度显示。一次一个屏幕或合并显示（alpha）的会话都以选择器中的
             Apple 的 Adaptive（默认）启动，它直通 Mac 自己的 Adaptive
-            画面供页面解码；或以网关自适应启动，即网关对 Mac 无损 Full
-            质量编码的图块。它不支持调整尺寸和声音；Mac
+            画面供页面解码；或以 Full 质量，无损（beta）启动，即网关对 Mac Full
+            质量编码的无损图块。它不支持调整尺寸和声音；Mac
             继续在自己的输出设备上播放。
           </p>
           <p>
@@ -1476,7 +1484,8 @@ vnc_password_ref = "workstation-vnc"`}</code>
             认证。仅要求密码的 RSA-AES 服务器使用 <code>password_ref</code>
             ，不设置 <code>username</code>。网关请求 ZRLE，所有现行的 VNC
             服务器都支持它，除此之外只读取 Raw；较老的标准编码、Tight
-            以及其他厂商的或有损的编码都不在列表中。目标按服务器自身的尺寸、以
+            以及其他厂商的或有损的编码都不在列表中，画面以无损 PNG
+            图块发送，不适合低带宽链路、移动设备或高速运动画面。目标按服务器自身的尺寸、以
             1x 显示，不传输声音、摄像头或麦克风。标准 RFB 无法表明其像素是
             HiDPI；见{" "}
             <a href={repo("docs/standard-rfb-hidpi.md")}>
