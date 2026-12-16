@@ -511,6 +511,12 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             wlshare keeps its own mode: only a headless output follows the
             window.
           </p>
+          <p>
+            A Windows desktop that follows the window opens at its size. Windows
+            shrinks an open window, such as an Explorer one, that is too large
+            for that desktop, so it can come up smaller in a small browser
+            window.
+          </p>
 
           <Part id="sound" icon="sound">
             Sound
