@@ -738,6 +738,13 @@ layout = "swayvnc"`}</code>
             a virtual keyboard. A lock key cannot be the modifier: Caps Lock
             latches the client's own lock before anything is sent.
           </p>
+          <p>
+            The layout need not be the client's. zDesk sends what the browser's
+            own layout typed; wlshare presses Shift or AltGr around a
+            character's key as its keymap needs, and types a character the
+            keymap has no key for on a spare key it binds to it, so a Czech
+            browser types ě on a US session.
+          </p>
         </>
       ),
     },
