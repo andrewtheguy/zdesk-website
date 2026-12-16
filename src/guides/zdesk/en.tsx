@@ -554,13 +554,12 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           <p>
             On an <code>ard</code> target the Picture group is{" "}
             <em>Apple's Adaptive, passed through</em>, the default, or{" "}
-            <em>Gateway adaptive, settles to lossless</em>.
+            <em>Full quality, lossless (beta)</em>.
           </p>
           <Compare
             items={[
               {
                 title: "Apple's Adaptive",
-                tag: <Tag kind="beta">beta</Tag>,
                 sub: "The default. The Mac's own 8×8 tiles, which this page decodes.",
                 rows: [
                   ["Each change", "A coarse pass, then its refinement"],
@@ -573,20 +572,28 @@ sign_out_url = "/oauth2/sign_out"`}</code>
                 ],
               },
               {
-                title: "Gateway adaptive",
-                sub: "The Mac's lossless Full quality, which the gateway inflates and sends as its tiles.",
+                title: "Full quality, lossless",
+                tag: <Tag kind="beta">beta</Tag>,
+                sub: "The Mac's lossless Full quality, which the gateway inflates and sends as lossless PNG tiles.",
                 rows: [
-                  [
-                    "Each change",
-                    "JPEG while a region changes, lossless once it has settled",
-                  ],
-                  ["On a slower link", "Fitted to the link"],
-                  ["Lossless", <Mark value="yes">once settled</Mark>],
+                  ["Each change", "Exact at once"],
+                  ["On a slower link", "Fewer updates, each lossless"],
+                  ["Lossless", <Mark value="yes">always</Mark>],
                   ["Browser comes back", "Resumed"],
                 ],
               },
             ]}
           />
+          <p>
+            Full quality costs many times the Adaptive picture's bytes: it is
+            not recommended on a low-bandwidth link or a mobile device, nor for
+            high motion, such as video, where large areas of the screen change
+            often. It is beta, the Adaptive picture being the steadier one. A
+            plain <code>vnc</code> target and an <code>rdp</code> one with{" "}
+            <code>egfx = false</code> pass nothing, so their picture is no
+            choice: the picker says it is <em>Lossless tiles</em>, the gateway's
+            lossless PNG tiles, which the same applies to.
+          </p>
           <p>
             On a <code>wlshare</code> target every picture is wlshare's own and
             passed through, which the labels leave unsaid. The Picture group is
@@ -617,13 +624,12 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             default, the Mac's own pixels of every screen are passed, and the
             browser decodes them and draws each screen at its size, a 2x screen
             down on a 1x browser and a 1x screen up on a 2x one, as Apple's
-            viewer does. With Gateway adaptive, the Mac's Full quality is
-            decoded, composed and sent as the gateway's tiles, following the
-            browser's link as any picture coded here does; on a 1x browser a 2x
-            screen is scaled down to 1x by the gateway, so it costs the link a
-            quarter of its own pixels, and a 2x browser is sent the Mac's own
-            pixels and draws a 1x screen up itself. Screen Sharing Standard's
-            alone. See{" "}
+            viewer does. With Full quality, the Mac's Full quality is decoded,
+            composed and sent as the gateway's tiles, following the browser's
+            link as any picture coded here does; on a 1x browser a 2x screen is
+            scaled down to 1x by the gateway, so it costs the link a quarter of
+            its own pixels, and a 2x browser is sent the Mac's own pixels and
+            draws a 1x screen up itself. Screen Sharing Standard's alone. See{" "}
             <a
               href={repo(
                 "docs/architecture.md#a-passed-stream-and-the-browsers-link",
@@ -954,10 +960,12 @@ password_ref = "workstation"`}</code>
             </li>
             <li>
               <code>egfx = false</code> makes the host draw with bitmap updates
-              instead, which the gateway sends as tiles: the target for a
-              browser that cannot compose the pipeline. The desktop then keeps
-              its size: without the pipeline Windows resizes by rebuilding the
-              share, which this gateway does not take.
+              instead, which the gateway sends as lossless PNG tiles: the target
+              for a browser that cannot compose the pipeline, on a link with
+              room, since the tiles are not for a low-bandwidth link, a mobile
+              device or high motion. The desktop then keeps its size: without
+              the pipeline Windows resizes by rebuilding the share, which this
+              gateway does not take.
             </li>
           </ul>
 
@@ -1288,9 +1296,9 @@ password_ref = "mac"`}</code>
             at a time or all of them, at their own density. A session of one
             screen at a time or of Combined Display (alpha) is started with the
             picker's Adaptive, the default, which passes the Mac's own Adaptive
-            picture for the page to decode, or Gateway adaptive, the gateway's
-            tiles of the Mac's lossless Full quality. It has no resize and no
-            sound; the Mac keeps playing on its own output.
+            picture for the page to decode, or Full quality, lossless (beta),
+            the gateway's lossless tiles of the Mac's Full quality. It has no
+            resize and no sound; the Mac keeps playing on its own output.
           </p>
           <p>
             <strong>
@@ -1677,9 +1685,11 @@ vnc_password_ref = "workstation-vnc"`}</code>
             server, use <code>password_ref</code> without <code>username</code>.
             The gateway asks for ZRLE, which every current VNC server has, and
             reads nothing else but Raw; the older standard encodings, Tight and
-            the other vendor or lossy ones are not listed. The target is shown
-            at its server's own size, at 1x, and carries no sound, camera or
-            microphone. Standard RFB cannot say that its pixels are HiDPI; see{" "}
+            the other vendor or lossy ones are not listed, and sends its picture
+            as lossless PNG tiles, which are not for a low-bandwidth link, a
+            mobile device or high motion. The target is shown at its server's
+            own size, at 1x, and carries no sound, camera or microphone.
+            Standard RFB cannot say that its pixels are HiDPI; see{" "}
             <a href={repo("docs/standard-rfb-hidpi.md")}>
               HiDPI over standard RFB
             </a>

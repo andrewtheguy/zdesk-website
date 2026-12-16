@@ -498,13 +498,12 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           <p>
             在 <code>ard</code> 目標上，「畫面」群組為{" "}
             <em>Apple 的 Adaptive，直通</em>
-            （預設）或 <em>閘道自適應，逐步無損</em>。
+            （預設）或 <em>Full 品質，無損（beta）</em>。
           </p>
           <Compare
             items={[
               {
                 title: "Apple 的 Adaptive",
-                tag: <Tag kind="beta">beta</Tag>,
                 sub: "預設。Mac 自己的 8×8 圖塊，由本頁面解碼。",
                 rows: [
                   ["每次變化", "先來一遍粗略的，接著是它的細化"],
@@ -514,17 +513,26 @@ sign_out_url = "/oauth2/sign_out"`}</code>
                 ],
               },
               {
-                title: "閘道自適應",
-                sub: "Mac 的無損 Full 品質，由閘道解壓縮後以其圖塊傳送。",
+                title: "Full 品質，無損",
+                tag: <Tag kind="beta">beta</Tag>,
+                sub: "Mac 的無損 Full 品質，由閘道解壓縮後以無損 PNG 圖塊傳送。",
                 rows: [
-                  ["每次變化", "區域變化時用 JPEG，穩定後變為無損"],
-                  ["在較慢的連線上", "配合連線調整"],
-                  ["無損", <Mark value="yes">穩定後</Mark>],
+                  ["每次變化", "立即精確"],
+                  ["在較慢的連線上", "更新較少，每次都無損"],
+                  ["無損", <Mark value="yes">一律</Mark>],
                   ["瀏覽器回來時", "恢復"],
                 ],
               },
             ]}
           />
+          <p>
+            Full 品質的位元組數是 Adaptive
+            畫面的許多倍：不建議在低頻寬連線或行動裝置上使用，也不建議用於大面積畫面頻繁變化的高動態內容，例如影片。它處於
+            beta 階段，Adaptive 畫面較穩定。一般的 <code>vnc</code> 目標和{" "}
+            <code>egfx = false</code> 的 <code>rdp</code>
+            目標不直通任何內容，因此畫面不是選項：選擇器顯示為 <em>無損圖塊</em>
+            ，即閘道的無損 PNG 圖塊，同樣適用上述建議。
+          </p>
           <p>
             在 <code>wlshare</code> 目標上，每種畫面都是 wlshare
             自己的，而且一律直通，因此標籤不再註明。「畫面」群組先選類別，再選該類別下的畫面：
@@ -551,7 +559,7 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             Adaptive（預設）時，會直通 Mac
             原生的所有螢幕像素，由瀏覽器解碼並依各螢幕的尺寸繪製：在 1x
             瀏覽器上縮小 2x 螢幕，在 2x 瀏覽器上放大 1x 螢幕，與 Apple
-            檢視器的做法相同。選擇閘道自適應時，Mac 的 Full
+            檢視器的做法相同。選擇 Full 品質時，Mac 的 Full
             品質由閘道解碼、合成並以其圖塊傳送，與閘道編碼的任何畫面一樣跟隨瀏覽器的連線；在
             1x 瀏覽器上，2x 螢幕由閘道縮小為
             1x，因此只占用其自身像素四分之一的連線頻寬，而 2x 瀏覽器收到 Mac
@@ -850,8 +858,9 @@ password_ref = "workstation"`}</code>
               <em>H.264 全螢幕</em>。
             </li>
             <li>
-              <code>egfx = false</code>{" "}
-              讓主機改用點陣圖更新繪製，由閘道以圖塊傳送：適用於無法合成管線的瀏覽器。這時桌面維持固定尺寸：沒有管線時，Windows
+              <code>egfx = false</code> 讓主機改用點陣圖更新繪製，由閘道以無損
+              PNG
+              圖塊傳送：適用於無法合成管線的瀏覽器，且需要頻寬充裕的連線，因為這些圖塊不適合低頻寬連線、行動裝置或高動態內容。這時桌面維持固定尺寸：沒有管線時，Windows
               透過重建共享來調整尺寸，而本閘道不接受這種方式。
             </li>
           </ul>
@@ -1152,8 +1161,8 @@ password_ref = "mac"`}</code>
             是螢幕共享的標準模式：Mac
             的實體顯示器，一次一個或全部，依其自身密度顯示。一次一個螢幕或合併顯示（alpha）的工作階段都以選擇器中的
             Apple 的 Adaptive（預設）啟動，它直通 Mac 自己的 Adaptive
-            畫面供頁面解碼；或以閘道自適應啟動，即閘道針對 Mac 無損 Full
-            品質編碼的圖塊。它不支援調整尺寸，也沒有聲音；Mac
+            畫面供頁面解碼；或以 Full 品質，無損（beta）啟動，即閘道針對 Mac
+            Full 品質編碼的無損圖塊。它不支援調整尺寸，也沒有聲音；Mac
             繼續在自己的輸出裝置上播放。
           </p>
           <p>
@@ -1490,7 +1499,8 @@ vnc_password_ref = "workstation-vnc"`}</code>
             認證。只要求密碼的 RSA-AES 伺服器使用 <code>password_ref</code>
             ，不設定 <code>username</code>。閘道會要求 ZRLE，所有現行的 VNC
             伺服器都支援它，此外只讀取 Raw；較舊的標準編碼、Tight
-            以及其他廠商的或有損的編碼都不在清單中。目標依伺服器自身的尺寸、以
+            以及其他廠商的或有損的編碼都不在清單中，畫面以無損 PNG
+            圖塊傳送，不適合低頻寬連線、行動裝置或高動態內容。目標依伺服器自身的尺寸、以
             1x 顯示，不傳輸聲音、攝影機或麥克風。標準 RFB 無法表明其像素是
             HiDPI；請見{" "}
             <a href={repo("docs/standard-rfb-hidpi.md")}>
