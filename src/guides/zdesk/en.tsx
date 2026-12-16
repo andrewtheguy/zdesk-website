@@ -261,10 +261,13 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             layout: a session zDesk starts takes the layout set on the account,
             and one already signed in keeps its own, so a keyboard laid out
             unlike the remote's types the remote's characters. A Mac and a plain
-            VNC server are sent the character a US keyboard has on each key. On
-            a Mac, Command chords for a Windows or Linux remote are matched by
-            the letter the layout types, so ⌘Z is undo on a German or French Mac
-            too.
+            VNC server are sent the character a US keyboard has on each key.
+            With the <strong>Mac key override</strong> on, a Mac's Command
+            chords become Control chords by the letter the layout types, and
+            then go out as the key's character on a <code>wlshare</code> target
+            but as its place on the others: a German Mac's ⌘Z is Ctrl+Z on
+            wlshare, but on a US Windows session it is Ctrl+Y, and a French
+            Mac's ⌘Z is Ctrl+W there.
           </p>
           <p>
             The desktop is shown at 100%, never scaled to fit: a larger desktop

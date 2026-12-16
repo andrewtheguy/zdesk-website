@@ -233,10 +233,13 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             ASCII 字元（例如德文 Mac 的 @），其他情況下則當作 Alt。Windows
             主機以其 Windows 工作階段的配置解讀每個按鍵：zDesk
             建立的工作階段採用帳戶設定的配置，已登入的工作階段則保留自己的配置，因此鍵盤配置與遠端不同時，輸入的是遠端配置中的字元。Mac
-            與一般 VNC 伺服器收到的是美式鍵盤上每個按鍵對應的字元。在 Mac
-            上，傳往 Windows 或 Linux 遠端的 Command
-            快速鍵會依配置輸入的字母比對，因此在德文或法文 Mac 上 ⌘Z
-            同樣是復原。
+            與一般 VNC 伺服器收到的是美式鍵盤上每個按鍵對應的字元。開啟{" "}
+            <strong>Mac 按鍵轉換</strong>時，Mac 的 Command
+            快速鍵會依配置輸入的字母轉換為 Control 快速鍵，接著在{" "}
+            <code>wlshare</code>{" "}
+            目標上以該按鍵的字元傳送，在其他目標上則以該按鍵的位置傳送：德文 Mac
+            的 ⌘Z 在 wlshare 上是 Ctrl+Z，在美式配置的 Windows 工作階段中卻是
+            Ctrl+Y，法文 Mac 的 ⌘Z 在那裡則是 Ctrl+W。
           </p>
           <p>
             桌面以 100%

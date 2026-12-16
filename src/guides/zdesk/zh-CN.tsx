@@ -232,9 +232,13 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             Mac 的 @），其余情况下作为 Alt。Windows 主机按其 Windows
             会话的布局解释每个键：zDesk
             新建的会话采用账户设置的布局，已经登录的会话保留自己的布局，因此键盘布局与远程不同时，输入的是远程布局中的字符。Mac
-            和普通 VNC 服务器收到的是美式键盘上每个键对应的字符。在 Mac 上，发往
-            Windows 或 Linux 远程的 Command
-            组合键按布局输入的字母匹配，因此在德语或法语 Mac 上 ⌘Z 同样是撤销。
+            和普通 VNC 服务器收到的是美式键盘上每个键对应的字符。开启{" "}
+            <strong>Mac 按键转换</strong>时，Mac 的 Command
+            组合键按布局输入的字母转换为 Control 组合键，随后在{" "}
+            <code>wlshare</code>{" "}
+            目标上以该键的字符发送，在其他目标上则以该键的位置发送：德语 Mac 的
+            ⌘Z 在 wlshare 上是 Ctrl+Z，在美式布局的 Windows 会话中却是
+            Ctrl+Y，法语 Mac 的 ⌘Z 在那里则是 Ctrl+W。
           </p>
           <p>
             桌面按 100%
