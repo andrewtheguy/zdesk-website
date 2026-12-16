@@ -253,6 +253,23 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             leaves those keys with the host.
           </p>
           <p>
+            Each kind of target types in its own way. A <code>wlshare</code>{" "}
+            target types the browser's own keyboard layout, whatever wlshare's
+            is: AltGr and dead keys type as they do locally, and a Mac's Option
+            types its ASCII characters, such as a German Mac's @, and is Alt
+            otherwise. A Windows host types each key in its Windows session's
+            layout: a session zDesk starts takes the layout set on the account,
+            and one already signed in keeps its own, so a keyboard laid out
+            unlike the remote's types the remote's characters. A Mac and a plain
+            VNC server are sent the character a US keyboard has on each key.
+            With the <strong>Mac key override</strong> on, a Mac's Command
+            chords become Control chords by the letter the layout types, and
+            then go out as the key's character on a <code>wlshare</code> target
+            but as its place on the others: a German Mac's ⌘Z is Ctrl+Z on
+            wlshare, but on a US Windows session it is Ctrl+Y, and a French
+            Mac's ⌘Z is Ctrl+W there.
+          </p>
+          <p>
             The desktop is shown at 100%, never scaled to fit: a larger desktop
             scrolls, and in a session started with resize the window drives the
             remote's size instead. A phone or tablet fits to width and
