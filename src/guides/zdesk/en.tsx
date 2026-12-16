@@ -588,10 +588,6 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             ]}
           />
           <p>
-            Apple's Adaptive is greyed under Combined Display (below), which is
-            the gateway's tiles too.
-          </p>
-          <p>
             On a <code>wlshare</code> target every picture is wlshare's own and
             passed through, which the labels leave unsaid. The Picture group is
             chosen kind first, and then a picture under the kind:{" "}
@@ -616,13 +612,18 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             screen and offers the others in the display menu, in the picture
             chosen above; <em>Combined</em> (alpha) shows every screen at once,
             as Apple's viewer's Combined Display, and offers no single screen.
-            Combined Display asks the Mac for its Full quality, which the
-            gateway decodes, composes and sends as its tiles, following the
-            browser's link as any picture coded here does. On a 1x browser a 2x
+            Both take either picture chosen above, as Apple's viewer shows
+            Combined Display in either quality. With Apple's Adaptive, the
+            default, the Mac's own pixels of every screen are passed, and the
+            browser decodes them and draws each screen at its size, a 2x screen
+            down on a 1x browser and a 1x screen up on a 2x one, as Apple's
+            viewer does. With Gateway adaptive, the Mac's Full quality is
+            decoded, composed and sent as the gateway's tiles, following the
+            browser's link as any picture coded here does; on a 1x browser a 2x
             screen is scaled down to 1x by the gateway, so it costs the link a
-            quarter of its own pixels; a 2x browser is sent the Mac's own pixels
-            and draws a 1x screen up itself. Screen Sharing Standard's alone.
-            See{" "}
+            quarter of its own pixels, and a 2x browser is sent the Mac's own
+            pixels and draws a 1x screen up itself. Screen Sharing Standard's
+            alone. See{" "}
             <a
               href={repo(
                 "docs/architecture.md#a-passed-stream-and-the-browsers-link",
@@ -1285,12 +1286,11 @@ password_ref = "mac"`}</code>
             </strong>{" "}
             is Screen Sharing's Standard mode: the Mac's physical displays, one
             at a time or all of them, at their own density. A session of one
-            screen at a time is started with the picker's Adaptive, the default,
-            which passes the Mac's own Adaptive picture for the page to decode,
-            or Gateway adaptive, the gateway's tiles of the Mac's lossless Full
-            quality. A session of Combined Display (alpha) is the gateway's
-            tiles of every screen at once. It has no resize and no sound; the
-            Mac keeps playing on its own output.
+            screen at a time or of Combined Display (alpha) is started with the
+            picker's Adaptive, the default, which passes the Mac's own Adaptive
+            picture for the page to decode, or Gateway adaptive, the gateway's
+            tiles of the Mac's lossless Full quality. It has no resize and no
+            sound; the Mac keeps playing on its own output.
           </p>
           <p>
             <strong>
@@ -1308,8 +1308,8 @@ password_ref = "mac"`}</code>
             anything larger has to be scrolled constantly. It has no picture
             ceiling: every screen is shown whole, however many there are and
             whatever they come to, at the pixels the browser's density gives it,
-            so a 1x browser still has a 2x screen scaled down by the gateway
-            (above).
+            so a 1x browser still has a 2x screen scaled down, by the page or by
+            the gateway (above).
           </p>
           <p>Every Apple subtype carries the Mac's native pasteboard.</p>
 
