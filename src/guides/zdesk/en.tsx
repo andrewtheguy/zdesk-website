@@ -882,6 +882,14 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             the TUI starts and generated then if there is none, so you never
             type it. Nothing but the TUI reads the keychain.
           </p>
+          <p>
+            <code>zdesk check-config</code> does not read the master password,
+            so it passes a config whose master password file is missing or holds
+            the wrong one. The gateway finds out when it starts: it exits with
+            the reason before it listens. A script or playbook that deploys a
+            config should end by waiting for the gateway's port to open, and
+            fail if it does not.
+          </p>
           <Table
             head={["Started as", "Master password from"]}
             rows={[
