@@ -837,7 +837,8 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             editor, a Helm values file, a templated ConfigMap. A local
             instance's config is the TUI's to write: a target's password ref row
             on its configure screens takes a new password, or one another target
-            already names, and writes both tables itself.
+            already names, and writes both tables itself. Its passwords screen
+            adds one before any target names it, with <kbd>a</kbd>.
           </p>
           <p>
             A value may also be left empty, <code>workstation = ""</code>, as a
