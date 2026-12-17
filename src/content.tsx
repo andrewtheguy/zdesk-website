@@ -6,8 +6,8 @@ export type Page = "home" | "demo" | "guides" | `${Guide}-guide` | "wlshare";
 // The pages the top bar links to; a guide is reached through the guides.
 export type NavPage = "home" | "demo" | "guides" | "wlshare";
 
-// A locale's pages live under its prefix: `/`, `/demo`, `/guides/`, `/guides/zdesk`,
-// `/guides/wlshare` and `/wlshare` for English, `/zh-CN/`, `/zh-CN/demo` and so on for the others.
+// A locale's pages live under its prefix: `/`, `/demo`, `/guides`, `/guides/zdesk`,
+// `/guides/wlshare` and `/wlshare` for English, `/zh-CN`, `/zh-CN/demo` and so on for the others.
 // `short` names the language on a phone's top bar.
 export const locales: {
   id: Locale;
@@ -20,12 +20,12 @@ export const locales: {
   { id: "zh-TW", prefix: "/zh-TW", label: "繁體中文" },
 ];
 
-// The guides' index ends in a slash, as a locale's home does: `guides/` holds `index.html` beside
-// each guide's `.html`.
+// Each page's path after the locale's prefix. A locale's home is the prefix itself, `/zh-CN`, and
+// English's is `/`.
 const PATHS: Record<Page, string> = {
-  home: "/",
+  home: "",
   demo: "/demo",
-  guides: "/guides/",
+  guides: "/guides",
   "zdesk-guide": "/guides/zdesk",
   "wlshare-guide": "/guides/wlshare",
   wlshare: "/wlshare",
@@ -33,7 +33,7 @@ const PATHS: Record<Page, string> = {
 
 export function pagePath(locale: Locale, page: Page) {
   const { prefix } = locales.find((l) => l.id === locale)!;
-  return `${prefix}${PATHS[page]}`;
+  return `${prefix}${PATHS[page]}` || "/";
 }
 
 export function localeForPath(pathname: string): Locale {

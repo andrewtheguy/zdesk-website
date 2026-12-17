@@ -1,11 +1,13 @@
 # zdesk-website
 
 The site at [zdesk.dev](https://zdesk.dev) for [zDesk](https://github.com/andrewtheguy/zdesk),
-in English, Simplified Chinese (`/zh-CN/`) and Traditional Chinese (`/zh-TW/`), each
+in English, Simplified Chinese (`/zh-CN`) and Traditional Chinese (`/zh-TW`), each
 with a home page, a demo page (`/demo`), a page for [wlshare](https://github.com/andrewtheguy/wlshare)
-(`/wlshare`), and the guides (`/guides/`): using zDesk (`/guides/zdesk`) and setting up
+(`/wlshare`), and the guides (`/guides`): using zDesk (`/guides/zdesk`) and setting up
 wlshare (`/guides/wlshare`). It is a React Router app, built with Vite and prerendered
-to static pages, served by GitHub Pages.
+to static pages, served by GitHub Pages. No URL but the home page `/` ends in a slash:
+`/zh-CN` is built as `zh-CN.html` beside the `zh-CN/` folder of its other pages, and GitHub Pages
+serves a `.html` file before it redirects to a folder of the same name.
 
 - `src/content.tsx`: the text of the home, demo and guides pages for each locale, and their videos.
 - `src/guides/`: each guide's text, one file per locale under `zdesk/` and `wlshare/`, the diagrams and cards they draw with, and in `mockups.tsx` the screens they draw as text rather than show as captures: zDesk's target picker and TigerVNC's dialogs.

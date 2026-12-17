@@ -13,8 +13,8 @@ const WLSHARE_REPO = "https://github.com/andrewtheguy/wlshare";
 
 const LOCALES = [
   { prefix: "", heading: "English" },
-  { prefix: "/zh-CN/", heading: "简体中文 (Simplified Chinese)" },
-  { prefix: "/zh-TW/", heading: "繁體中文 (Traditional Chinese)" },
+  { prefix: "/zh-CN", heading: "简体中文 (Simplified Chinese)" },
+  { prefix: "/zh-TW", heading: "繁體中文 (Traditional Chinese)" },
 ];
 
 function decode(text) {
@@ -29,7 +29,7 @@ function decode(text) {
     .replace(/&amp;/g, "&");
 }
 
-// The prerendered page's title and description; `/a/` is `a/index.html`, `/a/b` is `a/b.html`.
+// The prerendered page's title and description; `/` is `index.html`, `/a/b` is `a/b.html`.
 async function page(path) {
   const file = path.endsWith("/") ? `${path}index.html` : `${path}.html`;
   const html = await readFile(`${CLIENT_DIR}${file.slice(1)}`, "utf8");
@@ -48,8 +48,12 @@ async function page(path) {
 }
 
 const pages = await Promise.all(routes.map(({ path }) => page(path)));
+// A locale's pages are its home (`/zh-CN`) and the pages under it (`/zh-CN/demo`); English has the rest.
 const localeOf = (url) =>
-  LOCALES.findLast((l) => url.startsWith(`${SITE_URL}${l.prefix}`));
+  LOCALES.findLast(
+    ({ prefix }) =>
+      url === `${SITE_URL}${prefix}` || url.startsWith(`${SITE_URL}${prefix}/`),
+  );
 const home = pages[0];
 
 const sections = LOCALES.map((locale) => {
