@@ -390,8 +390,10 @@ function AppButton({
   return <span className={classes.filter(Boolean).join(" ")}>{children}</span>;
 }
 
-// The session's menu open over the desktop: the ☰ button turned to ✕, its drawer, and the cover that
-// keeps the desktop view only while the drawer is up. Clipboard is the button the guide points at.
+// The session's menu open over the desktop: the ☰ button turned to ✕ in the lower-right corner it
+// starts in, its drawer right-aligned to it and opened above it, as a button that low has it, and
+// the cover that keeps the desktop view only while the drawer is up. Clipboard is the button the
+// guide points at.
 function SessionMenu({ words }: { words: SessionWords }) {
   const section = (label: string, button: ReactNode) => (
     <div className="zm-section">
@@ -401,9 +403,6 @@ function SessionMenu({ words }: { words: SessionWords }) {
   );
   return (
     <div className="mockup session-mock zm-menu">
-      <span className="zm-fab" aria-hidden="true">
-        ✕
-      </span>
       <div className="zm-toolbar">
         {section(words.fullscreen, <AppButton>{words.immersive}</AppButton>)}
         {section(
@@ -418,6 +417,9 @@ function SessionMenu({ words }: { words: SessionWords }) {
           <AppButton className="zm-btn zm-danger">{words.logout}</AppButton>
         </div>
       </div>
+      <span className="zm-fab" aria-hidden="true">
+        ✕
+      </span>
       <span className="zm-cover">{words.viewOnlyMenu}</span>
     </div>
   );

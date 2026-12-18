@@ -1797,7 +1797,8 @@ vnc_password_ref = "workstation-vnc"`}</code>
 
           <h3 id="the-clipboard-panel">The Clipboard panel</h3>
           <p>
-            Open the menu with ☰, in a corner of the session's page, and press{" "}
+            Open the menu with ☰, at the bottom right of the session's page
+            unless you have dragged it elsewhere, and press{" "}
             <strong>Clipboard</strong>. It reads <em>Fetching…</em> while it
             asks the remote what its clipboard holds, then opens the panel, at
             the bottom right of the window, or along the bottom on a phone. The
