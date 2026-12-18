@@ -1781,10 +1781,13 @@ vnc_password_ref = "workstation-vnc"`}</code>
               put.
             </li>
             <li>
-              <strong>For the text it last sent or received.</strong> Automatic
-              copying skips text the same as the last it sent to the remote or
-              received from it, so the same text copied again, after the other
-              side has copied something else, may not go across. Copy or send it
+              <strong>For the same text copied here again.</strong> zDesk can't
+              tell a fresh copy of the text it last found on this computer's
+              clipboard from that text simply still being there, so it doesn't
+              send it again: stale text would overwrite what the remote holds
+              now. That matters once the remote's clipboard has changed since,
+              as after the browser refused to put the remote's latest copy on
+              this computer's clipboard, or after a Send from the panel. Send it
               from the panel instead.
             </li>
             <li>
