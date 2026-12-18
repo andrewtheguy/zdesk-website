@@ -1781,6 +1781,13 @@ vnc_password_ref = "workstation-vnc"`}</code>
               put.
             </li>
             <li>
+              <strong>For the text it last sent or received.</strong> Automatic
+              copying skips text the same as the last it sent to the remote or
+              received from it, so the same text copied again, after the other
+              side has copied something else, may not go across. Copy or send it
+              from the panel instead.
+            </li>
+            <li>
               <strong>
                 For anything but text, or more than 512 KiB of it.
               </strong>{" "}
@@ -1842,10 +1849,10 @@ vnc_password_ref = "workstation-vnc"`}</code>
           <ol className="steps">
             <li>
               <p>
-                Copy on the remote as usual, and open the panel. It shows what
-                the remote's clipboard holds without showing the text: its
-                CRC32, its length in bytes and when it was copied, which tell
-                you it is the copy you meant.
+                Copy on the remote as usual, and open the panel. It shows the
+                last copy zDesk saw on the remote without showing the text: its
+                CRC32, its length in bytes and when zDesk saw it, or UNKNOWN
+                where it can't tell, which tell you it is the copy you meant.
               </p>
             </li>
             <li>
@@ -1889,7 +1896,10 @@ vnc_password_ref = "workstation-vnc"`}</code>
             and no kind of target confirms it took it. The count under the box
             is against the 524,288 bytes (512 KiB) one transfer carries. On a
             plain VNC server that announces no clipboard the panel says so, and
-            a send there reads <em>Sent, but this server may ignore it</em>.
+            a send there reads <em>Sent, but this server may ignore it</em>. A
+            plain VNC server that doesn't offer the Extended Clipboard extension
+            carries Latin-1 alone, by itself and from the panel alike: zDesk
+            sends any other character, Chinese among them, as <code>?</code>.
             Should the browser refuse <strong>Copy</strong>, with{" "}
             <em>This browser refused the copy</em>, click the card and copy the
             text from the box with the copy key instead.
