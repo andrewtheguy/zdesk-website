@@ -1769,6 +1769,179 @@ ol.steps > li > p:first-child {
   color: #57606a;
 }
 
+/* zDesk's session: its menu and Clipboard panel over the dimmed desktop, in the app's own colours.
+   The ring marks the button the guide points at, and is the guide's, not the app's. */
+.session-mock {
+  display: grid;
+  gap: 0.9rem;
+  background: #04070b;
+  color: #e6edf3;
+  font-size: 0.85rem;
+}
+.zm-menu {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  align-items: end;
+}
+.zm-fab {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #30363d;
+  border-radius: 50%;
+  background: rgba(48, 54, 61, 0.95);
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(1, 4, 9, 0.5);
+}
+.zm-toolbar {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(22, 27, 34, 0.97);
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(1, 4, 9, 0.6);
+}
+.zm-menu .zm-cover {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+}
+@media (max-width: 36rem) {
+  .zm-menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zm-toolbar {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .zm-fab {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .zm-menu .zm-cover {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+.zm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zm-label {
+  color: #8b949e;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.zm-btn {
+  flex: 1 1 calc(50% - 4px);
+  padding: 0.45rem 0.8rem;
+  text-align: center;
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+}
+.zm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.zm-danger {
+  flex-basis: 100%;
+  color: #f85149;
+  border-color: rgba(248, 81, 73, 0.4);
+}
+.zm-off {
+  opacity: 0.5;
+}
+.zm-pointed {
+  outline: 2px solid #f0b72f;
+  outline-offset: 3px;
+}
+.zm-cover {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  text-align: center;
+  background: rgba(22, 27, 34, 0.9);
+  border: 1px solid #30363d;
+  border-radius: 8px;
+}
+.zm-clipboard .zm-cover {
+  justify-self: center;
+}
+.zm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem 0.8rem;
+  background: rgba(22, 27, 34, 0.98);
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(1, 4, 9, 0.6);
+}
+.zm-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.zm-close {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+}
+.zm-card,
+.zm-text {
+  min-height: 6.5rem;
+  padding: 0.5rem 0.65rem;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+}
+.zm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.zm-meta,
+.zm-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+.zm-meta {
+  font-size: 0.75rem;
+}
+.zm-text {
+  border-color: #58a6ff;
+}
+.zm-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+.zm-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #8b949e;
+  font-size: 0.75rem;
+}
+.zm-notice {
+  margin-left: auto;
+  color: #7ee787;
+}
+
 .still-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

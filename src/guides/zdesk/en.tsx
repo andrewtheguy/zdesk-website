@@ -16,7 +16,7 @@ import {
   Tag,
   TwoDisplays,
 } from "../visuals";
-import { Mockup } from "../mockups";
+import { Mockup, MockupPair } from "../mockups";
 
 const guide: GuideText = {
   intro: (
@@ -1710,6 +1710,205 @@ vnc_password_ref = "workstation-vnc"`}</code>
               HiDPI over standard RFB
             </a>
             .
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "the-clipboard",
+      title: "The clipboard",
+      body: (
+        <>
+          <p>
+            Every session carries the clipboard's text both ways, on every kind
+            of target, and does it by itself wherever the browser lets the page
+            at its clipboard:
+          </p>
+          <ul>
+            <li>
+              <strong>This computer to the remote.</strong> Copy here, then
+              click back into the session's page: as it gains focus the page
+              reads this browser's clipboard and puts it on the remote's, for
+              the remote's own paste key.
+            </li>
+            <li>
+              <strong>The remote to this computer.</strong> Copy on the remote:
+              the text arrives as it is copied and goes on this browser's
+              clipboard, for the next paste here.
+            </li>
+          </ul>
+          <p>
+            On two displays the second display's tab does it as well, whichever
+            of the two is in front.
+          </p>
+          <p>
+            If automatic copying fails in either direction, use the menu's{" "}
+            <strong>Clipboard</strong> panel to copy text by hand.{" "}
+            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API#security_considerations">
+              Browser clipboard rules
+            </a>{" "}
+            can affect each direction differently.
+          </p>
+          <ul>
+            <li>
+              <strong>Safari and Firefox.</strong> These browsers require a
+              recent interaction with the page to write to the clipboard and may
+              ask you to choose <em>Paste</em> before the page can read it.
+              Switching back to the session or receiving text from the remote
+              may not be enough to trigger a copy. In Safari, a copy you make on
+              the remote with the keyboard in the session usually still comes
+              through, since its text arrives just after your keypress.
+            </li>
+            <li>
+              <strong>Chrome, Edge and other Chromium browsers.</strong> The
+              browser may ask for permission to read the clipboard. If you block
+              access, zDesk can't automatically send local text to the remote.
+              Copying from the remote may still work. You can change the
+              permission in the site's settings.
+            </li>
+          </ul>
+          <p>Other limits on automatic copying apply in all browsers:</p>
+          <ul>
+            <li>
+              <strong>While the page has no focus.</strong> A browser lets only
+              the page in front at its clipboard, so a copy on the remote made
+              while you are in another window or tab is not put on this
+              computer's clipboard, then or later.
+            </li>
+            <li>
+              <strong>While the menu or the Clipboard panel is open.</strong>{" "}
+              Nothing goes either way then, so what you copy off the panel stays
+              put.
+            </li>
+            <li>
+              <strong>For the same text copied again.</strong> zDesk can't tell
+              a fresh copy of the text it last found on this computer's
+              clipboard from that text simply still being there, so it doesn't
+              send it again: stale text would overwrite what the remote holds
+              now. That matters once the remote's clipboard has changed since,
+              as after the browser refused to put the remote's latest copy on
+              this computer's clipboard, or after a Send from the panel. Send it
+              from the panel instead. The same goes the other way: a copy on the
+              remote that didn't reach this computer's clipboard doesn't reach
+              it when made again either, since zDesk takes it for the same copy.
+              Press <strong>Copy</strong> in the panel instead.
+            </li>
+            <li>
+              <strong>
+                For anything but text, or more than 512 KiB of it.
+              </strong>{" "}
+              The clipboard carries text alone, and a larger copy is refused,
+              not cut short; the panel says how large it was.
+            </li>
+            <li>
+              <strong>
+                On a plain VNC server that announces no clipboard.
+              </strong>{" "}
+              The panel says so: such a server may take nothing.
+            </li>
+          </ul>
+
+          <h3 id="the-clipboard-panel">The Clipboard panel</h3>
+          <p>
+            Open the menu with ☰, at the bottom right of the session's page
+            unless you have dragged it elsewhere, and press{" "}
+            <strong>Clipboard</strong>. It reads <em>Fetching…</em> while it
+            asks the remote what its clipboard holds, then opens the panel, at
+            the bottom right of the window, or along the bottom on a phone. The
+            desktop behind it is view only until the panel closes, by its ✕ or a
+            click on the desktop.
+          </p>
+          <Mockup
+            name="session-menu"
+            locale="en"
+            caption={
+              <>
+                The menu open, its ☰ turned to ✕ and the desktop dimmed and
+                view only: <strong>Clipboard</strong> opens the panel.
+              </>
+            }
+          />
+          <MockupPair
+            locale="en"
+            items={[
+              {
+                name: "clipboard-fetched",
+                caption: (
+                  <>
+                    From the remote: the card says what is on its clipboard, and{" "}
+                    <strong>Copy</strong> puts it on this browser's.
+                  </>
+                ),
+              },
+              {
+                name: "clipboard-send",
+                caption: (
+                  <>
+                    To the remote: text pasted into the box, then{" "}
+                    <strong>Send</strong>.
+                  </>
+                ),
+              },
+            ]}
+          />
+          <p>From the remote to this computer:</p>
+          <ol className="steps">
+            <li>
+              <p>
+                Copy on the remote as usual, and open the panel. It shows the
+                last copy zDesk saw on the remote without showing the text: its
+                CRC32, its length in bytes and when zDesk saw it, or UNKNOWN
+                where it can't tell, which tell you it is the copy you meant.
+              </p>
+            </li>
+            <li>
+              <p>
+                Press <strong>Copy</strong>. The text goes on this browser's
+                clipboard, and the panel says <em>Clipboard copied</em>. To read
+                it first, or take only part of it, click the card: the text
+                opens in the box, to select and copy with this computer's copy
+                key.
+              </p>
+            </li>
+            <li>
+              <p>Close the panel, and paste where you want it.</p>
+            </li>
+          </ol>
+          <p>From this computer to the remote:</p>
+          <ol className="steps">
+            <li>
+              <p>
+                Copy on this computer, and open the panel. Click the card to
+                turn it into a box for text; a click in the box selects all of
+                it, so what you paste replaces it.
+              </p>
+            </li>
+            <li>
+              <p>
+                Paste into the box with this computer's paste key (Ctrl+V, or ⌘V
+                on a Mac; on a phone or tablet, touch and hold, then Paste), or
+                type into it, and press <strong>Send</strong>. The panel says{" "}
+                <em>Clipboard sent to remote</em>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Close the panel, and paste on the remote with its own paste key.
+              </p>
+            </li>
+          </ol>
+          <p>
+            <strong>Send</strong> replaces what is on the remote's clipboard,
+            and no kind of target confirms it took it. The count under the box
+            is against the 524,288 bytes (512 KiB) one transfer carries. On a
+            plain VNC server that announces no clipboard the panel says so, and
+            a send there reads <em>Sent, but this server may ignore it</em>. A
+            plain VNC server that doesn't offer the Extended Clipboard extension
+            carries Latin-1 alone, by itself and from the panel alike: zDesk
+            sends any other character, Chinese among them, as <code>?</code>.
+            Should the browser refuse <strong>Copy</strong>, with{" "}
+            <em>This browser refused the copy</em>, click the card and copy the
+            text from the box with the copy key instead.
           </p>
         </>
       ),
