@@ -1444,8 +1444,9 @@ password_ref = "wayland"`}</code>
             <strong>打开 显示器 2 ↗</strong> 会在同一浏览器的新标签页中打开{" "}
             <code>/display/2</code> 显示第二个，有自己的指针和键盘，与有
             <a href="#two-displays">两个虚拟显示器</a>的 <code>rdp</code>{" "}
-            目标一样。<code>virtual_displays = 2</code> 请求 wlshare
-            提供两个，就像请求 Windows 主机或 Mac 那样：在 sway 上，wlshare
+            目标一样，在两个标签页之间拖过边缘的窗口也同样会出现在另一个显示器上。
+            <code>virtual_displays = 2</code> 请求 wlshare 提供两个，就像请求
+            Windows 主机或 Mac 那样：在 sway 上，wlshare
             会让合成器创建第二个无头输出，以两个启动的会话在请求一个（默认）时保持一个；在其他合成器上，输出就是合成器已有的那些。
           </p>
           <h3>登录与版本</h3>
