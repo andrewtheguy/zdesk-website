@@ -1458,7 +1458,7 @@ password_ref = "wayland"`}</code>
             <strong>開啟 顯示器 2 ↗</strong> 會在同一個瀏覽器的新分頁中開啟{" "}
             <code>/display/2</code> 顯示第二個，有自己的指標和鍵盤，與有
             <a href="#two-displays">兩個虛擬顯示器</a>的 <code>rdp</code>{" "}
-            目標一樣。
+            目標一樣，拖過兩個分頁之間邊緣的視窗也同樣會出現在另一個顯示器上。
             <code>virtual_displays = 2</code> 要求 wlshare 提供兩個，就像要求
             Windows 主機或 Mac 那樣：在 sway 上，wlshare
             會讓合成器建立第二個無頭輸出，以兩個啟動的工作階段在要求一個（預設）時維持一個；在其他合成器上，輸出就是合成器既有的那些。

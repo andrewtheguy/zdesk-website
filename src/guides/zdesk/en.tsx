@@ -1643,12 +1643,13 @@ password_ref = "wayland"`}</code>
             button opens the second at <code>/display/2</code> in a new tab of
             the same browser, with its own pointer and keyboard, as on an{" "}
             <code>rdp</code> target with{" "}
-            <a href="#two-displays">two virtual displays</a>.{" "}
-            <code>virtual_displays = 2</code> asks wlshare for two, as it asks a
-            Windows host or a Mac: on sway wlshare has the compositor make a
-            second headless output, and a session started with two and asked for
-            one, the default, keeps one; on another compositor the outputs are
-            what the compositor has.
+            <a href="#two-displays">two virtual displays</a>, and a window
+            dragged over the edge between the two tabs arrives on the other
+            display, as it does there. <code>virtual_displays = 2</code> asks
+            wlshare for two, as it asks a Windows host or a Mac: on sway wlshare
+            has the compositor make a second headless output, and a session
+            started with two and asked for one, the default, keeps one; on
+            another compositor the outputs are what the compositor has.
           </p>
           <h3>Logging in and versions</h3>
           <p>
