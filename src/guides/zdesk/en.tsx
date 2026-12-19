@@ -2012,21 +2012,22 @@ enabled = true`}</code>
             card. Its two tiles give the rate right now to the browser and from
             it, in bits per second, with the range's average and its busiest
             second under each. The average leaves out the time nothing moved in:
-            every idle second, or, past an hour, where the graph is drawn from
-            minutes, every idle point. Over a range read back from the records,
-            the busiest second is the higher of the graph's busiest point and
-            the busiest second any one target's socket recorded. Under the tiles
-            each direction has its graph of the range, on a scale of its own,
-            since the two often differ by orders of magnitude; the dashed line
-            is the average. The selects narrow the tiles and the graphs to one
-            target or one socket and choose the range: one from the list, a
-            length of your own back from now (<strong>Custom…</strong>), or a
-            start and an end (<strong>Between…</strong>). A range up to five
-            minutes back is drawn as it comes in, second by second. A longer
-            one, and every start and end, is read back from the records: up to
-            an hour long it keeps its seconds, several averaged into a point
-            where there are more than 600, and past an hour it is drawn from the
-            minutes recorded. <strong>Pause</strong> holds the graphs still
+            every idle second, or, where the graph is drawn from minutes, every
+            idle point. Over a range read back from the records, the busiest
+            second is the higher of the graph's busiest point and the busiest
+            second any one target's socket recorded. Under the tiles each
+            direction has its graph of the range, on a scale of its own, since
+            the two often differ by orders of magnitude; the dashed line is the
+            average. The selects narrow the tiles and the graphs to one target
+            or one socket and choose the range: one from the list, a length of
+            your own back from now (<strong>Custom…</strong>), or a start and an
+            end (<strong>Between…</strong>). A range up to five minutes back is
+            drawn as it comes in, second by second. A longer one, and every
+            start and end, is read back from the records: up to an hour long it
+            keeps its seconds, several averaged into a point where there are
+            more than 600, and past an hour it is drawn from the minutes
+            recorded, as <strong>Everything kept</strong> always is, however
+            little has been kept. <strong>Pause</strong> holds the graphs still
             until <strong>Resume</strong>.
           </p>
           <Mockup
