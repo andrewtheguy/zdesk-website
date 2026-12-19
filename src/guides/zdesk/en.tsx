@@ -1990,9 +1990,9 @@ vnc_password_ref = "workstation-vnc"`}</code>
           <p>
             A gateway whose config has a <code>[meter]</code> table with{" "}
             <code>enabled = true</code> records what moves between each browser
-            and itself: every WebSocket frame written to the browser and read
-            from it, headers included, by the target the browser had chosen and
-            by socket, the session's, its sound's, its camera's and its
+            and itself: every WebSocket data frame written to the browser and
+            read from it, headers included, by the target the browser had chosen
+            and by socket, the session's, its sound's, its camera's and its
             microphone's. The hop from the gateway to the target is not counted.
             It reads its counters once a second and writes a minute at a time to
             an SQLite database in its state directory,{" "}
@@ -2011,14 +2011,20 @@ enabled = true`}</code>
             view, and so does <strong>Throughput</strong> on a session's Info
             card. Its two tiles give the rate right now to the browser and from
             it, in bits per second, with the range's average and its busiest
-            second under each. Under them each direction has its graph of the
+            second under each. The average is over the seconds something moved
+            in, so idle time does not lower it; over a range read back from the
+            records, the busiest second is one target's socket's, never several
+            added together. Under the tiles each direction has its graph of the
             range, on a scale of its own, since the two often differ by orders
             of magnitude; the dashed line is the average. The selects narrow the
             tiles and the graphs to one target or one socket and choose the
-            range: one up to five minutes long is drawn second by second as it
-            comes in, and a longer one, up to everything kept, from the recorded
-            minutes. <strong>Custom…</strong> takes a length of your own back
-            from now, and <strong>Between…</strong> a start and an end.{" "}
+            range: one from the list, a length of your own back from now (
+            <strong>Custom…</strong>), or a start and an end (
+            <strong>Between…</strong>). A range up to five minutes back is drawn
+            as it comes in, second by second. A longer one, and every start and
+            end, is read back from the records: up to an hour long it keeps its
+            seconds, several averaged into a point where there are more than
+            600, and past an hour it is drawn from the minutes recorded.{" "}
             <strong>Pause</strong> holds the graphs still until{" "}
             <strong>Resume</strong>.
           </p>
