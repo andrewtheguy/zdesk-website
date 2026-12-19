@@ -1983,6 +1983,61 @@ vnc_password_ref = "workstation-vnc"`}</code>
       ),
     },
     {
+      id: "throughput",
+      title: "Throughput",
+      body: (
+        <>
+          <p>
+            A gateway whose config has a <code>[meter]</code> table with{" "}
+            <code>enabled = true</code> records what moves between each browser
+            and itself: every WebSocket frame written to the browser and read
+            from it, headers included, by the target the browser had chosen and
+            by socket, the session's, its sound's, its camera's and its
+            microphone's. The hop from the gateway to the target is not counted.
+            It reads its counters once a second and writes a minute at a time to
+            an SQLite database in its state directory,{" "}
+            <code>meter.sqlite3</code> unless <code>database</code> names
+            another, keeping each target's socket's newest{" "}
+            <code>max_records</code> minutes: a week, by default, for a socket
+            busy all week. Without the table nothing is recorded and the page
+            offers no Throughput view.
+          </p>
+          <pre>
+            <code>{`[meter]
+enabled = true`}</code>
+          </pre>
+          <p>
+            <strong>Throughput</strong> under the picker's targets opens the
+            view, and so does <strong>Throughput</strong> on a session's Info
+            card. Its two tiles give the rate right now to the browser and from
+            it, in bits per second, with the range's average and its busiest
+            second under each. Under them each direction has its graph of the
+            range, on a scale of its own, since the two often differ by orders
+            of magnitude; the dashed line is the average. The selects narrow the
+            tiles and the graphs to one target or one socket and choose the
+            range: one up to five minutes long is drawn second by second as it
+            comes in, and a longer one, up to everything kept, from the recorded
+            minutes. <strong>Custom…</strong> takes a length of your own back
+            from now, and <strong>Between…</strong> a start and an end.{" "}
+            <strong>Pause</strong> holds the graphs still until{" "}
+            <strong>Resume</strong>.
+          </p>
+          <Mockup
+            name="throughput"
+            locale="en"
+            caption={
+              <>
+                Throughput on a session's Info card, over its last minute
+                scrolled through four times: the picture to the browser in
+                bursts of tens of megabits, and what the browser sends back in
+                hundreds of kilobits.
+              </>
+            }
+          />
+        </>
+      ),
+    },
+    {
       id: "local-instances",
       title: "Local instances",
       body: (
