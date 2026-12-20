@@ -44,6 +44,27 @@ function useDismiss() {
   return ref;
 }
 
+// A code block or table wider than its column scrolls sideways, and a keyboard can scroll it only
+// once it can take focus: each takes a tab stop while it overflows, and none while it fits.
+const SCROLLERS = "pre, .table-scroll";
+
+function useScrollableFocus() {
+  useEffect(() => {
+    const fit = (el: Element) => {
+      if (el.scrollWidth > el.clientWidth) el.setAttribute("tabindex", "0");
+      else el.removeAttribute("tabindex");
+    };
+    const all = () => document.querySelectorAll(SCROLLERS).forEach(fit);
+    const observer = new ResizeObserver((entries) =>
+      entries.forEach((entry) => fit(entry.target)),
+    );
+    document.querySelectorAll(SCROLLERS).forEach((el) => observer.observe(el));
+    // A web font that arrives late can widen a block without resizing it.
+    void document.fonts.ready.then(all);
+    return () => observer.disconnect();
+  }, []);
+}
+
 function PageLinks({
   locale,
   page,
@@ -99,13 +120,14 @@ function LanguageMenu({
 }: {
   locale: Locale;
   page: Page;
-  label: (current: string) => string;
+  label: string;
 }) {
   const ref = useDismiss();
   const current = locales.find((l) => l.id === locale)!;
   return (
     <details className="language" ref={ref}>
-      <summary aria-label={label(current.label)}>
+      <summary>
+        <span className="visually-hidden">{label}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -152,6 +174,7 @@ export default function Shell({
   children: ReactNode;
 }) {
   const c = content[locale];
+  useScrollableFocus();
   return (
     <>
       <header className="topbar">
@@ -168,7 +191,7 @@ export default function Shell({
           <LanguageMenu locale={locale} page={page} label={c.language} />
         </div>
       </header>
-      {children}
+      <main>{children}</main>
       <footer>
         {footnotes}
         <p>{c.footer}</p>

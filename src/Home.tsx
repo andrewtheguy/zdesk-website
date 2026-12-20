@@ -142,7 +142,7 @@ export default function Home({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <main className="wide">
+      <div className="page-body wide">
         <div className="features">
           {c.features.map((f) => (
             <section className="feature" key={f.icon}>
@@ -173,7 +173,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <p>{c.quickStart}</p>
         <InstallTabs notes={c.installNotes} serve={c.serve} tui={c.tui} />
         <p>{c.docs}</p>
-      </main>
+      </div>
     </Shell>
   );
 }

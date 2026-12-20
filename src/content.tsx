@@ -233,8 +233,9 @@ export interface Content {
   nav: Record<NavPage, string>;
   // The label of the page menu a phone's top bar collapses the page links into.
   menu: string;
-  // The language menu's accessible name, given the current language's name.
-  language: (current: string) => string;
+  // Read before the current language's name, as the language menu's name says it: hidden from
+  // sight, so the name holds the very words shown, the short form where that is what shows.
+  language: string;
   // The home page's title, after the site name.
   homeTitle: string;
   tagline: string;
@@ -319,7 +320,7 @@ export const content: Record<Locale, Content> = {
       "Remote desktop in a browser, for Windows' own Remote Desktop, macOS's built-in Screen Sharing, and Linux through wlshare, our own VNC server for wlroots compositors.",
     nav: { home: "Home", demo: "Demo", guides: "Guides", wlshare: "wlshare" },
     menu: "Navigate",
-    language: (current) => `Language: ${current}`,
+    language: "Language: ",
     homeTitle: "Remote desktop in a browser",
     tagline:
       "Remote desktop in a browser, for Windows' and macOS's own remote desktop servers, and for Linux through wlshare.",
@@ -698,7 +699,7 @@ export const content: Record<Locale, Content> = {
       "在浏览器中使用远程桌面，连接 Windows 自带的远程桌面、macOS 内置的屏幕共享，以及 Linux 上的 wlshare，这是我们自己为 wlroots 合成器编写的 VNC 服务器。",
     nav: { home: "首页", demo: "演示", guides: "指南", wlshare: "wlshare" },
     menu: "导航",
-    language: (current) => `语言：${current}`,
+    language: "语言：",
     homeTitle: "浏览器中的远程桌面",
     tagline:
       "在浏览器中使用远程桌面，连接 Windows 和 macOS 自带的远程桌面服务器，以及 Linux 上的 wlshare。",
@@ -1053,7 +1054,7 @@ export const content: Record<Locale, Content> = {
       "在瀏覽器中使用遠端桌面，連線 Windows 內建的遠端桌面、macOS 內建的螢幕共享，以及 Linux 上的 wlshare，這是我們自己為 wlroots 合成器撰寫的 VNC 伺服器。",
     nav: { home: "首頁", demo: "示範", guides: "指南", wlshare: "wlshare" },
     menu: "導覽",
-    language: (current) => `語言：${current}`,
+    language: "語言：",
     homeTitle: "瀏覽器中的遠端桌面",
     tagline:
       "在瀏覽器中使用遠端桌面，連線 Windows 和 macOS 內建的遠端桌面伺服器，以及 Linux 上的 wlshare。",

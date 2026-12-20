@@ -77,7 +77,7 @@ export default function Wlshare({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <main className="wide">
+      <div className="page-body wide">
         <div className="features">
           {t.features.map((f) => (
             <section className="feature" key={f.icon}>
@@ -102,7 +102,7 @@ export default function Wlshare({ locale }: { locale: Locale }) {
             {s.body}
           </section>
         ))}
-      </main>
+      </div>
     </Shell>
   );
 }

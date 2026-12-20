@@ -20,7 +20,7 @@ export default function Guides({ locale }: { locale: Locale }) {
           <p className="tagline">{c.guidesIntro}</p>
         </div>
       </section>
-      <main className="wide">
+      <div className="page-body wide">
         <div className="guide-cards">
           {GUIDES.map((guide) => {
             const href = pagePath(locale, `${guide}-guide`);
@@ -58,7 +58,7 @@ export default function Guides({ locale }: { locale: Locale }) {
             );
           })}
         </div>
-      </main>
+      </div>
     </Shell>
   );
 }
