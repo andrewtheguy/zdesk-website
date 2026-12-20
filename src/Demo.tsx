@@ -115,7 +115,7 @@ export default function Demo({ locale }: { locale: Locale }) {
           <p className="tagline">{c.demoIntro}</p>
         </div>
       </section>
-      <main className="wide">
+      <div className="page-body wide">
         <ul className="demo-index">
           {demos.map((demo) => (
             <li key={demo.id}>
@@ -168,7 +168,7 @@ export default function Demo({ locale }: { locale: Locale }) {
             </li>
           </ul>
         </section>
-      </main>
+      </div>
     </Shell>
   );
 }

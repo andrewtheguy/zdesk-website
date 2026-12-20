@@ -66,14 +66,14 @@ export default function Guide({
           <summary>{c.guideContents}</summary>
           <nav aria-label={c.guideContents}>{contents}</nav>
         </details>
-        <main className="guide-body">
+        <div className="guide-body">
           {g.sections.map((s) => (
             <section key={s.id} id={s.id}>
               <h2 className="section">{s.title}</h2>
               {s.body}
             </section>
           ))}
-        </main>
+        </div>
       </div>
     </Shell>
   );
