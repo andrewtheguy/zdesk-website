@@ -1249,6 +1249,7 @@ h3.part .icon {
   border-radius: 10px;
   background: var(--panel);
 }
+.compare h3,
 .compare h4 {
   margin: 0 0 0.3rem;
   font-size: 1.05rem;
@@ -1773,7 +1774,7 @@ ol.steps > li > p:first-child {
   font-size: 0.95rem;
 }
 .tp-tile-sub {
-  color: #6e7681;
+  color: #848d97;
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1844,7 +1845,7 @@ ol.steps > li > p:first-child {
 .tp-scale span {
   position: absolute;
   left: 6px;
-  color: #6e7681;
+  color: #848d97;
   font:
     11px ui-monospace,
     SFMono-Regular,
@@ -1856,7 +1857,7 @@ ol.steps > li > p:first-child {
 .tp-axis {
   display: flex;
   justify-content: space-between;
-  color: #6e7681;
+  color: #848d97;
   font-size: 0.75rem;
 }
 @media (max-width: 36rem) {

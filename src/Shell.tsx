@@ -19,7 +19,9 @@ const navOf = (page: Page): NavPage =>
 function useDismiss() {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const onPointer = (e: PointerEvent) => {
+    // A press or keyboard focus anywhere outside the menu closes it; moving
+    // between its own links keeps it open.
+    const onOutside = (e: Event) => {
       const menu = ref.current;
       if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
     };
@@ -30,10 +32,12 @@ function useDismiss() {
         menu.querySelector("summary")?.focus();
       }
     };
-    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
