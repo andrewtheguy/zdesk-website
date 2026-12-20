@@ -220,6 +220,7 @@ journalctl --user -u wlshare -f`}</code>
         <>
           <p>一個設定，三種答案。三者都不提供傳統 VNC 認證。</p>
           <Compare
+            level={3}
             items={[
               {
                 title: "不要求登入",
@@ -616,7 +617,7 @@ output_wait_secs = 5`}</code>
             在勾選它們啟動的工作階段中就會要求。
           </p>
           <Table
-            head={["", "在桌面上", "存在期間"]}
+            head={["裝置", "在桌面上", "存在期間"]}
             rows={[
               [
                 "聲音",
@@ -791,7 +792,10 @@ layout = "swayvnc"`}</code>
             Wi-Fi、跨據點的連線或網際網路。代理程式以相同的編碼器、依同一個{" "}
             <code>video_encoder</code> 編碼 wlshare
             原本要編碼的每一幅畫面：H.264 在它有硬體編碼器時以硬體編碼，沒有時以
-            libx264；4:4:4 的視訊每個平面一路 H.264 串流。
+            libx264；4:4:4 的視訊每個平面一路 H.264 串流。搭載 Apple 晶片的 Mac
+            上的代理程式可以改為把這個 4:4:4 視訊編碼為一路 HEVC
+            串流，傳給能接受它的瀏覽器，三個平面是備援方案（見{" "}
+            <a href="#encoding-agent-mac">Mac 與其上的 Linux 虛擬機器</a>）。
           </p>
           <Flow
             stages={[

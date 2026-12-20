@@ -176,7 +176,8 @@ function PickerChoice({
           className="pm-option"
           role={role}
           aria-checked={choice.checked ?? false}
-          aria-readonly="true"
+          // A radio takes no aria-readonly: its radiogroup carries it.
+          aria-readonly={role === "checkbox" ? "true" : undefined}
         >
           <span className={`pm-mark pm-${role}`} aria-hidden="true" />
           {choice.label}

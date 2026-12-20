@@ -1243,6 +1243,7 @@ password_ref = "mac"`}</code>
             .
           </p>
           <Compare
+            level={3}
             items={[
               {
                 title: "Standard",
@@ -1512,12 +1513,12 @@ password_ref = "wayland"`}</code>
           />
           <h3>The picture</h3>
           <p>
-            The picker's Picture group has five, in two kinds: <em>Adaptive</em>
+            The picker's Picture group has four, in two kinds: <em>Adaptive</em>
             , fitted to the link and never lossless, and{" "}
             <em>Lossless (requires high bandwidth)</em>, not recommended on a
             phone or tablet: Wi-Fi or better is recommended for the picture that
             settles to lossless, and a wired connection for the fully lossless
-            one. All five are passed through, so no label says so, and no key
+            one. All four are passed through, so no label says so, and no key
             tunes any of them: wlshare codes each one way.
           </p>
           <Compare
@@ -1625,13 +1626,15 @@ password_ref = "wayland"`}</code>
           </p>
           <p>
             <em>Settles to lossless</em> sends each region that moves lossless
-            again once it stops. <em>Fully lossless</em> sends every tile that
-            changes losslessly, and a slower link gets fewer of them, never
-            coarser ones: what is still in RDP's planar codec, and what moves
-            predicted from its neighbours, as JPEG-LS predicts, before it is
-            compressed. The page decodes them itself, as it composes an RDP
-            host's pipeline, so they need no video decoder, and they are greyed
-            where the page cannot compose one.
+            again once it stops. Its moving regions are wlshare's H.264, so it
+            needs the browser's decoder as <em>Video</em> does, and is greyed
+            where the decoder refuses it. <em>Fully lossless</em> sends every
+            tile that changes losslessly, and a slower link gets fewer of them,
+            never coarser ones: what is still in RDP's planar codec, and what
+            moves predicted from its neighbours, as JPEG-LS predicts, before it
+            is compressed. The page decodes those tiles itself, as it composes
+            an RDP host's pipeline, so <em>Fully lossless</em> needs no video
+            decoder, and is greyed where the page cannot compose one.
           </p>
           <h3>
             Two outputs <Tag kind="beta">beta</Tag>

@@ -164,10 +164,13 @@ export function Table({
   );
 }
 
-// Alternatives side by side, each a card of the same rows.
+// Alternatives side by side, each a card of the same rows, titled a level below
+// the heading they sit under: h3 directly under an h2, h4 under an h3.
 export function Compare({
   items,
+  level = 4,
 }: {
+  level?: 3 | 4;
   items: {
     title: ReactNode;
     sub?: ReactNode;
@@ -175,13 +178,14 @@ export function Compare({
     rows: [ReactNode, ReactNode][];
   }[];
 }) {
+  const Heading = level === 3 ? "h3" : "h4";
   return (
     <div className="compare">
       {items.map((item, i) => (
         <section key={i}>
-          <h4>
+          <Heading>
             {item.title} {item.tag}
-          </h4>
+          </Heading>
           {item.sub && <p className="compare-sub">{item.sub}</p>}
           <dl>
             {item.rows.map(([k, v], j) => (

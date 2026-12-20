@@ -237,6 +237,7 @@ journalctl --user -u wlshare -f`}</code>
             none of them.
           </p>
           <Compare
+            level={3}
             items={[
               {
                 title: "Nobody asked",
@@ -658,7 +659,7 @@ output_wait_secs = 5`}</code>
             zDesk does in a session started with them.
           </p>
           <Table
-            head={["", "On the desktop", "While"]}
+            head={["Device", "On the desktop", "While"]}
             rows={[
               [
                 "Sound",
@@ -856,7 +857,11 @@ layout = "swayvnc"`}</code>
             the internet. The agent codes every picture wlshare would have, with
             the same encoders, chosen by the same <code>video_encoder</code>:
             H.264 by its hardware where it has some and by libx264 where it has
-            none, and the video at 4:4:4 as an H.264 stream for each plane.
+            none, and the video at 4:4:4 as an H.264 stream for each plane. An
+            agent on a Mac with Apple silicon can code that 4:4:4 video as one
+            HEVC stream instead, for a browser that takes it, the three planes
+            being the fallback (see{" "}
+            <a href="#encoding-agent-mac">A Mac and its Linux guest</a>).
           </p>
           <Flow
             stages={[
