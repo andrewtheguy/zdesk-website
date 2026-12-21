@@ -13,14 +13,13 @@ const zdeskGuide = pagePath("zh-CN", "zdesk-guide");
 const guide: GuideText = {
   intro: (
     <>
-      如何在 sway 或 labwc 等 wlroots 合成器上设置和使用{" "}
-      <a href={pagePath("zh-CN", "wlshare")}>wlshare</a>，即 zDesk 连接 Linux
-      桌面所经由的 VNC 服务器：它需要什么、谁可以连接、通过 zDesk 或其他 VNC
-      客户端连接、无人登录时也在开机后就绪的桌面，以及它承载的内容。所有设置项都在带注释的{" "}
+      在 sway 或 labwc 等 Wayland 会话中运行{" "}
+      <a href={pagePath("zh-CN", "wlshare")}>wlshare</a>。设置访问权限后，用
+      zDesk 或其他 VNC 客户端测试连接。完整配置项见{" "}
       <a href={wl("wlshare.example.toml")}>
         <code>wlshare.example.toml</code>
       </a>
-      中，工作原理见<a href={wl("docs/architecture.md")}>架构</a>。
+      ，设计细节见<a href={wl("docs/architecture.md")}>架构文档</a>。
     </>
   ),
   sections: [

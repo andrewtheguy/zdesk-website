@@ -13,16 +13,14 @@ const zdeskGuide = pagePath("en", "zdesk-guide");
 const guide: GuideText = {
   intro: (
     <>
-      Setting up and using <a href={pagePath("en", "wlshare")}>wlshare</a>, the
-      VNC server zDesk reaches a Linux desktop through, on a wlroots compositor
-      such as sway or labwc: what it needs, who may connect, connecting through
-      zDesk or another VNC client, a desktop that is up at boot with nobody
-      logged in, and what it carries. Every setting is in the annotated{" "}
+      Run <a href={pagePath("en", "wlshare")}>wlshare</a> inside a Wayland
+      session such as sway or labwc. Choose who can connect, then test the
+      desktop with zDesk or another VNC client. See{" "}
       <a href={wl("wlshare.example.toml")}>
         <code>wlshare.example.toml</code>
-      </a>
-      , and how it works in{" "}
-      <a href={wl("docs/architecture.md")}>Architecture</a>.
+      </a>{" "}
+      for all settings and <a href={wl("docs/architecture.md")}>Architecture</a>{" "}
+      for design details.
     </>
   ),
   sections: [
