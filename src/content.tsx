@@ -431,7 +431,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "The zDesk gateway",
-        body: "The gateway connects to the desktop on your behalf. It encrypts saved desktop passwords with your master password and never sends them to the browser. A picture the desktop makes itself passes through untouched; any other is sent as image tiles.",
+        body: "The gateway connects to the desktop on your behalf. It encrypts saved desktop passwords with your master password and never sends them to the browser. By default it passes the picture from Windows, a Mac or wlshare to the browser untouched. It sends image tiles of its own only for other VNC servers and a few opt-in settings.",
       },
       {
         title: "Your desktops",
@@ -782,7 +782,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "zDesk 网关",
-        body: "网关代你连接桌面。它用主密码加密保存的桌面密码，不会将这些密码发送给浏览器。远程桌面自身生成的画面原样传递，其他画面则以图像图块发送。",
+        body: "网关代你连接桌面。它用主密码加密保存的桌面密码，不会将这些密码发送给浏览器。默认情况下，网关把 Windows、Mac 和 wlshare 的画面原样传给浏览器。只有其他 VNC 服务器和少数需手动启用的设置，才由网关自行编码为图像图块发送。",
       },
       {
         title: "你的桌面",
@@ -1115,7 +1115,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "zDesk 閘道",
-        body: "閘道會代你連線到桌面，並用主密碼加密儲存的桌面密碼。這些密碼不會傳到瀏覽器。遠端桌面自行產生的畫面原封不動地傳遞，其他畫面則以影像圖塊傳送。",
+        body: "閘道會代你連線到桌面，並用主密碼加密儲存的桌面密碼。這些密碼不會傳到瀏覽器。預設情況下，閘道會把 Windows、Mac 和 wlshare 的畫面原封不動地傳給瀏覽器。只有其他 VNC 伺服器和少數需手動啟用的設定，才由閘道自行編碼成影像圖塊傳送。",
       },
       {
         title: "你的桌面",
