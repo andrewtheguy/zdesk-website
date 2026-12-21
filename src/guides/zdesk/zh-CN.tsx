@@ -27,7 +27,9 @@ const guide: GuideText = {
         <code>zdesk.example.toml</code>
       </a>
       。<a href={repo("docs/architecture.md")}>架构文档（英文）</a>
-      介绍了网关的工作原理。
+      介绍了网关的工作原理。本页链接的其他文档除安装文档外也都只有英文版。本页引用的页面和
+      TUI 上的文字，是语言设为简体中文时显示的文字（设置方法见
+      <a href="#language">语言</a>）。
     </>
   ),
   sections: [

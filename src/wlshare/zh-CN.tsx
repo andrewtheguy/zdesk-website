@@ -9,7 +9,7 @@ const text: WlshareText = {
   title: "wlshare",
   description:
     "用 wlshare 共享 Linux Wayland 桌面。这款 VNC 服务器支持 sway、labwc 等 wlroots 合成器，配合 zDesk 可使用 HiDPI 缩放、音频和双显示器。",
-  tagline: "适用于 wlroots 桌面的 Linux VNC 服务器。",
+  tagline: "为 zDesk 打造、适用于 wlroots 桌面的 Linux VNC 服务器。",
   intro: (
     <>
       在 sway 或 labwc 会话中运行 wlshare。通过 zDesk
@@ -20,16 +20,17 @@ const text: WlshareText = {
   rolling: "wlshare 采用滚动发布方式，安装前请选择版本。",
   packages: (
     <>
-      wlshare 需要 wlroots 0.19 或更高版本来捕获指针。Ubuntu 26.04
-      已自带所需版本。Debian trixie 用户请从{" "}
-      <a href="#install">wlshare 的 APT 仓库</a>安装配套软件包。
+      wlshare 需要 wlroots 0.19 或更高版本来捕获指针。发行版自带的 wlroots 0.19
+      或更高版本即可，Ubuntu 26.04 已自带所需版本。Debian trixie 用户请从{" "}
+      <a href="#install">wlshare 的 APT 仓库</a>安装 wlroots 以及基于它构建的
+      sway 或 labwc，它们都是原样重新构建的。
     </>
   ),
   heroCaption:
     "在 Mac 的 Chrome 中以 Retina 分辨率观看 sway 桌面上播放的视频。",
   demoHeading: "演示",
   demoIntro:
-    "看看 Mac 上的 Chrome 进入和退出全屏时，Linux 桌面如何随之调整大小。",
+    "在 Mac 的 Chrome 中录制的 zDesk 会话：浏览器进入和退出全屏时，Linux 桌面随之调整大小。",
   features: [
     {
       icon: "size",
@@ -46,7 +47,8 @@ const text: WlshareText = {
       title: "视频与无损模式",
       body: (
         <>
-          全屏 H.264 视频会根据网络状况调整。要让文字更清晰，可试用 4:4:4
+          全屏 H.264 视频由主机的硬件编码器或 libx264
+          编码，并根据网络状况调整。要让文字更清晰，可试用 4:4:4
           色彩模式（alpha），通过三路 H.264 或 Mac 编码代理提供的 HEVC
           传输。使用 Wi-Fi
           时，可用无损图块显示静态画面，只在动态区域传输视频。有线网络还可以试用全无损图块（实验性功能）。
@@ -78,8 +80,9 @@ const text: WlshareText = {
       title: "双显示器（测试版）",
       body: (
         <>
-          选择要共享的显示器。在 sway 上请求两个虚拟显示器时，wlshare
-          会创建第二个无头输出，zDesk 会在单独的标签页中打开它。
+          选择要共享的显示器。第二个连接会显示第一个旁边的另一个显示器，zDesk
+          会在单独的标签页中打开它。在 sway 上请求两个虚拟显示器时，wlshare
+          会创建第二个无头输出。
         </>
       ),
     },
@@ -89,7 +92,8 @@ const text: WlshareText = {
       body: (
         <>
           可通过 PAM 验证系统账户，也可以设置单独的密码，以 Argon2
-          哈希形式保存。两种方式都使用 RSA-AES。wlshare 不支持传统的 VncAuth。
+          哈希形式保存。两种方式都使用 RSA-AES。wlshare 不支持传统的
+          VncAuth：它会把密码截断为八个字符，并让会话以明文传输。
         </>
       ),
     },
@@ -100,7 +104,7 @@ const text: WlshareText = {
         <>
           使用 sway、labwc 或其他支持
           <a href={`${guide}#what-it-needs`}>所需 wlroots 协议</a>
-          的合成器。客户端会在桌面画面之外单独绘制指针。
+          的合成器，无头运行或接显示器均可。客户端会在桌面画面之外单独绘制指针。
         </>
       ),
     },
@@ -109,7 +113,7 @@ const text: WlshareText = {
       title: "一次只允许一个客户端连接",
       body: (
         <>
-          新连接建立后会接管桌面，原客户端随即断开。如果客户端崩溃，重新连接即可恢复控制。
+          新连接登录后会接管桌面，原客户端随即断开。如果客户端崩溃，重新连接即可恢复控制。
         </>
       ),
     },
@@ -268,7 +272,8 @@ sudo apt install ./wlshare-resolute-$(dpkg --print-architecture).deb`}</code>
           <p>
             <strong>启动 wlshare</strong> 前，请先启动 sway 或 labwc 会话，确认
             systemd 用户管理器已收到 <code>WAYLAND_DISPLAY</code>
-            ，再在会话中运行以下命令。仅安装合成器不会启动会话。新机器或无头机器请先
+            ，再在会话中运行以下命令。仅安装合成器不会启动会话，没有会话时
+            wlshare 会在开始监听之前退出。新机器或无头机器请先
             <a href={`${guide}#headless`}>设置无头桌面</a>。
           </p>
           <pre>

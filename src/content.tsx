@@ -317,14 +317,14 @@ const zhTW = docs("zh-TW");
 export const content: Record<Locale, Content> = {
   en: {
     description:
-      "Run your own zDesk gateway to access Windows and Mac desktops in a browser. Connect to Linux desktops through wlshare.",
+      "Run your own zDesk gateway to access Windows and Mac desktops in a browser. Connect to Linux wlroots desktops through wlshare.",
     nav: { home: "Home", demo: "Demo", guides: "Guides", wlshare: "wlshare" },
     menu: "Navigate",
     language: "Language: ",
     homeTitle: "Remote desktop in a browser",
     tagline: "Access your Windows, Mac and Linux desktops from a browser.",
     intro:
-      "Run the zDesk gateway on a machine that can reach your desktops. Open it in a browser on your computer, phone or tablet and choose a desktop. You don’t need a browser extension or a separate client. Each gateway serves one user and one active session at a time.",
+      "Run the lightweight zDesk gateway on a machine that can reach your desktops. Open it in a browser on your computer, phone or tablet and choose a desktop. You don’t need a browser extension or a separate client. Each gateway serves one user and one active session at a time.",
     getStarted: "Get Started",
     seeInAction: "Watch a Demo",
     source: { label: "Source Code", href: REPO },
@@ -358,7 +358,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         icon: "code",
-        title: "A gateway you can run as a regular user",
+        title: "A lightweight gateway you can run as a regular user",
         body: (
           <>
             A single Rust executable includes the gateway and web client. Once
@@ -390,7 +390,10 @@ export const content: Record<Locale, Content> = {
             trackpad, pinch to zoom and type with the on-screen keyboard. See{" "}
             <a href={`${en.guide}#the-client`}>browser support</a> for audio and
             video formats. The web client and control plane offer{" "}
-            <a href={`${en.guide}#language`}>three languages</a>.
+            <a href={`${en.guide}#language`}>
+              English, Simplified Chinese and Traditional Chinese
+            </a>
+            .
           </>
         ),
       },
@@ -428,7 +431,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "The zDesk gateway",
-        body: "The gateway connects to the desktop on your behalf. It encrypts saved desktop passwords with your master password and never sends them to the browser.",
+        body: "The gateway connects to the desktop on your behalf. It encrypts saved desktop passwords with your master password and never sends them to the browser. A picture the desktop makes itself passes through untouched; any other is sent as image tiles.",
       },
       {
         title: "Your desktops",
@@ -468,7 +471,8 @@ export const content: Record<Locale, Content> = {
       macos: (
         <>
           On a Mac with Apple silicon, <code>open</code> launches Installer. The
-          package is unsigned and hasn’t been notarized.
+          package is unsigned and hasn’t been notarized, so download it with{" "}
+          <code>curl</code> as shown. A browser download would be quarantined.
         </>
       ),
       windows: (
@@ -526,7 +530,8 @@ export const content: Record<Locale, Content> = {
       ),
       steps: (
         <>
-          Open <code>http://localhost:52380</code> on the gateway machine. From
+          The gateway listens on loopback. Open{" "}
+          <code>http://localhost:52380</code> on the gateway machine. From
           another device, use an SSH tunnel to that port or an HTTPS reverse
           proxy. The <a href={`${en.guide}#the-client`}>browser client</a>{" "}
           requires a secure context.
@@ -573,9 +578,10 @@ export const content: Record<Locale, Content> = {
     ),
     footer: (
       <>
-        zDesk is open source under the <a href={LICENSE}>MIT licence</a>. See
-        the <a href={`${REPO}#readme`}>README</a> for compatibility and upgrade
-        notes.
+        zDesk is open source under the <a href={LICENSE}>MIT licence</a>. It is
+        still settling its direction, and its rolling releases keep no backward
+        compatibility. See the <a href={`${REPO}#readme`}>README</a> for
+        compatibility and upgrade notes.
       </>
     ),
     demoTitle: "Demo",
@@ -584,9 +590,10 @@ export const content: Record<Locale, Content> = {
     demoIntro: (
       <>
         These recordings show <a href={pagePath("en", "home")}>zDesk</a> running
-        in a browser. Each title lists the device running the browser first,
-        followed by the remote desktop. The Linux desktop runs{" "}
-        <a href={en.wlshare}>wlshare</a>.
+        in a browser, with no client installed. Each title lists the device
+        running the browser first, followed by the remote desktop. The Windows
+        and Mac desktops use their built-in Remote Desktop and Screen Sharing,
+        and the Linux desktop runs <a href={en.wlshare}>wlshare</a>.
       </>
     ),
     demoSound: "With sound",
@@ -599,10 +606,10 @@ export const content: Record<Locale, Content> = {
     },
     demos: {
       "windows-to-mac-one-display": {
-        title: "Windows → Mac with one virtual display",
+        title: "Windows → Mac with one remote virtual display",
       },
       "windows-to-mac-two-displays": {
-        title: "Windows → Mac with two virtual displays",
+        title: "Windows → Mac with two remote virtual displays",
         caption:
           "Drag a window between two virtual Mac displays, each open in its own browser tab.",
       },
@@ -650,19 +657,19 @@ export const content: Record<Locale, Content> = {
     },
     guidesTitle: "Guides",
     guidesDescription:
-      "Configure the zDesk gateway, connect to your first desktop and set up wlshare for Linux Wayland sessions.",
+      "Configure the zDesk gateway, connect to your first desktop and set up wlshare for Linux wlroots desktops.",
     guidesIntro:
       "Start with the zDesk guide to connect to a desktop. For Linux desktops running sway or labwc, also set up wlshare.",
     guides: {
       zdesk: {
         title: "Setting up and using zDesk",
         description:
-          "Add Windows, Mac and VNC targets, store passwords and start a browser session. Manage multiple local gateways with zdesk tui.",
+          "Add Windows, Mac, wlshare and VNC targets, store passwords and start a browser session. Manage multiple local gateways with zdesk tui.",
       },
       wlshare: {
         title: "Setting up and using wlshare",
         description:
-          "Install wlshare, choose who can connect and share a Wayland desktop with zDesk or another VNC client. Set up a headless session, displays and audio.",
+          "Install wlshare, choose who can connect and share a wlroots desktop with zDesk or another VNC client. Set up a headless session, displays and audio.",
       },
     },
     readGuide: "Read the Guide",
@@ -670,14 +677,14 @@ export const content: Record<Locale, Content> = {
   },
   "zh-CN": {
     description:
-      "自托管 zDesk 网关，在浏览器中连接 Windows 远程桌面、macOS 屏幕共享，或通过 wlshare 访问 Linux 桌面。",
+      "自托管 zDesk 网关，在浏览器中连接 Windows 远程桌面、macOS 屏幕共享，或通过 wlshare 访问 Linux 上的 wlroots 桌面。",
     nav: { home: "首页", demo: "演示", guides: "指南", wlshare: "wlshare" },
     menu: "导航",
     language: "语言：",
     homeTitle: "浏览器中的远程桌面",
     tagline: "在浏览器中访问你的 Windows、Mac 和 Linux 桌面。",
     intro:
-      "在能连接远程桌面的机器上部署 zDesk 网关。用电脑、手机或平板电脑的浏览器打开网关页面，选择要连接的桌面即可，无需安装浏览器扩展或客户端。每个网关供一人使用，一次只能有一个活动会话。",
+      "在能连接远程桌面的机器上部署轻量的 zDesk 网关。用电脑、手机或平板电脑的浏览器打开网关页面，选择要连接的桌面即可，无需安装浏览器扩展或客户端。每个网关供一人使用，一次只能有一个活动会话。",
     getStarted: "开始使用",
     seeInAction: "观看演示",
     source: { label: "源代码", href: zhCN.readme },
@@ -709,7 +716,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         icon: "code",
-        title: "用普通账户运行网关",
+        title: "用普通账户运行的轻量网关",
         body: (
           <>
             网关和网页客户端都打包在一个 Rust 可执行文件中。安装后，运行 zDesk
@@ -740,7 +747,7 @@ export const content: Record<Locale, Content> = {
             Safari。触摸屏可以当作触控板，支持双指缩放和屏幕键盘。查看
             <a href={`${zhCN.guide}#the-client`}>浏览器支持的音视频格式</a>
             。网页客户端和控制面均提供
-            <a href={`${zhCN.guide}#language`}>三种语言</a>。
+            <a href={`${zhCN.guide}#language`}>英语、简体中文和繁体中文</a>。
           </>
         ),
       },
@@ -775,7 +782,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "zDesk 网关",
-        body: "网关代你连接桌面。它用主密码加密保存的桌面密码，不会将这些密码发送给浏览器。",
+        body: "网关代你连接桌面。它用主密码加密保存的桌面密码，不会将这些密码发送给浏览器。远程桌面自身生成的画面原样传递，其他画面则以图像图块发送。",
       },
       {
         title: "你的桌面",
@@ -811,7 +818,9 @@ export const content: Record<Locale, Content> = {
       macos: (
         <>
           在搭载 Apple 芯片的 Mac 上，<code>open</code>{" "}
-          会启动安装器。此软件包未经签名，也未通过 Apple 公证。
+          会启动安装器。此软件包未经签名，也未通过 Apple
+          公证，因此请按上面的命令用 <code>curl</code>{" "}
+          下载；用浏览器下载的文件会被隔离。
         </>
       ),
       windows: (
@@ -866,7 +875,8 @@ export const content: Record<Locale, Content> = {
       ),
       steps: (
         <>
-          在网关所在的机器上打开 <code>http://localhost:52380</code>
+          网关监听回环地址。在网关所在的机器上打开{" "}
+          <code>http://localhost:52380</code>
           。从其他设备访问时，请使用通往该端口的 SSH 隧道或 HTTPS 反向代理。
           <a href={`${zhCN.guide}#the-client`}>浏览器客户端</a>需要安全上下文。
         </>
@@ -906,7 +916,8 @@ export const content: Record<Locale, Content> = {
     ),
     footer: (
       <>
-        zDesk 采用 <a href={LICENSE}>MIT 许可证</a>开源。兼容性和升级说明见{" "}
+        zDesk 采用 <a href={LICENSE}>MIT 许可证</a>
+        开源，方向仍在调整中，滚动发布的版本之间不保证向后兼容。兼容性和升级说明见{" "}
         <a href={zhCN.readme}>README</a>。
       </>
     ),
@@ -917,8 +928,9 @@ export const content: Record<Locale, Content> = {
       <>
         以下视频录制了在浏览器中使用{" "}
         <a href={pagePath("zh-CN", "home")}>zDesk</a>{" "}
-        的过程。标题中，箭头左侧是运行浏览器的设备，右侧是远程桌面。远程 Linux
-        桌面运行 <a href={zhCN.wlshare}>wlshare</a>。
+        的过程，录制所用的设备上没有安装任何客户端。标题中，箭头左侧是运行浏览器的设备，右侧是远程桌面。远程
+        Windows 和 Mac 使用系统自带的远程桌面和屏幕共享，远程 Linux 桌面运行{" "}
+        <a href={zhCN.wlshare}>wlshare</a>。
       </>
     ),
     demoSound: "有声音",
@@ -979,19 +991,19 @@ export const content: Record<Locale, Content> = {
     },
     guidesTitle: "指南",
     guidesDescription:
-      "配置 zDesk 网关，连接第一个远程桌面，并为 Linux Wayland 会话设置 wlshare。",
+      "配置 zDesk 网关，连接第一个远程桌面，并为 Linux 上的 wlroots 桌面设置 wlshare。",
     guidesIntro:
       "先按 zDesk 指南连接远程桌面。如果远程 Linux 桌面使用 sway 或 labwc，还需要设置 wlshare。",
     guides: {
       zdesk: {
         title: "设置和使用 zDesk",
         description:
-          "添加 Windows、Mac 和 VNC 目标，保存密码并在浏览器中启动会话。使用 zdesk tui 管理多个本地网关。",
+          "添加 Windows、Mac、wlshare 和 VNC 目标，保存密码并在浏览器中启动会话。使用 zdesk tui 管理多个本地网关。",
       },
       wlshare: {
         title: "设置和使用 wlshare",
         description:
-          "安装 wlshare，设置访问权限，通过 zDesk 或其他 VNC 客户端共享 Wayland 桌面。配置无头会话、显示器和音频。",
+          "安装 wlshare，设置访问权限，通过 zDesk 或其他 VNC 客户端共享 wlroots 桌面。配置无头会话、显示器和音频。",
       },
     },
     readGuide: "阅读指南",
@@ -999,14 +1011,14 @@ export const content: Record<Locale, Content> = {
   },
   "zh-TW": {
     description:
-      "自行架設 zDesk 閘道，在瀏覽器中連線到 Windows 遠端桌面、macOS 螢幕共享，或透過 wlshare 操作 Linux 桌面。",
+      "自行架設 zDesk 閘道，在瀏覽器中連線到 Windows 遠端桌面、macOS 螢幕共享，或透過 wlshare 操作 Linux 上的 wlroots 桌面。",
     nav: { home: "首頁", demo: "示範", guides: "指南", wlshare: "wlshare" },
     menu: "導覽",
     language: "語言：",
     homeTitle: "瀏覽器中的遠端桌面",
     tagline: "用瀏覽器操作你的 Windows、Mac 和 Linux 桌面。",
     intro:
-      "在能連線到遠端桌面的電腦上架設 zDesk 閘道。用電腦、手機或平板的瀏覽器開啟閘道網頁，選擇要操作的桌面，無須安裝瀏覽器擴充功能或用戶端。每個閘道供一人使用，一次只能有一個進行中的工作階段。",
+      "在能連線到遠端桌面的電腦上架設輕量的 zDesk 閘道。用電腦、手機或平板的瀏覽器開啟閘道網頁，選擇要操作的桌面，無須安裝瀏覽器擴充功能或用戶端。每個閘道供一人使用，一次只能有一個進行中的工作階段。",
     getStarted: "開始使用",
     seeInAction: "觀看示範",
     source: { label: "原始碼", href: zhTW.readme },
@@ -1038,7 +1050,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         icon: "code",
-        title: "用一般帳號執行閘道",
+        title: "用一般帳號執行的輕量閘道",
         body: (
           <>
             閘道和網頁用戶端都包含在同一個 Rust
@@ -1051,7 +1063,7 @@ export const content: Record<Locale, Content> = {
         ),
         note: (
           <>
-            * <a href="#quick-start">快速開始</a>
+            * <a href="#quick-start">快速入門</a>
             中安裝套件和建立目錄需要管理員權限。若沒有這些權限，可自行編譯{" "}
             <code>zdesk</code>{" "}
             或從套件解壓縮。將設定檔放在自己的目錄下，使用預設的 52380
@@ -1068,7 +1080,7 @@ export const content: Record<Locale, Content> = {
             可用 Safari。觸控螢幕可當作觸控板，支援雙指縮放和螢幕鍵盤。查看
             <a href={`${zhTW.guide}#the-client`}>瀏覽器支援的影音格式</a>
             。網頁用戶端與控制平面都提供
-            <a href={`${zhTW.guide}#language`}>三種語言</a>。
+            <a href={`${zhTW.guide}#language`}>英文、簡體中文和繁體中文</a>。
           </>
         ),
       },
@@ -1103,7 +1115,7 @@ export const content: Record<Locale, Content> = {
       },
       {
         title: "zDesk 閘道",
-        body: "閘道會代你連線到桌面，並用主密碼加密儲存的桌面密碼。這些密碼不會傳到瀏覽器。",
+        body: "閘道會代你連線到桌面，並用主密碼加密儲存的桌面密碼。這些密碼不會傳到瀏覽器。遠端桌面自行產生的畫面原封不動地傳遞，其他畫面則以影像圖塊傳送。",
       },
       {
         title: "你的桌面",
@@ -1139,7 +1151,8 @@ export const content: Record<Locale, Content> = {
       macos: (
         <>
           在配備 Apple 晶片的 Mac 上，<code>open</code>{" "}
-          會啟動安裝程式。此套件未經簽署，也未經 Apple 公證。
+          會啟動安裝程式。此套件未經簽署，也未經 Apple 公證，因此請依上述指令用{" "}
+          <code>curl</code> 下載；透過瀏覽器下載的檔案會被隔離。
         </>
       ),
       windows: (
@@ -1193,7 +1206,8 @@ export const content: Record<Locale, Content> = {
       ),
       steps: (
         <>
-          在閘道所在的電腦上開啟 <code>http://localhost:52380</code>
+          閘道監聽回送位址。在閘道所在的電腦上開啟{" "}
+          <code>http://localhost:52380</code>
           。從其他裝置連線時，請使用通往該連接埠的 SSH 通道或 HTTPS 反向代理。
           <a href={`${zhTW.guide}#the-client`}>瀏覽器用戶端</a>需要安全環境。
         </>
@@ -1235,7 +1249,8 @@ export const content: Record<Locale, Content> = {
     footer: (
       <>
         zDesk 採用 <a href={LICENSE}>MIT 授權條款</a>
-        開放原始碼。相容性與升級說明請見 <a href={zhTW.readme}>README</a>。
+        開放原始碼，方向仍在調整中，滾動發行的版本之間不保證回溯相容。相容性與升級說明請見{" "}
+        <a href={zhTW.readme}>README</a>。
       </>
     ),
     demoTitle: "示範",
@@ -1245,8 +1260,9 @@ export const content: Record<Locale, Content> = {
       <>
         以下影片示範如何在瀏覽器中使用{" "}
         <a href={pagePath("zh-TW", "home")}>zDesk</a>
-        。標題中，箭頭左側是執行瀏覽器的裝置，右側是遠端桌面。遠端 Linux
-        桌面使用 <a href={zhTW.wlshare}>wlshare</a>。
+        ，錄製所用的裝置上沒有安裝任何用戶端。標題中，箭頭左側是執行瀏覽器的裝置，右側是遠端桌面。遠端
+        Windows 和 Mac 使用系統內建的遠端桌面與螢幕共享，遠端 Linux 桌面使用{" "}
+        <a href={zhTW.wlshare}>wlshare</a>。
       </>
     ),
     demoSound: "有聲音",
@@ -1308,19 +1324,19 @@ export const content: Record<Locale, Content> = {
     },
     guidesTitle: "指南",
     guidesDescription:
-      "設定 zDesk 閘道，連線到第一個遠端桌面，並為 Linux Wayland 工作階段設定 wlshare。",
+      "設定 zDesk 閘道，連線到第一個遠端桌面，並為 Linux 上的 wlroots 桌面設定 wlshare。",
     guidesIntro:
       "先依照 zDesk 指南連線到遠端桌面。若遠端 Linux 桌面使用 sway 或 labwc，還需要設定 wlshare。",
     guides: {
       zdesk: {
         title: "設定和使用 zDesk",
         description:
-          "新增 Windows、Mac 和 VNC 目標，儲存密碼並在瀏覽器中啟動工作階段。使用 zdesk tui 管理多個本機閘道。",
+          "新增 Windows、Mac、wlshare 和 VNC 目標，儲存密碼並在瀏覽器中啟動工作階段。使用 zdesk tui 管理多個本機閘道。",
       },
       wlshare: {
         title: "設定和使用 wlshare",
         description:
-          "安裝 wlshare、設定存取權限，透過 zDesk 或其他 VNC 用戶端共享 Wayland 桌面。設定無頭工作階段、顯示器和音訊。",
+          "安裝 wlshare、設定存取權限，透過 zDesk 或其他 VNC 用戶端共享 wlroots 桌面。設定無頭工作階段、顯示器和音訊。",
       },
     },
     readGuide: "閱讀指南",

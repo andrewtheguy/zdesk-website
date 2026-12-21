@@ -9,7 +9,7 @@ const text: WlshareText = {
   title: "wlshare",
   description:
     "Share a Linux Wayland desktop with wlshare, a VNC server for sway, labwc and other wlroots compositors. Use zDesk for HiDPI scaling, audio and two displays.",
-  tagline: "A VNC server for Linux desktops that use wlroots.",
+  tagline: "A VNC server for Linux desktops that use wlroots, built for zDesk.",
   intro: (
     <>
       Run wlshare inside your sway or labwc session. Connect through zDesk to
@@ -21,16 +21,18 @@ const text: WlshareText = {
   rolling: "wlshare uses rolling releases. Choose a version before installing.",
   packages: (
     <>
-      wlshare needs wlroots 0.19 or later to capture the pointer. Ubuntu 26.04
-      includes it. On Debian trixie, install the matching packages from{" "}
-      <a href="#install">wlshare’s APT repository</a>.
+      wlshare needs wlroots 0.19 or later to capture the pointer. A
+      distribution’s own wlroots 0.19 or later is enough, and Ubuntu 26.04
+      includes it. On Debian trixie, install wlroots and the sway or labwc built
+      on it from <a href="#install">wlshare’s APT repository</a>, which rebuilds
+      them unchanged.
     </>
   ),
   heroCaption:
     "Video playing on a sway desktop in Chrome at the Mac’s Retina resolution.",
   demoHeading: "Demo",
   demoIntro:
-    "Watch the Linux desktop resize as Chrome enters and leaves full screen on a Mac.",
+    "A zDesk session in Chrome on a Mac. Watch the Linux desktop resize as the browser enters and leaves full screen.",
   features: [
     {
       icon: "size",
@@ -48,10 +50,11 @@ const text: WlshareText = {
       title: "Video and lossless modes",
       body: (
         <>
-          Full-screen H.264 adapts to your connection. For sharper text, try
-          4:4:4 colour (alpha) with three H.264 streams or HEVC from a Mac
-          encoding agent. On Wi-Fi, try lossless tiles with video for moving
-          regions. On a wired network, try fully lossless tiles (experimental).
+          Full-screen H.264 from the host’s hardware encoder or libx264 adapts
+          to your connection. For sharper text, try 4:4:4 colour (alpha) with
+          three H.264 streams or HEVC from a Mac encoding agent. On Wi-Fi, try
+          lossless tiles with video for moving regions. On a wired network, try
+          fully lossless tiles (experimental).
         </>
       ),
     },
@@ -81,9 +84,10 @@ const text: WlshareText = {
       title: "Two displays (beta)",
       body: (
         <>
-          Choose which display to share. If you request two virtual displays on
-          sway, wlshare creates a second headless output. zDesk opens it in a
-          separate tab.
+          Choose which display to share. A second connection shows another
+          display beside the first, and zDesk opens it in a separate tab. If you
+          request two virtual displays on sway, wlshare creates a second
+          headless output.
         </>
       ),
     },
@@ -94,7 +98,8 @@ const text: WlshareText = {
         <>
           Use your system account through PAM or set a separate password stored
           as an Argon2 hash. Both options use RSA-AES. wlshare doesn’t support
-          classic VncAuth.
+          classic VncAuth, which cuts passwords to eight characters and leaves
+          the session unencrypted.
         </>
       ),
     },
@@ -104,8 +109,9 @@ const text: WlshareText = {
       body: (
         <>
           Use sway, labwc or another compositor that supports the{" "}
-          <a href={`${guide}#what-it-needs`}>required wlroots protocols</a>. The
-          client draws the pointer separately from the desktop image.
+          <a href={`${guide}#what-it-needs`}>required wlroots protocols</a>,
+          headless or on a monitor. The client draws the pointer separately from
+          the desktop image.
         </>
       ),
     },
@@ -114,8 +120,9 @@ const text: WlshareText = {
       title: "One client at a time",
       body: (
         <>
-          A new connection takes over the desktop and disconnects the previous
-          client. If your client crashes, reconnect to regain control.
+          A new connection that signs in takes over the desktop and disconnects
+          the previous client. If your client crashes, reconnect to regain
+          control.
         </>
       ),
     },
@@ -280,7 +287,8 @@ sudo apt install ./wlshare-resolute-$(dpkg --print-architecture).deb`}</code>
             <strong>Start wlshare</strong> from a running sway or labwc session
             after the systemd user manager has received{" "}
             <code>WAYLAND_DISPLAY</code>. Installing a compositor alone won’t
-            start a session. On a new or headless machine, follow the{" "}
+            start a session, and without one wlshare exits before it listens. On
+            a new or headless machine, follow the{" "}
             <a href={`${guide}#headless`}>headless setup instructions</a> first.
           </p>
           <pre>

@@ -27,7 +27,9 @@ const guide: GuideText = {
         <code>zdesk.example.toml</code>
       </a>
       。<a href={repo("docs/architecture.md")}>架構文件（英文）</a>
-      說明閘道的運作方式。
+      說明閘道的運作方式。本頁連結的其他文件除安裝文件外也都只有英文版。本頁引用的頁面和
+      TUI 文字，是語言設為繁體中文時顯示的文字（設定方式請見
+      <a href="#language">語言</a>）。
     </>
   ),
   sections: [
