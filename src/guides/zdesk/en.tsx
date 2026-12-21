@@ -21,16 +21,13 @@ import { Mockup, MockupPair } from "../mockups";
 const guide: GuideText = {
   intro: (
     <>
-      What an operator and a user need to know once the gateway is{" "}
-      <a href={repo("docs/install.md")}>installed</a>: how the page is reached,
-      what a session is started with, how each kind of target is set up, and the
-      local multi-instance control plane. Every configuration key is in the
-      annotated{" "}
+      After <a href={repo("docs/install.md")}>installing zDesk</a>, configure a
+      target and connect from your browser. For all settings, see{" "}
       <a href={repo("zdesk.example.toml")}>
         <code>zdesk.example.toml</code>
       </a>
-      , and the design behind all of it is in{" "}
-      <a href={repo("docs/architecture.md")}>Architecture</a>.
+      . The <a href={repo("docs/architecture.md")}>architecture document</a>{" "}
+      explains how the gateway works.
     </>
   ),
   sections: [

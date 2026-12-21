@@ -21,14 +21,14 @@ import { Mockup, MockupPair } from "../mockups";
 const guide: GuideText = {
   intro: (
     <>
-      閘道<a href={repo("docs/install.zh-TW.md")}>安裝</a>
-      好之後，維運人員和使用者需要了解的內容：如何存取頁面、工作階段以哪些選項啟動、各類目標如何設定，以及本機多執行個體控制平面。所有設定項都在附註解的{" "}
+      <a href={repo("docs/install.zh-TW.md")}>安裝 zDesk</a>{" "}
+      後，設定目標並從瀏覽器連線。所有設定項目請見{" "}
       <a href={repo("zdesk.example.toml")}>
         <code>zdesk.example.toml</code>
-      </a>{" "}
-      中，背後的設計請見 <a href={repo("docs/architecture.md")}>Architecture</a>
-      。本頁連結的其他文件除安裝文件外都只有英文版。本頁引用的頁面和 TUI
-      文字，是語言設為繁體中文時顯示的文字（設定方式請見
+      </a>
+      。<a href={repo("docs/architecture.md")}>架構文件（英文）</a>
+      說明閘道的運作方式。本頁連結的其他文件除安裝文件外也都只有英文版。本頁引用的頁面和
+      TUI 文字，是語言設為繁體中文時顯示的文字（設定方式請見
       <a href="#language">語言</a>）。
     </>
   ),

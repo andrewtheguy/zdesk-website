@@ -8,116 +8,110 @@ const guide = pagePath("en", "wlshare-guide");
 const text: WlshareText = {
   title: "wlshare",
   description:
-    "A VNC server for wlroots Wayland desktops such as sway and labwc, built for zDesk: wlshare carries the browser's pixel density, H.264 or lossless tiles, sound, the camera and microphone through PipeWire, and one or two outputs.",
-  tagline: "A VNC server for wlroots desktops, built for zDesk.",
+    "Share a Linux Wayland desktop with wlshare, a VNC server for sway, labwc and other wlroots compositors. Use zDesk for HiDPI scaling, audio and two displays.",
+  tagline: "A VNC server for Linux desktops that use wlroots, built for zDesk.",
   intro: (
     <>
-      It shares a sway, labwc or other wlroots desktop over RFB, and gives zDesk
-      what plain VNC cannot carry: the browser's pixel density, a picture fitted
-      to the link, the desktop's sound, the browser's camera and microphone, and
-      a second output in a tab of its own. It is free and open source under the{" "}
+      Run wlshare inside your sway or labwc session. Connect through zDesk to
+      hear desktop audio, use your browser’s camera and microphone or open a
+      second display in another tab. wlshare is open source under the{" "}
       <a href={`${WLSHARE}/blob/main/LICENSE`}>MIT licence</a>.
     </>
   ),
-  rolling:
-    "Like zDesk, wlshare is on a rolling release: the latest release is the current one.",
+  rolling: "wlshare uses rolling releases. Choose a version before installing.",
   packages: (
     <>
-      It needs wlroots 0.19 or later, whose cursor capture it does not start
-      without. On Debian trixie that and the sway or labwc built on it come from
-      its own <a href="#install">APT repository</a>, rebuilt unchanged;
-      elsewhere a stock wlroots 0.19 or later is enough, as Ubuntu 26.04's own
-      is.
+      wlshare needs wlroots 0.19 or later to capture the pointer. A
+      distribution’s own wlroots 0.19 or later is enough, and Ubuntu 26.04
+      includes it. On Debian trixie, install wlroots and the sway or labwc built
+      on it from <a href="#install">wlshare’s APT repository</a>, which rebuilds
+      them unchanged.
     </>
   ),
   heroCaption:
-    "Sway through wlshare at a Mac's Retina density, in Chrome, with a video playing.",
+    "Video playing on a sway desktop in Chrome at the Mac’s Retina resolution.",
   demoHeading: "Demo",
   demoIntro:
-    "A zDesk session recorded from Chrome on a Mac, with no client installed: wlshare on a sway desktop.",
+    "A zDesk session in Chrome on a Mac. Watch the Linux desktop resize as the browser enters and leaves full screen.",
   features: [
     {
       icon: "size",
-      title: "Sharp at the browser's density",
+      title: "HiDPI scaling",
       body: (
         <>
-          It tells the client the density its pixels are drawn at, which
-          standard RFB cannot. A headless output, on a compositor with
-          wlr-output-management, takes the browser's density as its scale and
-          follows the window's size, so a Retina or HiDPI screen shows the
-          desktop sharp and at its true size; a monitor keeps the scale it is
-          set to.
+          On compositors that support wlr-output-management, a headless display
+          follows the browser window’s size and pixel density. Physical monitors
+          keep their configured scale.
         </>
       ),
     },
     {
       icon: "picture",
-      title: "A picture for the link",
+      title: "Video and lossless modes",
       body: (
         <>
-          H.264 of the whole desktop from the host's hardware encoder or
-          libx264, fitted to the link, or at 4:4:4 for crisper text, as H.264 in
-          three planes or, from a Mac's encoding agent, HEVC; lossless tiles
-          with a video stream for each region that moves, for Wi-Fi or better;
-          or lossless tiles throughout, for a wired connection.
+          Full-screen H.264 from the host’s hardware encoder or libx264 adapts
+          to your connection. For sharper text, try 4:4:4 colour (alpha) with
+          three H.264 streams or HEVC from a Mac encoding agent. On Wi-Fi, try
+          lossless tiles with video for moving regions. On a wired network, try
+          fully lossless tiles (experimental).
         </>
       ),
     },
     {
       icon: "sound",
-      title: "The desktop's sound",
+      title: "Desktop audio",
       body: (
         <>
-          While a client listens, a PipeWire sink of wlshare's own is the
-          default, and what plays there is sent as lossless FLAC or as Opus. A
+          When you enable audio, wlshare becomes the default PipeWire output. It
+          streams sound from apps using that output as Opus or lossless FLAC. A
           headless desktop needs no sound card.
         </>
       ),
     },
     {
       icon: "camera",
-      title: "The browser's camera and microphone",
+      title: "Camera and microphone (experimental)",
       body: (
         <>
-          Lent to the desktop as PipeWire devices, and opened in the browser
-          only while an application on the desktop uses them: a call or a
-          recording there, with the camera in front of you.
+          Share your camera and microphone with remote apps as PipeWire devices.
+          The browser activates each device only while an app uses it.
         </>
       ),
     },
     {
       icon: "displays",
-      title: "One output or two",
+      title: "Two displays (beta)",
       body: (
         <>
-          The client is sent the desktop's outputs to choose from, and a second
-          connection is shown another beside the first. On sway, a client that
-          asks for two virtual displays is given a second headless output.
+          Choose which display to share. A second connection shows another
+          display beside the first, and zDesk opens it in a separate tab. If you
+          request two virtual displays on sway, wlshare creates a second
+          headless output.
         </>
       ),
     },
     {
       icon: "lock",
-      title: "A login that names its account",
+      title: "Two ways to sign in",
       body: (
         <>
-          RSA-AES with the account's own password through PAM, or a password of
-          its own kept as an Argon2 hash. Classic VncAuth, which cuts the
-          password to eight characters and leaves the session in the clear, is
-          not offered.
+          Use your system account through PAM or set a separate password stored
+          as an Argon2 hash. Both options use RSA-AES. wlshare doesn’t support
+          classic VncAuth, which cuts passwords to eight characters and leaves
+          the session unencrypted.
         </>
       ),
     },
     {
       icon: "monitor",
-      title: "Any wlroots compositor",
+      title: "With or without a monitor",
       body: (
         <>
-          sway, labwc or another compositor offering wlroots' protocols,
-          headless or on a monitor. The pointer stays out of the picture and the
-          client draws it; wlshare's APT repository has the wlroots 0.19 that
-          keeps it out on a headless output, for Debian trixie, and Ubuntu 26.04
-          ships it.
+          Use sway, labwc or another compositor that supports the{" "}
+          <a href={`${guide}#what-it-needs`}>required wlroots protocols</a>,
+          headless or on a monitor. The client draws the pointer separately from
+          the desktop image.
         </>
       ),
     },
@@ -126,9 +120,9 @@ const text: WlshareText = {
       title: "One client at a time",
       body: (
         <>
-          A connection that logs in takes the desktop from whoever holds it, as
-          Windows Remote Desktop does, so a client that died leaves nothing
-          behind: connecting again takes the desktop back.
+          A new connection that signs in takes over the desktop and disconnects
+          the previous client. If your client crashes, reconnect to regain
+          control.
         </>
       ),
     },
@@ -136,36 +130,30 @@ const text: WlshareText = {
   sections: [
     {
       id: "where-it-runs",
-      title: "Where it runs",
+      title: "Desktop setups",
       body: (
         <>
-          <p>
-            The desktops behind the demo and the pictures here, and how each is
-            set up:
-          </p>
           <Cards
             items={[
               {
-                title: "A headless desktop, up at boot",
+                title: "Start at boot",
                 body: (
                   <>
-                    sway or labwc as a systemd user service on wlroots' headless
-                    backend, started at boot under lingering with nobody logged
-                    in. The session starts wlshare, which sizes the headless
-                    output for each client.{" "}
-                    <a href={`${guide}#headless`}>How</a>
+                    Enable lingering and run sway or labwc as a systemd user
+                    service. The desktop and wlshare can then start before
+                    anyone signs in.{" "}
+                    <a href={`${guide}#headless`}>Set up a headless desktop</a>
                   </>
                 ),
               },
               {
-                title: "A desktop at the console, handed over",
+                title: "Switch between local and remote use",
                 body: (
                   <>
-                    On a machine with monitors, a client taking the desktop is
-                    shown a headless output at its own size and density while
-                    the monitors go dark, and <code>wlshare watch</code> puts
-                    the windows back on them when it leaves.{" "}
-                    <a href={`${guide}#at-the-console`}>How</a>
+                    Configure <code>wlshare watch</code> to turn off physical
+                    monitors and move windows to a virtual display when you
+                    connect and restore them when you disconnect.{" "}
+                    <a href={`${guide}#at-the-console`}>Configure the switch</a>
                   </>
                 ),
               },
@@ -173,29 +161,28 @@ const text: WlshareText = {
                 title: "LXQt on labwc",
                 body: (
                   <>
-                    A stacking desktop with a panel, a menu and a file manager,
-                    on labwc rather than a tiler: the same wlshare, since every
-                    wlroots compositor is the same kind of peer.
+                    Run LXQt on labwc for a desktop with overlapping windows, a
+                    panel, an application menu and a file manager.
                   </>
                 ),
               },
               {
-                title: "The keyring, unlocked by the login",
+                title: "Unlock the login keyring",
                 body: (
                   <>
-                    With the system login, the password PAM has just checked
-                    unlocks the login keyring of a desktop no display manager
-                    started. <a href={`${guide}#keyring`}>How</a>
+                    On a headless desktop, you can configure PAM to unlock the
+                    keyring when you sign in with your system password.{" "}
+                    <a href={`${guide}#keyring`}>Set up keyring access</a>
                   </>
                 ),
               },
               {
-                title: "Several desktops behind one gateway",
+                title: "Several desktops, one gateway",
                 body: (
                   <>
-                    One zDesk gateway, in a container or a Kubernetes pod, with
-                    a target for each desktop beside Windows and Mac targets,
-                    each reached from any browser.
+                    Add each Linux desktop as a target alongside Windows and Mac
+                    computers. The same zDesk gateway can run in a container or
+                    a Kubernetes pod.
                   </>
                 ),
               },
@@ -203,7 +190,7 @@ const text: WlshareText = {
           />
           <Still
             name="wlshare-lxqt"
-            caption="LXQt on labwc, headless under the user manager, at scale 2 in Chrome: a file manager and a terminal."
+            caption="LXQt on labwc in Chrome at 2× scale, with a file manager and terminal open."
           />
         </>
       ),
@@ -214,32 +201,27 @@ const text: WlshareText = {
       body: (
         <>
           <p>
-            A <code>vnc</code> target with <code>subtype = "wlshare"</code> asks
-            for all of it. Without the subtype the same server is read as any
-            VNC server is: its pixels at 1x, with no sound.
+            Set <code>subtype = "wlshare"</code> on the <code>vnc</code> target
+            in zDesk to enable scaling, audio and display selection. Without it,
+            zDesk uses standard VNC at 1× with no sound.
           </p>
           <StillPair
             items={[
               {
                 name: "wlshare-sway",
                 caption:
-                  "With the subtype: the scale 2 output at 2x, whole in the window.",
+                  "With the wlshare subtype, the entire desktop fits in the window at 2×.",
               },
               {
                 name: "wlshare-plain-vnc",
                 caption:
-                  "Without it: the same pixels at 1x, twice the size, a quarter of the desktop in the window.",
+                  "With standard VNC at 1×, only a quarter of the same desktop fits.",
               },
             ]}
           />
           <Clip
             name="wlshare-two-outputs"
-            caption={
-              <>
-                Two outputs of a headless sway in two Chromium windows: a video
-                moved to the second output and back.
-              </>
-            }
+            caption="Moving a video between two sway displays in separate Chromium windows."
           />
         </>
       ),
@@ -250,15 +232,14 @@ const text: WlshareText = {
       body: (
         <>
           <p>
-            wlshare is a standard RFB 3.8 server as well, so TigerVNC or another
-            VNC client connects with the same login, at the output's own pixels
-            and without sound, the camera or the microphone. Behind a login the
-            client must speak RSA-AES; one that offers only classic VncAuth is
-            refused. <a href={`${guide}#vnc-client`}>How</a>
+            TigerVNC and other RFB 3.8 clients can display the desktop without
+            audio, camera or microphone support. If you enable authentication,
+            the client must support RSA-AES.{" "}
+            <a href={`${guide}#vnc-client`}>Connect with TigerVNC</a>
           </p>
           <Still
             name="wlshare-tigervnc"
-            caption="TigerVNC logged in under the system login: the headless output resized to the viewer's window, at scale 1."
+            caption="TigerVNC resizes the headless desktop to fit the viewer window at 1×."
           />
         </>
       ),
@@ -269,10 +250,15 @@ const text: WlshareText = {
       body: (
         <>
           <p>
-            On Debian trixie, amd64 or arm64: wlroots 0.19 and sway or labwc
-            from wlshare's APT repository, then wlshare from its{" "}
-            <a href={`${WLSHARE}/releases`}>releases</a>, the version in place
-            of <code>0.0.x</code>:
+            Choose the commands for your distribution (amd64 or arm64). Replace{" "}
+            <code>0.0.x</code> with a{" "}
+            <a href={`${WLSHARE}/releases`}>wlshare release number</a>. Both
+            examples install sway. For labwc, replace <code>sway</code> with{" "}
+            <code>labwc</code>.
+          </p>
+          <p>
+            <strong>Debian trixie</strong> needs wlroots 0.19 from wlshare’s APT
+            repository.
           </p>
           <pre>
             <code>{`sudo mkdir -p /etc/apt/keyrings
@@ -289,8 +275,8 @@ curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-trixie-$(dpkg --print-ar
 sudo apt install ./wlshare-trixie-$(dpkg --print-architecture).deb`}</code>
           </pre>
           <p>
-            On Ubuntu 26.04, amd64 or arm64: sway or labwc from Ubuntu itself,
-            then wlshare's package for it:
+            <strong>Ubuntu 26.04</strong> includes the required wlroots
+            packages.
           </p>
           <pre>
             <code>{`sudo apt update && sudo apt install sway
@@ -298,21 +284,21 @@ curl -fsSLO ${WLSHARE}/releases/download/v0.0.x/wlshare-resolute-$(dpkg --print-
 sudo apt install ./wlshare-resolute-$(dpkg --print-architecture).deb`}</code>
           </pre>
           <p>
-            Installing a compositor starts no session, and without one wlshare
-            exits before it listens. Start it from inside the running sway or
-            labwc session, once the session has handed{" "}
-            <code>WAYLAND_DISPLAY</code> to the user manager. On a fresh or
-            headless machine,{" "}
-            <a href={`${guide}#headless`}>a headless desktop, up at boot</a>{" "}
-            sets up the session and starts wlshare with it.
+            <strong>Start wlshare</strong> from a running sway or labwc session
+            after the systemd user manager has received{" "}
+            <code>WAYLAND_DISPLAY</code>. Installing a compositor alone won’t
+            start a session, and without one wlshare exits before it listens. On
+            a new or headless machine, follow the{" "}
+            <a href={`${guide}#headless`}>headless setup instructions</a> first.
           </p>
           <pre>
             <code>{`systemctl --user enable --now wlshare.service`}</code>
           </pre>
           <p>
-            It listens on loopback with no login until told otherwise. The{" "}
-            <a href={guide}>wlshare guide</a> covers the login, a headless
-            desktop up at boot, outputs, sound and the rest.
+            By default, wlshare listens on <code>127.0.0.1:5900</code> without
+            authentication. To connect from a gateway on another machine, see{" "}
+            <a href={`${guide}#who-may-connect`}>access settings</a> and{" "}
+            <a href={`${guide}#through-zdesk`}>zDesk target configuration</a>.
           </p>
         </>
       ),

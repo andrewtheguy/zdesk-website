@@ -21,14 +21,14 @@ import { Mockup, MockupPair } from "../mockups";
 const guide: GuideText = {
   intro: (
     <>
-      网关<a href={repo("docs/install.zh-CN.md")}>安装</a>
-      好之后，运维者和用户需要了解的内容：如何访问页面、会话以哪些选项启动、各类目标如何设置，以及本地多实例控制面。所有配置项都在带注释的{" "}
+      <a href={repo("docs/install.zh-CN.md")}>安装 zDesk</a>{" "}
+      后，配置目标并从浏览器连接。完整配置项见{" "}
       <a href={repo("zdesk.example.toml")}>
         <code>zdesk.example.toml</code>
-      </a>{" "}
-      中，其背后的设计见 <a href={repo("docs/architecture.md")}>Architecture</a>
-      。本页链接的其他文档除安装文档外都只有英文版。本页引用的页面和 TUI
-      上的文字，是语言设为简体中文时显示的文字（设置方法见
+      </a>
+      。<a href={repo("docs/architecture.md")}>架构文档（英文）</a>
+      介绍了网关的工作原理。本页链接的其他文档除安装文档外也都只有英文版。本页引用的页面和
+      TUI 上的文字，是语言设为简体中文时显示的文字（设置方法见
       <a href="#language">语言</a>）。
     </>
   ),
