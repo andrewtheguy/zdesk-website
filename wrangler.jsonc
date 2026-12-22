@@ -1,0 +1,11 @@
+{
+  "name": "zdesk-website",
+  "compatibility_date": "2026-12-22",
+  // Static files alone, with no `main`: requests for them are free and unlimited, while a Worker
+  // script's are counted and can be billed.
+  "assets": {
+    "directory": "./build/client",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

@@ -4,8 +4,8 @@
 //
 // No URL but the English home ends in a slash. A locale's home `/zh-CN` is `zh-CN.html`, beside
 // the `zh-CN/` folder of its other pages, and the guides' index `/guides` is `guides.html`, beside
-// the `guides/` folder of the guides: GitHub Pages serves the `.html` file rather than
-// redirecting to the folder.
+// the `guides/` folder of the guides. Cloudflare serves the `.html` file without its extension and
+// redirects the same URL with a slash to it.
 
 export const SITE_URL = "https://zdesk.dev";
 
