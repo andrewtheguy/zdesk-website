@@ -306,7 +306,6 @@ const STILLS = {
   "ipad-soft-keyboard": [2266, 1488],
   "windows-retina": [3456, 2234],
   "wlshare-retina": [3456, 2234],
-  "local-instance": [3456, 2234],
   "wlshare-sway": [3456, 2234],
   "wlshare-plain-vnc": [3456, 2234],
   "wlshare-lxqt": [3456, 2234],

@@ -2118,12 +2118,86 @@ enabled = true`}</code>
             <code>zdesk.localhost</code> at this port, or rewrites the host to
             it, does.
           </p>
-          <Still
-            name="local-instance"
+          <h3>First run</h3>
+          <ol className="steps">
+            <li>
+              <p>
+                Run <code>zdesk tui</code>. The first start asks for a language,
+                then shows the instance list, still empty, under a login PIN.
+              </p>
+            </li>
+            <li>
+              <p>
+                Press <kbd>n</kbd>, type a name such as <code>work</code> and
+                press <kbd>Enter</kbd>. The new instance's configure screen
+                opens on <em>+ add a target</em>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Press <kbd>Enter</kbd> and choose what the target is, such as
+                Windows Remote Desktop. In its form, <kbd>↑</kbd> and{" "}
+                <kbd>↓</kbd> move between the rows, and <kbd>Enter</kbd> edits a
+                row and keeps what you typed. Fill in every row marked{" "}
+                <em>required</em>. The password goes in from the{" "}
+                <em>password ref</em> row, typed twice, and is kept encrypted.
+              </p>
+            </li>
+            <li>
+              <p>
+                Press <kbd>s</kbd> to see the lines this adds to the config, and{" "}
+                <kbd>Enter</kbd> to save them. Add more targets with{" "}
+                <kbd>a</kbd>, or press <kbd>Esc</kbd> to go back to the list.
+              </p>
+            </li>
+            <li>
+              <p>
+                Press <kbd>s</kbd> to start the instance, and <kbd>o</kbd> to
+                open it in your browser once it is <em>running</em>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Enter the PIN from the access panel. The browser then shows the
+                instance's <a href="#starting-a-session">target picker</a>:
+                choose the target and press <strong>Start</strong>.
+              </p>
+            </li>
+          </ol>
+          <Mockup
+            name="tui-list"
+            locale="en"
             caption={
               <>
-                An instance, <code>instance3</code>, open in Chrome at{" "}
-                <code>instance3.zdesk.localhost:52380</code>.
+                The list with three instances: <code>work</code> is running,{" "}
+                <code>home</code> is stopped, and <code>lab</code> has a config
+                that does not parse, which <kbd>e</kbd> explains. The access
+                panel above them holds the login PIN, and the bottom row the
+                most used keys.
+              </>
+            }
+          />
+          <Mockup
+            name="tui-configure"
+            locale="en"
+            caption={
+              <>
+                The configure screen <kbd>e</kbd> opens for <code>work</code>,
+                with a Windows, a Mac and a wlshare target. <kbd>Enter</kbd>{" "}
+                edits the selected row, and since the instance is running,{" "}
+                <kbd>r</kbd> restarts it onto the saved config.
+              </>
+            }
+          />
+          <Mockup
+            name="local-instance"
+            locale="en"
+            caption={
+              <>
+                The <code>work</code> instance open in a browser at{" "}
+                <code>work.zdesk.localhost:52380</code>, in a session on its{" "}
+                <code>wayland</code> target. The button at the lower right opens
+                zDesk's menu.
               </>
             }
           />
