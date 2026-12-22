@@ -5,8 +5,8 @@ useful first, and how to put one on the site. Tick a recording off, or delete
 its section, once it is published.
 
 The page already covers iPhone, iPad, Mac and Linux browsers to Windows;
-Windows, iPhone and Linux browsers to a Mac; and one Mac to Linux. It has no
-Android device, no Windows to Windows, and nothing that shows a session
+Windows, iPhone, Android and Linux browsers to a Mac; and one Mac to Linux. It
+has no Android to Windows, no Windows to Windows, and nothing that shows a session
 surviving a reload, moving to another device or following a resized window.
 
 These need only a Windows PC, a Mac, an iPhone, an iPad, an Android phone and a
@@ -44,7 +44,7 @@ Everything on screen becomes public, on both the device and the remote desktop.
 
 ### 1. Android → Windows
 
-The first Android demo.
+The first demo from Android to Windows.
 
 - **Setup:** Chrome on Android, over HTTPS. Under _Graphics_, choose _H.264 full
   screen (beta)_, which takes the least memory on a phone.

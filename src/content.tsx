@@ -222,6 +222,14 @@ export const demos: Demo[] = [
     seconds: 151,
   },
   {
+    id: "android-to-mac",
+    remote: "mac",
+    video: "android-to-mac.mp4",
+    width: 1080,
+    height: 2424,
+    seconds: 49,
+  },
+  {
     id: "linux-to-mac",
     remote: "mac",
     video: "linux-to-mac.mp4",
@@ -649,6 +657,11 @@ export const content: Record<Locale, Content> = {
         caption:
           "Scroll horizontally in a High Performance Screen Sharing session in Safari while watching the network throughput meter.",
       },
+      "android-to-mac": {
+        title: "Android → Mac",
+        caption:
+          "Choose the Mac in Chrome on Android and connect, then use the screen as a trackpad to scroll a web page, pinch to zoom and add to a note with the on-screen keyboard.",
+      },
       "ios-to-windows-vscode": {
         title: "iOS → Windows with AI coding agents in Visual Studio Code",
         caption:
@@ -993,6 +1006,11 @@ export const content: Record<Locale, Content> = {
         caption:
           "在 Safari 中通过高性能屏幕共享连接 Mac，横向滚动并查看网络吞吐量。",
       },
+      "android-to-mac": {
+        title: "Android → Mac",
+        caption:
+          "在 Android 版 Chrome 中选择 Mac 并连接，然后把屏幕当作触控板，滚动网页、双指缩放，并用屏幕键盘在备忘中补充内容。",
+      },
       "ios-to-windows-vscode": {
         title: "iOS → Windows，在 Visual Studio Code 中使用 AI 编程智能体",
         caption:
@@ -1332,6 +1350,11 @@ export const content: Record<Locale, Content> = {
         title: "iOS → Mac",
         caption:
           "在 Safari 中透過高效能螢幕共享連線到 Mac，水平捲動並查看網路傳輸量。",
+      },
+      "android-to-mac": {
+        title: "Android → Mac",
+        caption:
+          "在 Android 版 Chrome 中選擇 Mac 並連線，再把螢幕當成觸控式軌跡板，捲動網頁、以兩指縮放，並用螢幕小鍵盤在筆記中加上內容。",
       },
       "ios-to-windows-vscode": {
         title:
