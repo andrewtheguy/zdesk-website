@@ -660,7 +660,7 @@ export const content: Record<Locale, Content> = {
       "android-to-mac": {
         title: "Android → Mac",
         caption:
-          "Choose the Mac in Chrome on Android and connect, then use the screen as a trackpad to scroll a web page, pinch to zoom and add to a note with the on-screen keyboard.",
+          "Choose the Mac in Chrome on an Android emulator and connect, then use the screen as a trackpad to scroll a web page, pinch to zoom and add to a note with the on-screen keyboard.",
       },
       "ios-to-windows-vscode": {
         title: "iOS → Windows with AI coding agents in Visual Studio Code",
@@ -1009,7 +1009,7 @@ export const content: Record<Locale, Content> = {
       "android-to-mac": {
         title: "Android → Mac",
         caption:
-          "在 Android 版 Chrome 中选择 Mac 并连接，然后把屏幕当作触控板，滚动网页、双指缩放，并用屏幕键盘在备忘中补充内容。",
+          "在 Android 模拟器的 Chrome 中选择 Mac 并连接，然后把屏幕当作触控板，滚动网页、双指缩放，并用屏幕键盘在备忘中补充内容。",
       },
       "ios-to-windows-vscode": {
         title: "iOS → Windows，在 Visual Studio Code 中使用 AI 编程智能体",
@@ -1354,7 +1354,7 @@ export const content: Record<Locale, Content> = {
       "android-to-mac": {
         title: "Android → Mac",
         caption:
-          "在 Android 版 Chrome 中選擇 Mac 並連線，再把螢幕當成觸控式軌跡板，捲動網頁、以兩指縮放，並用螢幕小鍵盤在筆記中加上內容。",
+          "在 Android 模擬器的 Chrome 中選擇 Mac 並連線，再把螢幕當成觸控式軌跡板，捲動網頁、以兩指縮放，並用螢幕小鍵盤在筆記中加上內容。",
       },
       "ios-to-windows-vscode": {
         title:

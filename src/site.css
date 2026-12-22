@@ -830,12 +830,13 @@ footer .footnote {
     height: 0.75rem;
     transform: rotate(90deg);
   }
+}
+/* On a phone a pair of recordings stacks, and each keeps its size: the title above it may scroll
+   away */
+@media (max-width: 40rem) {
   .demo-row.pair {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-/* A phone recording keeps its size on a phone: the title above it may scroll away */
-@media (max-width: 40rem) {
   .demo video {
     width: min(100%, calc(85svh * var(--ratio)));
   }
