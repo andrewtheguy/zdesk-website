@@ -1855,12 +1855,85 @@ enabled = true`}</code>
             TUI；但以該連接埠上的 <code>zdesk.localhost</code>{" "}
             到達、或把主機名稱改寫成它的通道或轉送，仍然可以進入。
           </p>
-          <Still
-            name="local-instance"
+          <h3>第一次執行</h3>
+          <ol className="steps">
+            <li>
+              <p>
+                執行 <code>zdesk tui</code>
+                。第一次啟動會先詢問語言，接著顯示執行個體清單，這時清單是空的，上方是登入用的
+                PIN。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>n</kbd>，輸入名稱，例如 <code>work</code>，再按{" "}
+                <kbd>Enter</kbd>。新執行個體的設定畫面隨即開啟，並已選取
+                <em>+ 新增目標</em>。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>Enter</kbd>，選擇目標的類型，例如「Windows
+                遠端桌面」。在表單中，<kbd>↑</kbd> 和 <kbd>↓</kbd>{" "}
+                在各列之間移動，<kbd>Enter</kbd>{" "}
+                編輯一列，再按一次就保留輸入的內容。標有<em>必填</em>
+                的列都要填寫。密碼從<em>密碼參照</em>
+                這一列輸入，需輸入兩次，並加密保存。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>s</kbd> 檢視即將寫入設定的各行，再按 <kbd>Enter</kbd>{" "}
+                儲存。按 <kbd>a</kbd> 可以繼續新增目標，按 <kbd>Esc</kbd>{" "}
+                返回清單。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>s</kbd> 啟動執行個體，狀態變成<em>執行中</em>後，按{" "}
+                <kbd>o</kbd> 在瀏覽器中開啟它。
+              </p>
+            </li>
+            <li>
+              <p>
+                輸入存取面板中的 PIN。瀏覽器接著顯示該執行個體的
+                <a href="#starting-a-session">目標選擇器</a>：選擇目標，然後按下
+                <strong>開始</strong>。
+              </p>
+            </li>
+          </ol>
+          <Mockup
+            name="tui-list"
+            locale="zh-TW"
             caption={
               <>
-                執行個體 <code>instance3</code>，在 Chrome 中以{" "}
-                <code>instance3.zdesk.localhost:52380</code> 開啟。
+                清單中有三個執行個體：<code>work</code> 正在執行，
+                <code>home</code> 已停止，<code>lab</code> 的設定無法剖析，按{" "}
+                <kbd>e</kbd> 可以檢視原因。上方的存取面板顯示登入用的
+                PIN，最下面一列是最常用的按鍵。
+              </>
+            }
+          />
+          <Mockup
+            name="tui-configure"
+            locale="zh-TW"
+            caption={
+              <>
+                按 <kbd>e</kbd> 開啟的 <code>work</code> 設定畫面，其中有
+                Windows、Mac 和 wlshare 目標各一個。<kbd>Enter</kbd>{" "}
+                編輯選取的列；由於該執行個體正在執行，按 <kbd>r</kbd>{" "}
+                會以儲存後的設定重新啟動它。
+              </>
+            }
+          />
+          <Mockup
+            name="local-instance"
+            locale="zh-TW"
+            caption={
+              <>
+                在瀏覽器中以 <code>work.zdesk.localhost:52380</code> 開啟的{" "}
+                <code>work</code> 執行個體，正在與其 <code>wayland</code>{" "}
+                目標進行工作階段。右下角的按鈕會開啟 zDesk 的選單。
               </>
             }
           />

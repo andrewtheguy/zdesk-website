@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import type { Locale } from "../content";
 
 // Screens drawn in the page rather than captured: zDesk's target picker, its Throughput view, its
-// session menu and Clipboard panel, and TigerVNC's dialogs, in their own looks. zDesk's are in each
-// locale's words, as the page shows them with its language set to that locale: the zdesk
-// frontend's, in frontend/src/i18n/. TigerVNC's dialogs are in their own English in every locale.
+// session menu and Clipboard panel, the screens of `zdesk tui`, one of its instances in a browser, and
+// TigerVNC's dialogs, in their own looks. zDesk's are in each locale's words, as it shows them with its language set to that locale:
+// the page's from the zdesk repo's frontend/src/i18n/, the TUI's from its locales/tui.toml and
+// locales/configure.toml. TigerVNC's dialogs are in their own English in every locale.
 // Each is text, so a reader can select it and a screen reader reads it, its choices as read-only
 // radio buttons and checkboxes; and a change to the screen is a change here, not a new capture.
 
@@ -791,7 +792,375 @@ function ThroughputView({ words }: { words: ThroughputWords }) {
   );
 }
 
+// The TUI's words in each locale, on an 80-column terminal, with the keys its key bar has room for.
+const TUI_WORDS = {
+  en: {
+    directory: "instances directory",
+    access: "access PIN",
+    enter: "enter it with or without the dash",
+    expires: "expires 14:32 · 10 min left",
+    renew: "press P for a new PIN · c copies it",
+    instance: "instance",
+    state: "state",
+    url: "URL",
+    running: "running",
+    stopped: "stopped",
+    invalid: "invalid",
+    started: "started work",
+    listKeys: [
+      ["Enter", "specs"],
+      ["s", "start"],
+      ["x", "stop"],
+      ["o", "open"],
+      ["e", "configure"],
+      ["n", "new"],
+      ["?", "help"],
+      ["q", "quit"],
+    ],
+    configure: "configure",
+    branding: ["branding", "the default, no logo"],
+    meter: ["throughput meter", "off"],
+    decoder: [
+      "HEVC decoder",
+      "the release archive",
+      "not found: Mac H.264 only",
+    ],
+    passwords: "passwords",
+    target: "target",
+    kind: "kind",
+    address: "address",
+    rdp: "Windows Remote Desktop",
+    highPerformance: "Mac Screen Sharing · High Perf.",
+    addTarget: "+ add a target",
+    restart:
+      "work runs the config it started with; r restarts it onto this one",
+    configureKeys: [
+      ["Enter", "edit"],
+      ["a", "add"],
+      ["D", "delete"],
+      ["K J", "move"],
+      ["f", "edit file"],
+      ["Esc", "back"],
+    ],
+  },
+  "zh-CN": {
+    directory: "实例目录",
+    access: "访问 PIN",
+    enter: "输入时带不带短横线均可",
+    expires: "14:32 过期 · 还剩 10 分钟",
+    renew: "按 P 生成新的 PIN · 按 c 复制",
+    instance: "实例",
+    state: "状态",
+    url: "网址",
+    running: "运行中",
+    stopped: "已停止",
+    invalid: "无效",
+    started: "已启动 work",
+    listKeys: [
+      ["Enter", "详情"],
+      ["s", "启动"],
+      ["x", "停止"],
+      ["r", "重启"],
+      ["o", "打开"],
+      ["e", "配置"],
+      ["n", "新建"],
+      ["?", "帮助"],
+      ["q", "退出"],
+    ],
+    configure: "配置",
+    branding: ["品牌", "默认，无徽标"],
+    meter: ["吞吐量计量", "关"],
+    decoder: ["HEVC 解码器", "发布的归档文件", "未找到：Mac 仅限 H.264"],
+    passwords: "密码",
+    target: "目标",
+    kind: "类型",
+    address: "地址",
+    rdp: "Windows 远程桌面",
+    highPerformance: "Mac 屏幕共享 · 高性能",
+    addTarget: "+ 添加目标",
+    restart: "work 以启动时的配置运行；按 r 以这份配置重启它",
+    configureKeys: [
+      ["Enter", "编辑"],
+      ["a", "添加"],
+      ["D", "删除"],
+      ["K J", "移动"],
+      ["f", "编辑文件"],
+      ["Esc", "返回"],
+    ],
+  },
+  "zh-TW": {
+    directory: "執行個體目錄",
+    access: "存取 PIN",
+    enter: "輸入時帶不帶連字號皆可",
+    expires: "14:32 到期 · 還剩 10 分鐘",
+    renew: "按 P 產生新的 PIN · 按 c 複製",
+    instance: "執行個體",
+    state: "狀態",
+    url: "網址",
+    running: "執行中",
+    stopped: "已停止",
+    invalid: "無效",
+    started: "已啟動 work",
+    listKeys: [
+      ["Enter", "詳細資料"],
+      ["s", "啟動"],
+      ["x", "停止"],
+      ["o", "開啟"],
+      ["e", "設定"],
+      ["n", "新增"],
+      ["?", "說明"],
+      ["q", "結束"],
+    ],
+    configure: "設定",
+    branding: ["品牌", "預設，無標誌"],
+    meter: ["傳輸量計量", "關"],
+    decoder: ["HEVC 解碼器", "發行的封存檔", "未找到：Mac 只能用 H.264"],
+    passwords: "密碼",
+    target: "目標",
+    kind: "類型",
+    address: "位址",
+    rdp: "Windows 遠端桌面",
+    highPerformance: "Mac 螢幕共享 · 高效能",
+    addTarget: "+ 新增目標",
+    restart: "work 以啟動時的設定執行；按 r 以這份設定重新啟動它",
+    configureKeys: [
+      ["Enter", "編輯"],
+      ["a", "新增"],
+      ["D", "刪除"],
+      ["K J", "移動"],
+      ["f", "編輯檔案"],
+      ["Esc", "返回"],
+    ],
+  },
+} satisfies Record<Locale, Record<string, string | string[] | string[][]>>;
+
+type TuiWords = (typeof TUI_WORDS)[Locale];
+
+type TuiColor = "dim" | "green" | "red";
+
+// One row of the terminal: its texts, each as many columns wide as `columns` says and the last as
+// wide as it is. The widths are set rather than padded with spaces, since a browser's Chinese
+// characters are not two of its columns wide.
+function TuiRow({
+  cells,
+  columns = [],
+  selected,
+  color,
+}: {
+  cells: (string | { text: string; color: TuiColor })[];
+  columns?: number[];
+  selected?: boolean;
+  color?: TuiColor;
+}) {
+  const row = selected ? "tui-selected" : color ? `tui-${color}` : "";
+  return (
+    <div className={`tui-row ${row}`}>
+      <span className="tui-marker" aria-hidden="true">
+        {selected ? "›" : ""}
+      </span>
+      {cells.map((cell, i) => (
+        <span
+          key={i}
+          className={typeof cell === "string" ? undefined : `tui-${cell.color}`}
+          style={columns[i] ? { width: `${columns[i]}ch` } : undefined}
+        >
+          {typeof cell === "string" ? cell : cell.text}{" "}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// The terminal, its title line and path at the top and the status line and key bar under a rule.
+function Terminal({
+  title,
+  path,
+  status,
+  keys,
+  children,
+}: {
+  title: string;
+  path: string;
+  status: string;
+  keys: string[][];
+  children: ReactNode;
+}) {
+  return (
+    <div className="mockup tui-mock">
+      <div className="tui-screen">
+        <div className="tui-title">{title}</div>
+        <div className="tui-dim">{path}</div>
+        {children}
+        <div className="tui-foot">
+          <div>{status}</div>
+          <div className="tui-keys">
+            {keys.map(([key, action]) => (
+              <span key={key}>
+                <strong>{key}</strong> {action}{" "}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const TUI_NAME = "zDesk 0.0.x";
+const TUI_ROOT = "/home/me/.local/share/zdesk/instances";
+
+function TuiList({ words }: { words: TuiWords }) {
+  const columns = [21, 11];
+  const url = (name: string) => `http://${name}.zdesk.localhost:52380`;
+  return (
+    <Terminal
+      title={`${TUI_NAME} · http://zdesk.localhost:52380`}
+      path={`${words.directory} ${TUI_ROOT}`}
+      status={words.started}
+      keys={words.listKeys}
+    >
+      <div className="tui-panel">
+        <span className="tui-panel-title">{words.access}</span>
+        <div>
+          <strong className="tui-green">PIN</strong>{" "}
+          <strong className="tui-magenta">123-456</strong>
+          <span className="tui-dim"> · {words.enter}</span>
+        </div>
+        <div>{words.expires}</div>
+        <div>{words.renew}</div>
+      </div>
+      <TuiRow
+        cells={[words.instance, words.state, words.url]}
+        columns={columns}
+        color="dim"
+      />
+      <TuiRow
+        cells={["work", { text: words.running, color: "green" }, url("work")]}
+        columns={columns}
+        selected
+      />
+      <TuiRow
+        cells={["home", { text: words.stopped, color: "dim" }, url("home")]}
+        columns={columns}
+      />
+      <TuiRow
+        cells={["lab", { text: words.invalid, color: "red" }, url("lab")]}
+        columns={columns}
+      />
+    </Terminal>
+  );
+}
+
+// The guides' three sample targets, in the `work` instance.
+function TuiConfigure({ words }: { words: TuiWords }) {
+  const settings = [18, 29];
+  const targets = [17, 33];
+  const dim = (text: string) => ({ text, color: "dim" as const });
+  return (
+    <Terminal
+      title={`${TUI_NAME} · work › ${words.configure}`}
+      path={`${TUI_ROOT}/work/zdesk.toml`}
+      status={words.restart}
+      keys={words.configureKeys}
+    >
+      <div className="tui-block">
+        <TuiRow cells={[words.instance]} color="dim" />
+        <TuiRow
+          cells={[words.branding[0], dim("zDesk"), dim(words.branding[1])]}
+          columns={settings}
+        />
+        <TuiRow cells={words.meter} columns={settings} />
+        <TuiRow
+          cells={[words.decoder[0], words.decoder[1], dim(words.decoder[2])]}
+          columns={settings}
+        />
+        <TuiRow cells={[words.passwords, "3"]} columns={settings} />
+      </div>
+      <div className="tui-block">
+        <TuiRow
+          cells={[words.target, words.kind, words.address]}
+          columns={targets}
+          color="dim"
+        />
+        <TuiRow
+          cells={["workstation", words.rdp, "192.0.2.10:3389"]}
+          columns={targets}
+          selected
+        />
+        <TuiRow
+          cells={["mac", words.highPerformance, "192.0.2.11:5900"]}
+          columns={targets}
+        />
+        <TuiRow
+          cells={["wayland", "wlshare", "192.0.2.12:5900"]}
+          columns={targets}
+        />
+        <TuiRow cells={[words.addTarget]} color="dim" />
+      </div>
+    </Terminal>
+  );
+}
+
+// The `work` instance open in a browser: a session on the wlshare guide's `wayland` target, a sway
+// desktop with one terminal, and zDesk's menu button over it. The desktop is the remote's own, so it
+// is the same in every locale.
+const WLR_RANDR = `me@workstation:~$ wlr-randr
+HEADLESS-1 "Headless output 1"
+  Make: (null)
+  Model: (null)
+  Serial: (null)
+  Enabled: yes
+  Modes:
+    3456x2168 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 2.000000
+  Adaptive Sync: disabled
+me@workstation:~$ `;
+
+function InstanceInBrowser() {
+  return (
+    <div className="mockup browser-mock">
+      <div className="bm-tabs">
+        <span className="bm-lights" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span className="bm-tab">
+          zDesk <span aria-hidden="true">×</span>
+        </span>
+      </div>
+      <div className="bm-toolbar">
+        <span aria-hidden="true">←</span>
+        <span aria-hidden="true">→</span>
+        <span aria-hidden="true">↻</span>
+        <span className="bm-address">work.zdesk.localhost:52380</span>
+      </div>
+      <div className="bm-desktop">
+        <div className="bm-bar">
+          <span className="bm-workspace">1</span>
+          <span>2026-10-23 15:59</span>
+        </div>
+        <div className="bm-title">foot</div>
+        <div className="bm-terminal">
+          {WLR_RANDR}
+          <span className="bm-cursor" aria-hidden="true" />
+        </div>
+        <span className="bm-menu" aria-hidden="true">
+          ≡
+        </span>
+      </div>
+    </div>
+  );
+}
+
 const SCREENS = {
+  "local-instance": () => <InstanceInBrowser />,
+  "tui-list": (locale: Locale) => <TuiList words={TUI_WORDS[locale]} />,
+  "tui-configure": (locale: Locale) => (
+    <TuiConfigure words={TUI_WORDS[locale]} />
+  ),
   throughput: (locale: Locale) => (
     <ThroughputView words={THROUGHPUT_WORDS[locale]} />
   ),

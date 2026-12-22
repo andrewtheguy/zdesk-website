@@ -1837,12 +1837,85 @@ enabled = true`}</code>
             TUI；但以该端口上的 <code>zdesk.localhost</code>{" "}
             到达、或把主机名改写成它的隧道或转发，仍然可以进入。
           </p>
-          <Still
-            name="local-instance"
+          <h3>首次运行</h3>
+          <ol className="steps">
+            <li>
+              <p>
+                运行 <code>zdesk tui</code>
+                。首次启动会先询问语言，然后显示实例列表，此时列表为空，上方是登录用的
+                PIN。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>n</kbd>，输入名称，例如 <code>work</code>，再按{" "}
+                <kbd>Enter</kbd>。新实例的配置界面随即打开，并已选中
+                <em>+ 添加目标</em>。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>Enter</kbd>，选择目标的类型，例如“Windows
+                远程桌面”。在表单中，<kbd>↑</kbd> 和 <kbd>↓</kbd>{" "}
+                在各行之间移动，<kbd>Enter</kbd>{" "}
+                编辑一行，再按一次保留输入的内容。标有<em>必填</em>
+                的行都要填写。密码从<em>密码引用</em>
+                一行输入，需输入两次，并加密保存。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>s</kbd> 查看将写入配置的各行，再按 <kbd>Enter</kbd>{" "}
+                保存。按 <kbd>a</kbd> 可继续添加目标，按 <kbd>Esc</kbd>{" "}
+                返回列表。
+              </p>
+            </li>
+            <li>
+              <p>
+                按 <kbd>s</kbd> 启动实例，状态变为<em>运行中</em>后，按{" "}
+                <kbd>o</kbd> 在浏览器中打开它。
+              </p>
+            </li>
+            <li>
+              <p>
+                输入访问面板中的 PIN。浏览器随后显示该实例的
+                <a href="#starting-a-session">目标选择器</a>：选择目标，然后点击
+                <strong>开始</strong>。
+              </p>
+            </li>
+          </ol>
+          <Mockup
+            name="tui-list"
+            locale="zh-CN"
             caption={
               <>
-                一个实例 <code>instance3</code>，在 Chrome 中通过{" "}
-                <code>instance3.zdesk.localhost:52380</code> 打开。
+                列表中有三个实例：<code>work</code> 正在运行，<code>home</code>{" "}
+                已停止，<code>lab</code> 的配置无法解析，按 <kbd>e</kbd>{" "}
+                可查看原因。上方的访问面板显示登录用的
+                PIN，最下面一行是最常用的按键。
+              </>
+            }
+          />
+          <Mockup
+            name="tui-configure"
+            locale="zh-CN"
+            caption={
+              <>
+                按 <kbd>e</kbd> 打开的 <code>work</code> 配置界面，其中有
+                Windows、Mac 和 wlshare 目标各一个。<kbd>Enter</kbd>{" "}
+                编辑选中的行；由于该实例正在运行，按 <kbd>r</kbd>{" "}
+                会以保存后的配置重启它。
+              </>
+            }
+          />
+          <Mockup
+            name="local-instance"
+            locale="zh-CN"
+            caption={
+              <>
+                在浏览器中通过 <code>work.zdesk.localhost:52380</code> 打开的{" "}
+                <code>work</code> 实例，正在与其 <code>wayland</code>{" "}
+                目标进行会话。右下角的按钮打开 zDesk 的菜单。
               </>
             }
           />

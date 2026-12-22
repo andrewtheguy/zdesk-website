@@ -10,7 +10,7 @@ the home page `/` ends in a slash: `/zh-CN` is built as `zh-CN.html` beside the 
 its other pages, and Cloudflare redirects `/zh-CN/` to `/zh-CN`.
 
 - `src/content.tsx`: the text of the home, demo and guides pages for each locale, and their videos.
-- `src/guides/`: each guide's text, one file per locale under `zdesk/` and `wlshare/`, the diagrams and cards they draw with, and in `mockups.tsx` the screens they draw as text rather than show as captures: zDesk's target picker, its session menu and Clipboard panel, and TigerVNC's dialogs.
+- `src/guides/`: each guide's text, one file per locale under `zdesk/` and `wlshare/`, the diagrams and cards they draw with, and in `mockups.tsx` the screens they draw as text rather than show as captures: zDesk's target picker, its session menu and Clipboard panel, the screens of `zdesk tui`, one of its instances in a browser, and TigerVNC's dialogs.
 - `src/wlshare/`: the wlshare page's text, one file per locale.
 - `public/logo.svg`, `public/wlshare-logo.svg`: zDesk's and wlshare's logos, copies of each repository's own `logo.svg`. zDesk's is the favicon, and `public/favicon.ico` is it rendered at 16, 32 and 48 pixels for what takes no SVG icon: `for s in 16 32 48; do rsvg-convert -w $s -h $s public/logo.svg -o $s.png; done; magick 16.png 32.png 48.png public/favicon.ico`.
 - `public/images/`: the stills, frames from the demo recordings' originals or captures of a session, each wider than 1600 pixels with a copy that wide beside it.
