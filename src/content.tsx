@@ -616,9 +616,9 @@ export const content: Record<Locale, Content> = {
     ),
     demoSound: "With sound",
     demoRemotes: {
-      windows: "Controlling a Windows desktop",
-      mac: "Controlling a Mac",
-      linux: "Controlling a Linux desktop",
+      windows: "Connect to Windows",
+      mac: "Connect to a Mac",
+      linux: "Connect to Linux",
     },
     demoBack: "Back to all demos",
     demoNext: {
@@ -961,9 +961,9 @@ export const content: Record<Locale, Content> = {
     ),
     demoSound: "有声音",
     demoRemotes: {
-      windows: "操作远程 Windows 桌面",
-      mac: "操作远程 Mac",
-      linux: "操作远程 Linux 桌面",
+      windows: "连接到 Windows",
+      mac: "连接到 Mac",
+      linux: "连接到 Linux",
     },
     demoBack: "返回全部演示",
     demoNext: {
@@ -1301,9 +1301,9 @@ export const content: Record<Locale, Content> = {
     ),
     demoSound: "有聲音",
     demoRemotes: {
-      windows: "操作遠端 Windows 桌面",
-      mac: "操作遠端 Mac",
-      linux: "操作遠端 Linux 桌面",
+      windows: "連線至 Windows",
+      mac: "連線至 Mac",
+      linux: "連線至 Linux",
     },
     demoBack: "回到所有示範",
     demoNext: {
