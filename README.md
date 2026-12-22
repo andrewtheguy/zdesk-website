@@ -15,6 +15,7 @@ serves a `.html` file before it redirects to a folder of the same name.
 - `public/logo.svg`, `public/wlshare-logo.svg`: zDesk's and wlshare's logos, copies of each repository's own `logo.svg`. zDesk's is the favicon, and `public/favicon.ico` is it rendered at 16, 32 and 48 pixels for what takes no SVG icon: `for s in 16 32 48; do rsvg-convert -w $s -h $s public/logo.svg -o $s.png; done; magick 16.png 32.png 48.png public/favicon.ico`.
 - `public/images/`: the stills, frames from the demo recordings' originals or captures of a session, each wider than 1600 pixels with a copy that wide beside it.
 - `public/videos/`: the home page's video and its poster, the guides' soundless loops, and the demo videos, each with a poster of the same name and, where it has sound, a caption file per locale.
+- `docs/demo-recordings.md`: the demo recordings still to make, how to capture each, and how to put one on the site.
 - `site.config.mjs`: the site's URL and routes, for prerendering and the sitemap.
 - `public/robots.txt`: lets every crawler, search engines and named AI crawlers alike, index the whole site, and declares Content Signals allowing search, AI input and AI training. The build adds `sitemap.xml` and `llms.txt`, the site summarized for language models from each prerendered page's title and description. `src/meta.ts` gives every page its canonical URL, hreflang alternates (English as `x-default`) and schema.org JSON-LD.
 
