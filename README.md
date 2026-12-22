@@ -18,7 +18,7 @@ its other pages, and Cloudflare redirects `/zh-CN/` to `/zh-CN`.
 - `docs/demo-recordings.md`: the demo recordings still to make, how to capture each, and how to put one on the site.
 - `wrangler.jsonc`: how Cloudflare serves `build/client`. Cloudflare answers a Range request for a static file with the whole file, so a video's index must come before its data (`-movflags +faststart`) for it to start before it is all downloaded.
 - `site.config.mjs`: the site's URL and routes, for prerendering and the sitemap.
-- `public/robots.txt`: lets every crawler, search engines and named AI crawlers alike, index the whole site, and declares Content Signals allowing search, AI input and AI training. The build adds `sitemap.xml` and `llms.txt`, the site summarized for language models from each prerendered page's title and description. `src/meta.ts` gives every page its canonical URL, hreflang alternates (English as `x-default`) and schema.org JSON-LD.
+- `public/robots.txt`: names the sitemap and nothing else. Cloudflare's managed `robots.txt` goes above it, with the rules for crawlers set in the Cloudflare dashboard (Security Settings, AI Crawler and Agent access policies). The build adds `sitemap.xml` and `llms.txt`, the site summarized for language models from each prerendered page's title and description. `src/meta.ts` gives every page its canonical URL, hreflang alternates (English as `x-default`) and schema.org JSON-LD.
 
 ```bash
 npm install
