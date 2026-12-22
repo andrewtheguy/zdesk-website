@@ -16,6 +16,15 @@ contains and how it is built belong in the README.
   keeps its own vocabulary.
 - Name the product zDesk in prose and on the page, and zdesk where it is a
   command, path or identifier.
+- Keep `llms.txt` and `llms-full.txt` in sync with the pages. The build writes
+  both from the prerendered pages, so never edit them by hand. After changing a
+  page, build and read its section in `build/client/llms-full.txt`: if text is
+  missing, run together or cluttered with controls, fix
+  `scripts/generate-llms-full.mjs`. Give a new diagram an accessible
+  description and a new mockup a caption, since that is all the file has of
+  them. The introductions and the source code links are written in
+  `scripts/generate-llms.mjs` and `scripts/generate-llms-full.mjs`; update them
+  there when what they say changes.
 - After a change run `npm run format`, `npm run typecheck`, `npm run lint` and
   `npm run build`.
   Check a page in the prerendered `build/client`, served by `npm run preview`,
