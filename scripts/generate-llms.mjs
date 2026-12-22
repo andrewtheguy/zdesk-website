@@ -71,6 +71,10 @@ zDesk and wlshare are open source under the MIT license. Every page of this site
 
 ${sections.join("\n\n")}
 
+## Full text
+
+- [llms-full.txt](${SITE_URL}/llms-full.txt): every page of this site in all three languages, as Markdown in one file.
+
 ## Source code
 
 - [zDesk on GitHub](${ZDESK_REPO}): the gateway's source, releases and issues.
