@@ -40,7 +40,7 @@ function Sound({ label }: { label: string }) {
   );
 }
 
-// Consecutive phone recordings share a row on a wide screen; every other demo has a row of its own.
+// Consecutive phone recordings share a row, except on a phone; every other demo has a row of its own.
 function rows(list: Recording[]) {
   const out: Recording[][] = [];
   for (const demo of list) {
