@@ -90,11 +90,10 @@ export function DemoVideo({
   const Title = heading;
   return (
     <section className="demo" id={demo.id}>
-      <Title>{text.title}</Title>
-      <p className="demo-meta">
-        <Length seconds={demo.seconds} />
+      <div className="demo-heading">
+        <Title>{text.title}</Title>
         {demo.captions && <Sound label={c.demoSound} />}
-      </p>
+      </div>
       <p>{text.caption}</p>
       <video
         controls

@@ -581,8 +581,7 @@ h1 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-h2.section,
-.demo h2 {
+h2.section {
   font-size: 1.5rem;
   margin: 2.5rem 0 1rem;
   padding-bottom: 0.4rem;
@@ -727,26 +726,25 @@ h2.section,
   margin: 0 0 3rem;
   scroll-margin-top: 1rem;
 }
-.demo h2 {
-  font-size: 1.35rem;
-  margin-bottom: 0.35rem;
+.demo-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.5rem;
 }
-/* A recording under another heading, as on the wlshare page */
-.demo h3 {
-  font-size: 1.2rem;
-  margin: 1.25rem 0 0.35rem;
+.demo-heading h2,
+.demo .demo-heading h3 {
+  margin: 0;
+  line-height: 1.35;
+}
+.demo-heading h2 {
+  font-size: 1.35rem;
 }
 .demo p {
   color: var(--muted);
   margin: 0 0 0.75rem;
   max-width: 48rem;
-}
-.demo .demo-meta {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
 }
 /* A recording fills the column, but leaves the screen room for its title and caption, so its
    controls are in view once a poster's link reaches it; side by side, the pair line up at their
