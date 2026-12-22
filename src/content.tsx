@@ -139,9 +139,14 @@ export const HERO_VIDEO = {
 
 // Each demo's poster is a frame of it beside the video, `<video>.jpg`. A demo with sound has a
 // caption file per locale beside its video, `<video>.<locale>.vtt`, describing the sound.
-// `width` and `height` are the recording's, and `seconds` its length.
+// `width` and `height` are the recording's, and `seconds` its length. `remote` is the desktop it
+// reaches, which the demo page groups them by; keep each remote's demos together, in its order.
+export type Remote = "windows" | "mac" | "linux";
+export const remotes: Remote[] = ["windows", "mac", "linux"];
+
 export interface Demo {
   id: string;
+  remote: Remote;
   video: string;
   width: number;
   height: number;
@@ -151,7 +156,49 @@ export interface Demo {
 
 export const demos: Demo[] = [
   {
+    id: "ios-to-windows",
+    remote: "windows",
+    video: "ios-to-windows.mp4",
+    width: 1180,
+    height: 2556,
+    seconds: 117,
+  },
+  {
+    id: "ios-to-windows-vscode",
+    remote: "windows",
+    video: "ios-to-windows-vscode.mp4",
+    width: 1180,
+    height: 2556,
+    seconds: 84,
+  },
+  {
+    id: "ipad-to-windows",
+    remote: "windows",
+    video: "ipad-to-windows.mp4",
+    width: 2266,
+    height: 1488,
+    seconds: 93,
+  },
+  {
+    id: "mac-to-windows",
+    remote: "windows",
+    video: "mac-to-windows-hidpi-audio.mp4",
+    width: 3456,
+    height: 2234,
+    seconds: 99,
+    captions: true,
+  },
+  {
+    id: "linux-to-windows",
+    remote: "windows",
+    video: "linux-to-windows.mp4",
+    width: 1920,
+    height: 1080,
+    seconds: 61,
+  },
+  {
     id: "windows-to-mac-one-display",
+    remote: "mac",
     video: "windows-to-mac-one-display.mp4",
     width: 1920,
     height: 1080,
@@ -160,68 +207,36 @@ export const demos: Demo[] = [
   },
   {
     id: "windows-to-mac-two-displays",
+    remote: "mac",
     video: "windows-to-mac-two-displays.mp4",
     width: 3840,
     height: 1080,
     seconds: 103,
   },
   {
-    id: "ios-to-windows",
-    video: "ios-to-windows.mp4",
-    width: 1180,
-    height: 2556,
-    seconds: 117,
-  },
-  {
     id: "ios-to-mac",
+    remote: "mac",
     video: "ios-to-mac.mp4",
     width: 1180,
     height: 2556,
     seconds: 151,
   },
   {
-    id: "ios-to-windows-vscode",
-    video: "ios-to-windows-vscode.mp4",
-    width: 1180,
-    height: 2556,
-    seconds: 84,
-  },
-  {
-    id: "ipad-to-windows",
-    video: "ipad-to-windows.mp4",
-    width: 2266,
-    height: 1488,
-    seconds: 93,
-  },
-  {
-    id: "mac-to-windows",
-    video: "mac-to-windows-hidpi-audio.mp4",
-    width: 3456,
-    height: 2234,
-    seconds: 99,
-    captions: true,
+    id: "linux-to-mac",
+    remote: "mac",
+    video: "linux-to-mac.mp4",
+    width: 1920,
+    height: 1080,
+    seconds: 59,
   },
   {
     id: "mac-to-linux",
+    remote: "linux",
     video: "mac-to-linux-wlshare-hidpi-audio.mp4",
     width: 3456,
     height: 2234,
     seconds: 85,
     captions: true,
-  },
-  {
-    id: "linux-to-windows",
-    video: "linux-to-windows.mp4",
-    width: 1920,
-    height: 1080,
-    seconds: 61,
-  },
-  {
-    id: "linux-to-mac",
-    video: "linux-to-mac.mp4",
-    width: 1920,
-    height: 1080,
-    seconds: 59,
   },
 ];
 
@@ -286,7 +301,10 @@ export interface Content {
   demoSound: string;
   // What the demos show, then where to go from them.
   demoNext: { text: string; compatibility: { label: string; href: string } };
-  demos: Record<string, { title: string; caption?: string }>;
+  // The gallery's heading for the demos reaching each remote, and the link back to the gallery.
+  demoRemotes: Record<Remote, string>;
+  demoBack: string;
+  demos: Record<string, { title: string; caption: string }>;
   // The guides' index: its heading, description and the line under the heading.
   guidesTitle: string;
   guidesDescription: string;
@@ -597,6 +615,8 @@ export const content: Record<Locale, Content> = {
       </>
     ),
     demoSound: "With sound",
+    demoRemotes: { windows: "To Windows", mac: "To a Mac", linux: "To Linux" },
+    demoBack: "Back to all demos",
     demoNext: {
       text: "Check which features your browser and remote desktop support, or set up your own gateway.",
       compatibility: {
@@ -607,6 +627,8 @@ export const content: Record<Locale, Content> = {
     demos: {
       "windows-to-mac-one-display": {
         title: "Windows → Mac with one remote virtual display",
+        caption:
+          "Start a local gateway with zdesk tui and play music from the Mac, then copy text between Windows and the Mac in both directions.",
       },
       "windows-to-mac-two-displays": {
         title: "Windows → Mac with two remote virtual displays",
@@ -934,6 +956,12 @@ export const content: Record<Locale, Content> = {
       </>
     ),
     demoSound: "有声音",
+    demoRemotes: {
+      windows: "连接 Windows",
+      mac: "连接 Mac",
+      linux: "连接 Linux",
+    },
+    demoBack: "返回全部演示",
     demoNext: {
       text: "查看浏览器和远程桌面支持的功能，或开始部署自己的网关。",
       compatibility: {
@@ -944,6 +972,8 @@ export const content: Record<Locale, Content> = {
     demos: {
       "windows-to-mac-one-display": {
         title: "Windows → 带一个远程虚拟显示器的 Mac",
+        caption:
+          "用 zdesk tui 启动本地网关，播放 Mac 上的音乐，再在 Windows 和 Mac 之间双向复制文本。",
       },
       "windows-to-mac-two-displays": {
         title: "Windows → 带两个远程虚拟显示器的 Mac",
@@ -1266,6 +1296,12 @@ export const content: Record<Locale, Content> = {
       </>
     ),
     demoSound: "有聲音",
+    demoRemotes: {
+      windows: "連線到 Windows",
+      mac: "連線到 Mac",
+      linux: "連線到 Linux",
+    },
+    demoBack: "回到所有示範",
     demoNext: {
       text: "查看瀏覽器與遠端桌面支援的功能，或開始架設自己的閘道。",
       compatibility: {
@@ -1276,6 +1312,8 @@ export const content: Record<Locale, Content> = {
     demos: {
       "windows-to-mac-one-display": {
         title: "Windows → 有一個遠端虛擬顯示器的 Mac",
+        caption:
+          "用 zdesk tui 啟動本機閘道，播放 Mac 上的音樂，再於 Windows 與 Mac 之間雙向複製文字。",
       },
       "windows-to-mac-two-displays": {
         title: "Windows → 有兩個遠端虛擬顯示器的 Mac",

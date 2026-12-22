@@ -589,7 +589,7 @@ h2.section,
   border-bottom: 1px solid var(--line);
 }
 
-/* Demo: a heading band, an index of posters, then each demo */
+/* Demo: a heading band, a gallery of posters by the desktop reached, then each demo */
 .page-head {
   background: var(--hero);
   border-bottom: 1px solid var(--line);
@@ -607,9 +607,17 @@ h2.section,
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 1.25rem;
-  margin: 0 0 1rem;
+  margin: 0 0 2rem;
   padding: 0;
   list-style: none;
+}
+.demo-gallery {
+  scroll-margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+.demo-gallery h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
 }
 .demo-index li {
   margin: 0;
@@ -650,6 +658,23 @@ h2.section,
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* The play mark, in the corner opposite the length, clear of a narrow phone poster */
+.thumb .play {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.4rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  fill: #fff;
+  transition: background 0.15s;
+}
+.demo-index a:hover .play,
+.demo-index a:focus-visible .play {
+  background: #0a5fd6;
 }
 .thumb time {
   position: absolute;
@@ -723,18 +748,38 @@ h2.section,
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
-/* A recording fills the column, but no taller than most of the screen; side by side, the pair
-   line up at their bottom edge whatever their captions' length. */
+/* A recording fills the column, but leaves the screen room for its title and caption, so its
+   controls are in view once a poster's link reaches it; side by side, the pair line up at their
+   bottom edge whatever their captions' length. */
 .demo video {
   display: block;
   max-width: 100%;
-  width: min(100%, calc(85svh * var(--ratio)));
+  width: min(100%, calc(max(20rem, 100svh - 15.5rem) * var(--ratio)));
   height: auto;
   margin: auto auto 0;
+  scroll-margin-block: 0.75rem;
   background: #000;
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.demo-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0;
+  font-size: 0.9rem;
+}
+.demo-back svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 footer {
@@ -789,6 +834,12 @@ footer .footnote {
   }
   .demo-row.pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* A phone recording keeps its size on a phone: the title above it may scroll away */
+@media (max-width: 40rem) {
+  .demo video {
+    width: min(100%, calc(85svh * var(--ratio)));
   }
 }
 /* Phones: the page links fold into a menu at the bar's right, after the language */

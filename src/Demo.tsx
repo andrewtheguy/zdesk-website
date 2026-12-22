@@ -1,10 +1,16 @@
-import { useEffect, type CSSProperties } from "react";
+import {
+  useEffect,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import Shell from "./Shell";
 import {
   content,
   demos,
   locales,
   pagePath,
+  remotes,
   type Demo as Recording,
   type Locale,
 } from "./content";
@@ -46,16 +52,37 @@ function rows(list: Recording[]) {
   return out;
 }
 
+const player = (id: string) =>
+  document.querySelector<HTMLVideoElement>(`#${CSS.escape(id)} video`);
+
+// A poster's link goes to its demo and starts it too. A click for a new tab or window is left alone,
+// and a browser that refuses to play leaves the demo there with its controls.
+function onPoster(e: MouseEvent, demo: Recording) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const video = player(demo.id);
+  if (!video) return;
+  video.play().catch(() => {});
+  // The jump to the demo comes after this click and drops the focus. Once it is done, the video takes
+  // the focus, so Space pauses it, and comes wholly into view where its title pushes it off a phone.
+  setTimeout(() => {
+    video.focus({ preventScroll: true });
+    video.scrollIntoView({ block: "nearest" });
+  });
+}
+
 // One recording with its title, length and caption, and its sound described in a caption track.
 // `heading` is its title's level: its own section on the demo page, under another elsewhere.
+// `after` goes under the recording.
 export function DemoVideo({
   demo,
   locale,
   heading = "h2",
+  after,
 }: {
   demo: Recording;
   locale: Locale;
   heading?: "h2" | "h3";
+  after?: ReactNode;
 }) {
   const c = content[locale];
   const text = c.demos[demo.id];
@@ -68,7 +95,7 @@ export function DemoVideo({
         <Length seconds={demo.seconds} />
         {demo.captions && <Sound label={c.demoSound} />}
       </p>
-      {text.caption && <p>{text.caption}</p>}
+      <p>{text.caption}</p>
       <video
         controls
         preload="none"
@@ -89,9 +116,18 @@ export function DemoVideo({
           />
         )}
       </video>
+      {after}
     </section>
   );
 }
+
+// The demos by the desktop they reach; a remote without one has no group.
+const groups = remotes
+  .map((remote) => ({
+    remote,
+    list: demos.filter((demo) => demo.remote === remote),
+  }))
+  .filter(({ list }) => list.length > 0);
 
 export default function Demo({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -116,37 +152,71 @@ export default function Demo({ locale }: { locale: Locale }) {
         </div>
       </section>
       <div className="page-body wide">
-        <ul className="demo-index">
-          {demos.map((demo) => (
-            <li key={demo.id}>
-              <a href={`#${demo.id}`}>
-                <span className="thumb">
-                  <img
-                    src={poster(demo)}
-                    alt=""
-                    width={demo.width}
-                    height={demo.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <Length seconds={demo.seconds} />
-                </span>
-                <span className="card-title">{c.demos[demo.id].title}</span>
-                {demo.captions && <Sound label={c.demoSound} />}
-              </a>
-            </li>
+        <div className="demo-gallery" id="all-demos">
+          {groups.map(({ remote, list }) => (
+            <section key={remote}>
+              <h2>{c.demoRemotes[remote]}</h2>
+              <ul className="demo-index">
+                {list.map((demo) => (
+                  <li key={demo.id}>
+                    <a href={`#${demo.id}`} onClick={(e) => onPoster(e, demo)}>
+                      <span className="thumb">
+                        <img
+                          src={poster(demo)}
+                          alt=""
+                          width={demo.width}
+                          height={demo.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <svg
+                          className="play"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                        <Length seconds={demo.seconds} />
+                      </span>
+                      <span className="card-title">
+                        {c.demos[demo.id].title}
+                      </span>
+                      {demo.captions && <Sound label={c.demoSound} />}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
-        {rows(demos).map((row) => (
-          <div
-            className={row.length > 1 ? "demo-row pair" : "demo-row"}
-            key={row[0].id}
-          >
-            {row.map((demo) => (
-              <DemoVideo demo={demo} locale={locale} key={demo.id} />
-            ))}
-          </div>
-        ))}
+        </div>
+        {groups
+          .flatMap(({ list }) => rows(list))
+          .map((row) => (
+            <div
+              className={row.length > 1 ? "demo-row pair" : "demo-row"}
+              key={row[0].id}
+            >
+              {row.map((demo) => (
+                <DemoVideo
+                  demo={demo}
+                  locale={locale}
+                  key={demo.id}
+                  after={
+                    <a
+                      className="demo-back"
+                      href="#all-demos"
+                      onClick={() => player(demo.id)?.pause()}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                      </svg>
+                      {c.demoBack}
+                    </a>
+                  }
+                />
+              ))}
+            </div>
+          ))}
         <section className="demo-next">
           <p>{c.demoNext.text}</p>
           <ul className="links">
