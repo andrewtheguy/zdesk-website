@@ -1041,6 +1041,17 @@ password_ref = "workstation"`}</code>
             only, not yet by eye.
           </p>
           <p>
+            The session belongs to the tab that started it. While that tab is
+            closed or disconnected the gateway keeps the session for it for a
+            minute, and under <em>H.264 full screen</em>, as on a Mac or
+            wlshare, the second display's tab goes on showing its display and
+            taking input meanwhile, under a notice that the session ends unless
+            that tab is back. With the pipeline on, the picture is that tab's to
+            compose, so the second display's tab says its display is not
+            available and offers <strong>Retry</strong> for when the session is
+            back.
+          </p>
+          <p>
             The second display's tab has a menu of its own, behind a button
             showing the display's number, 2, where the session's page shows 1
             instead of ☰. It holds what is that tab's alone,{" "}
