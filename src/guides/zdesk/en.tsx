@@ -369,8 +369,9 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           </p>
           <p>
             The picker lists each target by the <code>name</code> its config
-            gives it: up to 32 characters, letters and digits in any language,
-            spaces and plain punctuation. An emoji in a name is refused.
+            gives it: up to 32 characters, in English letters, digits, spaces
+            and punctuation, or in Chinese, Japanese or Korean. An emoji or an
+            accented letter in a name is refused.
           </p>
           <Mockup
             name="rdp-picker"
