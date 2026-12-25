@@ -754,7 +754,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             values 檔案、範本化的 ConfigMap。本機執行個體的設定由 TUI
             負責寫入：在其設定畫面上，目標的 <code>密碼參照</code>{" "}
             一列可以輸入新密碼，或選用其他目標已經指明的密碼，並自己寫入兩個表格。在密碼畫面按{" "}
-            <kbd>a</kbd> 可以先新增密碼，之後再由目標指明。
+            <kbd>n</kbd> 可以先新增密碼，之後再由目標指明。
           </p>
           <p>
             值也可以留空，<code>workstation = ""</code>
@@ -1882,18 +1882,19 @@ enabled = true`}</code>
             <li>
               <p>
                 按 <kbd>Enter</kbd>，選擇目標的類型，例如「Windows
-                遠端桌面」。在表單中，<kbd>↑</kbd> 和 <kbd>↓</kbd>{" "}
-                在各列之間移動，<kbd>Enter</kbd>{" "}
-                編輯一列，再按一次就保留輸入的內容。標有<em>必填</em>
+                遠端桌面」。在表單中，游標所在的那一列可以直接輸入，
+                <kbd>Enter</kbd> 保留這一列並移到下一列，<kbd>↓</kbd>{" "}
+                也一樣。標有<em>必填</em>
                 的列都要填寫。密碼從<em>密碼參照</em>
                 這一列輸入，需輸入兩次，並加密保存。
               </p>
             </li>
             <li>
               <p>
-                按 <kbd>s</kbd> 檢視即將寫入設定的各行，再按 <kbd>Enter</kbd>{" "}
-                儲存。按 <kbd>a</kbd> 可以繼續新增目標，按 <kbd>Esc</kbd>{" "}
-                返回清單。
+                在最後一列<em>檢查並儲存</em>上按 <kbd>Enter</kbd>
+                ，檢視即將寫入設定的各行，再按一次 <kbd>Enter</kbd>{" "}
+                儲存；在任何一列按 <kbd>Ctrl+S</kbd> 也一樣。按 <kbd>n</kbd>{" "}
+                可以繼續新增目標，按 <kbd>Esc</kbd> 返回清單。
               </p>
             </li>
             <li>
@@ -1917,7 +1918,7 @@ enabled = true`}</code>
               <>
                 清單中有三個執行個體：<code>work</code> 正在執行，
                 <code>home</code> 已停止，<code>lab</code> 的設定無法剖析，按{" "}
-                <kbd>e</kbd> 可以檢視原因。上方的存取面板顯示登入用的
+                <kbd>Enter</kbd> 可以檢視原因。上方的存取面板顯示登入用的
                 PIN，最下面一列是最常用的按鍵。
               </>
             }
@@ -1927,10 +1928,10 @@ enabled = true`}</code>
             locale="zh-TW"
             caption={
               <>
-                按 <kbd>e</kbd> 開啟的 <code>work</code> 設定畫面，其中有
-                Windows、Mac 和 wlshare 目標各一個。<kbd>Enter</kbd>{" "}
-                編輯選取的列；由於該執行個體正在執行，按 <kbd>r</kbd>{" "}
-                會以儲存後的設定重新啟動它。
+                在清單中按 <kbd>Enter</kbd> 開啟的 <code>work</code>{" "}
+                設定畫面，其中有 Windows、Mac 和 wlshare 目標各一個。在這裡{" "}
+                <kbd>Enter</kbd> 同樣編輯選取的列；由於該執行個體正在執行，按{" "}
+                <kbd>r</kbd> 會以儲存後的設定重新啟動它。
               </>
             }
           />
@@ -1952,13 +1953,15 @@ enabled = true`}</code>
               [["↑", "↓", "k", "j"], "選擇執行個體"],
               [["n"], "建立執行個體"],
               [
-                ["e"],
+                ["Enter"],
                 <>
                   在 TUI
-                  自己的畫面上設定它：目標及其密碼，以及設定的其餘部分；每個值輸入時即檢查，儲存前逐行列出將寫入的內容。在畫面中按{" "}
-                  <kbd>f</kbd> 可用 <code>$VISUAL</code> 或 <code>$EDITOR</code>
-                  （<code>vi</code>，Windows 上為記事本）編輯{" "}
-                  <code>zdesk.toml</code>。無法剖析的設定會顯示其錯誤，按 Enter
+                  自己的畫面上設定它：目標及其密碼，以及設定的其餘部分；每個值在離開所在的列時即檢查，儲存前逐行列出將寫入的內容。這些畫面使用同樣的按鍵：
+                  <kbd>n</kbd> 新增，<kbd>m</kbd> 重新命名，<kbd>D</kbd> 刪除，
+                  <kbd>Esc</kbd> 返回。在畫面中按 <kbd>E</kbd> 可用{" "}
+                  <code>$VISUAL</code> 或 <code>$EDITOR</code>（<code>vi</code>
+                  ，Windows 上為記事本）編輯 <code>zdesk.toml</code>
+                  。無法剖析的設定會顯示其錯誤，按 Enter
                   即在編輯器中開啟，清單中標為 <code>無效</code>
                   。變更在執行個體重新啟動後生效
                 </>,
@@ -1974,7 +1977,7 @@ enabled = true`}</code>
                 </>,
               ],
               [["o"], "在瀏覽器中開啟執行中的執行個體"],
-              [["Enter"], "顯示其設定"],
+              [["i"], "顯示其設定"],
               [["R"], "重新掃描執行個體目錄，並重新載入 TUI 設定"],
               [
                 ["K", "J"],
@@ -2000,7 +2003,13 @@ enabled = true`}</code>
                 "透過終端機把目前的登入 PIN 複製到剪貼簿（OSC 52，或 tmux 緩衝區）",
               ],
               [["?"], "列出所有按鍵"],
-              [["q", "Esc"], "停止所有執行個體並離開"],
+              [
+                ["q"],
+                <>
+                  停止所有執行個體並離開，有執行個體在執行時先詢問。
+                  <kbd>Esc</kbd> 只返回上一個畫面，從不離開
+                </>,
+              ],
             ]}
           />
           <h3>執行個體及其密碼</h3>
@@ -2058,7 +2067,7 @@ order = ["work", "home"]`}</code>
             ），讓目標參照的名稱仍然存在，再在每個目標的 <code>
               密碼參照
             </code>{" "}
-            一列（<kbd>e</kbd>）重新設定密碼。儲存的第一個密碼會寫入新的{" "}
+            一列（<kbd>Enter</kbd>）重新設定密碼。儲存的第一個密碼會寫入新的{" "}
             <code>[master]</code>。
           </p>
           <h3>以 PIN 登入</h3>

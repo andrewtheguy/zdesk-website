@@ -838,7 +838,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             instance's config is the TUI's to write: a target's password ref row
             on its configure screens takes a new password, or one another target
             already names, and writes both tables itself. Its passwords screen
-            adds one before any target names it, with <kbd>a</kbd>.
+            adds one before any target names it, with <kbd>n</kbd>.
           </p>
           <p>
             A value may also be left empty, <code>workstation = ""</code>, as a
@@ -2150,18 +2150,20 @@ enabled = true`}</code>
             <li>
               <p>
                 Press <kbd>Enter</kbd> and choose what the target is, such as
-                Windows Remote Desktop. In its form, <kbd>↑</kbd> and{" "}
-                <kbd>↓</kbd> move between the rows, and <kbd>Enter</kbd> edits a
-                row and keeps what you typed. Fill in every row marked{" "}
+                Windows Remote Desktop. Its form takes typing on the row the
+                cursor is on, and <kbd>Enter</kbd> keeps the row and moves to
+                the next, as <kbd>↓</kbd> does. Fill in every row marked{" "}
                 <em>required</em>. The password goes in from the{" "}
                 <em>password ref</em> row, typed twice, and is kept encrypted.
               </p>
             </li>
             <li>
               <p>
-                Press <kbd>s</kbd> to see the lines this adds to the config, and{" "}
-                <kbd>Enter</kbd> to save them. Add more targets with{" "}
-                <kbd>a</kbd>, or press <kbd>Esc</kbd> to go back to the list.
+                <kbd>Enter</kbd> on the last row, <em>Review and save</em>,
+                shows the lines this adds to the config, and <kbd>Enter</kbd>{" "}
+                again saves them; <kbd>Ctrl+S</kbd> does the same from any row.
+                Add more targets with <kbd>n</kbd>, or press <kbd>Esc</kbd> to
+                go back to the list.
               </p>
             </li>
             <li>
@@ -2185,7 +2187,7 @@ enabled = true`}</code>
               <>
                 The list with three instances: <code>work</code> is running,{" "}
                 <code>home</code> is stopped, and <code>lab</code> has a config
-                that does not parse, which <kbd>e</kbd> explains. The access
+                that does not parse, which <kbd>Enter</kbd> explains. The access
                 panel above them holds the login PIN, and the bottom row the
                 most used keys.
               </>
@@ -2196,10 +2198,11 @@ enabled = true`}</code>
             locale="en"
             caption={
               <>
-                The configure screen <kbd>e</kbd> opens for <code>work</code>,
-                with a Windows, a Mac and a wlshare target. <kbd>Enter</kbd>{" "}
-                edits the selected row, and since the instance is running,{" "}
-                <kbd>r</kbd> restarts it onto the saved config.
+                The configure screen for <code>work</code>, which{" "}
+                <kbd>Enter</kbd> opens from the list, with a Windows, a Mac and
+                a wlshare target. <kbd>Enter</kbd> edits the selected row here
+                too, and since the instance is running, <kbd>r</kbd> restarts it
+                onto the saved config.
               </>
             }
           />
@@ -2222,17 +2225,19 @@ enabled = true`}</code>
               [["↑", "↓", "k", "j"], "select an instance"],
               [["n"], "create an instance"],
               [
-                ["e"],
+                ["Enter"],
                 <>
                   configure it on the TUI's own screens: its targets and their
                   passwords, and the rest of its config, each value checked as
-                  it is entered and each save shown line by line before it is
-                  written. <kbd>f</kbd> there edits <code>zdesk.toml</code> in{" "}
-                  <code>$VISUAL</code> or <code>$EDITOR</code>(<code>vi</code>,
-                  or Notepad on Windows). A config that does not parse is shown
-                  with its error, and Enter opens it there; the list marks it{" "}
-                  <code>invalid</code>. Changes apply when the instance is
-                  restarted
+                  its row is left and each save shown line by line before it is
+                  written. The same keys work on those screens: <kbd>n</kbd>{" "}
+                  adds, <kbd>m</kbd> renames, <kbd>D</kbd> deletes and{" "}
+                  <kbd>Esc</kbd> goes back. <kbd>E</kbd> there edits{" "}
+                  <code>zdesk.toml</code> in <code>$VISUAL</code> or{" "}
+                  <code>$EDITOR</code>(<code>vi</code>, or Notepad on Windows).
+                  A config that does not parse is shown with its error, and
+                  Enter opens it there; the list marks it <code>invalid</code>.
+                  Changes apply when the instance is restarted
                 </>,
               ],
               [["s", "x", "r"], "start, stop, restart it"],
@@ -2249,7 +2254,7 @@ enabled = true`}</code>
                 </>,
               ],
               [["o"], "open a running one in the browser"],
-              [["Enter"], "show its settings"],
+              [["i"], "show its settings"],
               [
                 ["R"],
                 "rescan the instances directory and reload the TUI settings",
@@ -2282,7 +2287,14 @@ enabled = true`}</code>
                 "copy the current login PIN to the clipboard through the terminal (OSC 52, or a tmux buffer)",
               ],
               [["?"], "list every key"],
-              [["q", "Esc"], "stop every instance and quit"],
+              [
+                ["q"],
+                <>
+                  stop every instance and quit, asking first while one is
+                  running. <kbd>Esc</kbd> only goes back a screen, and never
+                  quits
+                </>,
+              ],
             ]}
           />
           <h3>Instances and their passwords</h3>
@@ -2342,8 +2354,8 @@ order = ["work", "home"]`}</code>
             this one: remove its <code>[master]</code>, empty each value under{" "}
             <code>[passwords]</code> (<code>name = ""</code>) so the names its
             targets refer to are still there, and set each password again from
-            its target's password ref row (<kbd>e</kbd>). The first one saved
-            writes a new <code>[master]</code>.
+            its target's password ref row (<kbd>Enter</kbd>). The first one
+            saved writes a new <code>[master]</code>.
           </p>
           <h3>Logging in with a PIN</h3>
           <Flow
