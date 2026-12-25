@@ -367,6 +367,11 @@ sign_out_url = "/oauth2/sign_out"`}</code>
             are chosen per session, held for its life, and remembered by the
             browser per target; none is a config key.
           </p>
+          <p>
+            The picker lists each target by the <code>name</code> its config
+            gives it: up to 32 characters, letters and digits in any language,
+            spaces and plain punctuation. An emoji in a name is refused.
+          </p>
           <Mockup
             name="rdp-picker"
             locale="en"
