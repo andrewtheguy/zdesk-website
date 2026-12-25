@@ -330,6 +330,10 @@ sign_out_url = "/oauth2/sign_out"`}</code>
           <p>
             登录后页面显示目标选择器。点选一个目标会将其展开，其下显示选项，点击“开始”即以这些选项连接。这些选项按会话选择，在会话期间保持不变，并由浏览器按目标记住；它们都不是配置项。
           </p>
+          <p>
+            选择器按配置中的 <code>name</code> 列出每个目标：名称最多 32
+            个字符，可以使用英文字母、数字、空格和标点，或中文、日文、韩文，不能使用表情符号或带重音符号的字母。
+          </p>
           <Mockup
             name="rdp-picker"
             locale="zh-CN"
@@ -750,7 +754,7 @@ workstation = "$ZD;1;AES-256-GCM;…"`}</code>
             values 文件、模板化的 ConfigMap。本地实例的配置由 TUI
             负责写入：在其配置界面上，目标的 <code>密码引用</code>{" "}
             一行可以输入新密码，或选用其他目标已经引用的密码，并自己写入两个表。在密码界面按{" "}
-            <kbd>a</kbd> 可以先添加密码，之后再由目标引用。
+            <kbd>n</kbd> 可以先添加密码，之后再由目标引用。
           </p>
           <p>
             值也可以留空，<code>workstation = ""</code>
@@ -1864,18 +1868,19 @@ enabled = true`}</code>
             <li>
               <p>
                 按 <kbd>Enter</kbd>，选择目标的类型，例如“Windows
-                远程桌面”。在表单中，<kbd>↑</kbd> 和 <kbd>↓</kbd>{" "}
-                在各行之间移动，<kbd>Enter</kbd>{" "}
-                编辑一行，再按一次保留输入的内容。标有<em>必填</em>
+                远程桌面”。在表单中，光标所在的一行可以直接输入，
+                <kbd>Enter</kbd> 保留这一行并移到下一行，<kbd>↓</kbd>{" "}
+                也一样。标有<em>必填</em>
                 的行都要填写。密码从<em>密码引用</em>
                 一行输入，需输入两次，并加密保存。
               </p>
             </li>
             <li>
               <p>
-                按 <kbd>s</kbd> 查看将写入配置的各行，再按 <kbd>Enter</kbd>{" "}
-                保存。按 <kbd>a</kbd> 可继续添加目标，按 <kbd>Esc</kbd>{" "}
-                返回列表。
+                在最后一行<em>检查并保存</em>上按 <kbd>Enter</kbd>
+                ，查看将写入配置的各行，再按一次 <kbd>Enter</kbd>{" "}
+                保存；在任何一行按 <kbd>Ctrl+S</kbd> 也一样。按 <kbd>n</kbd>{" "}
+                可继续添加目标，按 <kbd>Esc</kbd> 返回列表。
               </p>
             </li>
             <li>
@@ -1898,7 +1903,7 @@ enabled = true`}</code>
             caption={
               <>
                 列表中有三个实例：<code>work</code> 正在运行，<code>home</code>{" "}
-                已停止，<code>lab</code> 的配置无法解析，按 <kbd>e</kbd>{" "}
+                已停止，<code>lab</code> 的配置无法解析，按 <kbd>Enter</kbd>{" "}
                 可查看原因。上方的访问面板显示登录用的
                 PIN，最下面一行是最常用的按键。
               </>
@@ -1909,10 +1914,10 @@ enabled = true`}</code>
             locale="zh-CN"
             caption={
               <>
-                按 <kbd>e</kbd> 打开的 <code>work</code> 配置界面，其中有
-                Windows、Mac 和 wlshare 目标各一个。<kbd>Enter</kbd>{" "}
-                编辑选中的行；由于该实例正在运行，按 <kbd>r</kbd>{" "}
-                会以保存后的配置重启它。
+                在列表中按 <kbd>Enter</kbd> 打开的 <code>work</code>{" "}
+                配置界面，其中有 Windows、Mac 和 wlshare 目标各一个。在这里{" "}
+                <kbd>Enter</kbd> 同样编辑选中的行；由于该实例正在运行，按{" "}
+                <kbd>r</kbd> 会以保存后的配置重启它。
               </>
             }
           />
@@ -1934,13 +1939,15 @@ enabled = true`}</code>
               [["↑", "↓", "k", "j"], "选择实例"],
               [["n"], "创建实例"],
               [
-                ["e"],
+                ["Enter"],
                 <>
                   在 TUI
-                  自己的界面上配置它：目标及其密码，以及配置的其余部分；每个值输入时即检查，保存前逐行列出将写入的内容。在界面中按{" "}
-                  <kbd>f</kbd> 可用 <code>$VISUAL</code> 或 <code>$EDITOR</code>
-                  （<code>vi</code>，Windows 上为记事本）编辑{" "}
-                  <code>zdesk.toml</code>。无法解析的配置会显示其错误，按 Enter
+                  自己的界面上配置它：目标及其密码，以及配置的其余部分；每个值在离开所在的行时即检查，保存前逐行列出将写入的内容。这些界面使用同样的按键：
+                  <kbd>n</kbd> 添加，<kbd>m</kbd> 重命名，<kbd>D</kbd> 删除，
+                  <kbd>Esc</kbd> 返回。在界面中按 <kbd>E</kbd> 可用{" "}
+                  <code>$VISUAL</code> 或 <code>$EDITOR</code>（<code>vi</code>
+                  ，Windows 上为记事本）编辑 <code>zdesk.toml</code>
+                  。无法解析的配置会显示其错误，按 Enter
                   即在编辑器中打开，列表中标为 <code>无效</code>
                   。修改在实例重启后生效
                 </>,
@@ -1956,7 +1963,7 @@ enabled = true`}</code>
                 </>,
               ],
               [["o"], "在浏览器中打开运行中的实例"],
-              [["Enter"], "显示其设置"],
+              [["i"], "显示其设置"],
               [["R"], "重新扫描实例目录，并重新加载 TUI 设置"],
               [
                 ["K", "J"],
@@ -1981,7 +1988,13 @@ enabled = true`}</code>
                 "通过终端把当前的登录 PIN 复制到剪贴板（OSC 52，或 tmux 缓冲区）",
               ],
               [["?"], "列出所有按键"],
-              [["q", "Esc"], "停止所有实例并退出"],
+              [
+                ["q"],
+                <>
+                  停止所有实例并退出，有实例在运行时先询问。<kbd>Esc</kbd>{" "}
+                  只返回上一个界面，从不退出
+                </>,
+              ],
             ]}
           />
           <h3>实例及其密码</h3>
@@ -2039,7 +2052,7 @@ order = ["work", "home"]`}</code>
             ），让目标引用的名称仍然存在，再在每个目标的 <code>
               密码引用
             </code>{" "}
-            一行（<kbd>e</kbd>）重新设置密码。保存的第一个密码会写入新的{" "}
+            一行（<kbd>Enter</kbd>）重新设置密码。保存的第一个密码会写入新的{" "}
             <code>[master]</code>。
           </p>
           <h3>用 PIN 登录</h3>

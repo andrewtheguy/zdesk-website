@@ -589,7 +589,7 @@ export const content: Record<Locale, Content> = {
           target. Press <kbd>s</kbd> to start the instance and <kbd>o</kbd> to
           open it in your browser. The control plane is available only on this
           computer at <code>http://zdesk.localhost:52380</code>. Press{" "}
-          <kbd>e</kbd> to edit an instance, or see{" "}
+          <kbd>Enter</kbd> to edit an instance, or see{" "}
           <a href={`${en.guide}#local-instances`}>all keyboard shortcuts</a>.
         </>
       ),
@@ -940,7 +940,7 @@ export const content: Record<Locale, Content> = {
           首次启动时选择语言，之后可按 <kbd>L</kbd> 更改。按 <kbd>n</kbd>{" "}
           创建实例并添加第一个目标。按 <kbd>s</kbd> 启动实例，再按 <kbd>o</kbd>{" "}
           在浏览器中打开。控制面仅限本机访问，地址为{" "}
-          <code>http://zdesk.localhost:52380</code>。按 <kbd>e</kbd>{" "}
+          <code>http://zdesk.localhost:52380</code>。按 <kbd>Enter</kbd>{" "}
           编辑实例，也可以查看
           <a href={`${zhCN.guide}#local-instances`}>全部快捷键</a>。
         </>
@@ -1285,7 +1285,7 @@ export const content: Record<Locale, Content> = {
           首次啟動時選擇語言，日後可按 <kbd>L</kbd> 變更。按 <kbd>n</kbd>{" "}
           建立執行個體並新增第一個目標。按 <kbd>s</kbd> 啟動執行個體，再按{" "}
           <kbd>o</kbd> 在瀏覽器中開啟。控制平面僅限本機存取，網址為{" "}
-          <code>http://zdesk.localhost:52380</code>。按 <kbd>e</kbd>{" "}
+          <code>http://zdesk.localhost:52380</code>。按 <kbd>Enter</kbd>{" "}
           編輯執行個體，也可以查看
           <a href={`${zhTW.guide}#local-instances`}>所有快速鍵</a>。
         </>
