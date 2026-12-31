@@ -1907,8 +1907,9 @@ vnc_password_ref = "workstation-vnc"`}</code>
               <p>
                 Paste into the box with this computer's paste key (Ctrl+V, or ⌘V
                 on a Mac; on a phone or tablet, touch and hold, then Paste), or
-                type into it, and press <strong>Send</strong>. The panel says{" "}
-                <em>Clipboard sent to remote</em>.
+                type into it, and press <strong>Send</strong>. The panel reads{" "}
+                <em>Sending…</em> until the remote answers, and then{" "}
+                <em>Clipboard sent to remote</em> where it took the text.
               </p>
             </li>
             <li>
@@ -1918,15 +1919,21 @@ vnc_password_ref = "workstation-vnc"`}</code>
             </li>
           </ol>
           <p>
-            <strong>Send</strong> replaces what is on the remote's clipboard,
-            and no kind of target confirms it took it. The count under the box
-            is against the 524,288 bytes (512 KiB) one transfer carries. On a
-            plain VNC server that announces no clipboard the panel says so, and
-            a send there reads <em>Sent, but this server may ignore it</em>. A
-            plain VNC server that doesn't offer the Extended Clipboard extension
-            carries Latin-1 alone, by itself and from the panel alike: zDesk
-            sends any other character, Chinese among them, as <code>?</code>.
-            Should the browser refuse <strong>Copy</strong>, with{" "}
+            <strong>Send</strong> replaces what is on the remote's clipboard. A
+            Windows host and a wlshare server say whether they took it, and one
+            that didn't reads <em>The remote did not take the clipboard</em>. A
+            Mac and a plain VNC server confirm nothing, so a send there reads{" "}
+            <em>Sent. This remote does not confirm receipt</em>, and a send no
+            answer came back for reads{" "}
+            <em>No answer from the remote; it may not have the clipboard</em>.
+            The count under the box is against the 524,288 bytes (512 KiB) one
+            transfer carries. On a plain VNC server that announces no clipboard
+            the panel says so, and a send there reads{" "}
+            <em>Sent, but this server may ignore it</em>. A plain VNC server
+            that doesn't offer the Extended Clipboard extension carries Latin-1
+            alone, by itself and from the panel alike: zDesk sends any other
+            character, Chinese among them, as <code>?</code>. Should the browser
+            refuse <strong>Copy</strong>, with{" "}
             <em>This browser refused the copy</em>, click the card and copy the
             text from the box with the copy key instead.
           </p>
