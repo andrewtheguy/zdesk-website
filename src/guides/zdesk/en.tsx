@@ -1923,8 +1923,8 @@ vnc_password_ref = "workstation-vnc"`}</code>
             Windows host and a wlshare server say whether they took it, and one
             that didn't reads <em>The remote did not take the clipboard</em>. A
             Mac and a plain VNC server confirm nothing, so a send there reads{" "}
-            <em>Sent. This remote does not confirm receipt</em>, and a send no
-            answer came back for reads{" "}
+            <em>Sent without receipt confirmation</em>, and a send no answer
+            came back for reads{" "}
             <em>No answer from the remote; it may not have the clipboard</em>.
             The count under the box is against the 524,288 bytes (512 KiB) one
             transfer carries. On a plain VNC server that announces no clipboard
